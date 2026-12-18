@@ -1,0 +1,59 @@
+.art .haste-runes{transform-origin:50% 38px;animation:hasteSpin 14s linear infinite}
+.art .haste-bolt{transform-origin:50% 38px;animation:hastePulse 1.6s ease-in-out infinite}
+.art .haste-particles{animation:hasteTwinkle 2.2s ease-in-out infinite}
+.art .haste-speed{animation:hasteDash 1.4s linear infinite}
+.art .haste-bg{animation:hasteGlow 2.6s ease-in-out infinite}
+@keyframes hasteSpin{to{transform:rotate(360deg)}
+}
+@keyframes hastePulse{0%,100%{opacity:.75;transform:scale(1)}
+50%{opacity:1;transform:scale(1.04)}
+}
+@keyframes hasteTwinkle{0%,100%{opacity:.5}
+50%{opacity:1}
+}
+@keyframes hasteDash{from{transform:translateX(0)}
+to{transform:translateX(-6px)}
+}
+@keyframes hasteGlow{0%,100%{opacity:.9}
+50%{opacity:1}
+}
+
+.art [class^="motion-"]{transform-origin:50px 40px}
+.motion-rise{animation:sc-rise 3s ease-in-out alternate infinite}
+@keyframes sc-rise{to{transform:translateY(-9px);opacity:.68}}
+.motion-turn{animation:sc-turn 10s linear infinite}
+@keyframes sc-turn{to{transform:rotate(-360deg);opacity:1}}
+.motion-spin{animation:sc-spin 16s linear infinite}
+@keyframes sc-spin{to{transform:rotate(360deg);opacity:1}}
+.motion-dust{animation:sc-dust 4s ease-in-out alternate infinite}
+@keyframes sc-dust{to{transform:translateY(-8px);opacity:.45}}
+.motion-float{animation:sc-float 3s ease-in-out alternate infinite}
+@keyframes sc-float{to{transform:translateY(-4px) rotate(3deg);opacity:.94}}
+.motion-dash{animation:sc-dash 1.8s ease-in-out alternate infinite}
+@keyframes sc-dash{to{transform:translateX(8px);opacity:.59}}
+.motion-lock{animation:sc-lock 2.8s ease-in-out alternate infinite}
+@keyframes sc-lock{to{transform:scale(.86);opacity:.85}}
+.motion-burn{animation:sc-burn 1.1s ease-in-out alternate infinite}
+@keyframes sc-burn{to{transform:scale(.86,1.18) skewX(5deg);opacity:.75}}
+.motion-grow{animation:sc-grow 2.2s ease-in-out alternate infinite}
+@keyframes sc-grow{to{transform:translateY(-3px) scale(1.1);opacity:.88}}
+.motion-fade{animation:sc-fade 2s ease-in-out alternate infinite}
+@keyframes sc-fade{to{transform:skewX(-5deg);opacity:.22}}
+.motion-fall{animation:sc-fall 2s ease-in-out alternate infinite}
+@keyframes sc-fall{to{transform:translateY(9px) rotate(15deg);opacity:.5}}
+.motion-tilt{animation:sc-tilt 2.3s ease-in-out alternate infinite}
+@keyframes sc-tilt{to{transform:rotate(-10deg);opacity:.94}}
+.motion-collapse{animation:sc-collapse 2.6s ease-in-out alternate infinite}
+@keyframes sc-collapse{to{transform:rotate(32deg) scale(.67);opacity:.25}}
+.motion-impact{animation:sc-impact 1.9s ease-in-out alternate infinite}
+@keyframes sc-impact{to{transform:translate(-14px,12px) scale(1.12);opacity:1}}
+.motion-breathe{animation:sc-breathe 2.7s ease-in-out alternate infinite}
+@keyframes sc-breathe{to{transform:scale(1.035);opacity:.85}}
+.motion-flash{animation:sc-flash 1.6s ease-in-out alternate infinite}
+@keyframes sc-flash{to{transform:scale(1.12);opacity:.45}}
+.motion-break{animation:sc-break 1.7s ease-in-out alternate infinite}
+@keyframes sc-break{to{transform:translateY(-10px) rotate(27deg);opacity:.54}}
+.motion-quake{animation:sc-quake 1.4s ease-in-out alternate infinite}
+@keyframes sc-quake{to{transform:translate(2px,-1px) rotate(4deg);opacity:.95}}
+.art.sleeping *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}
