@@ -1,0 +1,64 @@
+// Chaos only. Read the game's deck and limits; keep quantity edits local to avoid restarting the art.
+function updateCounts(refresh=true){
+  const n=total(), legends=legendary();
+  $('startgame').hidden=n!==40;
+  $('deckProgress').hidden=false;
+  $('deckProgress').classList.toggle('complete',n===40);
+  $('deckProgressCount').textContent=n+'/40 cards';
+  $('deckProgressRemaining').textContent=legends+'/2 legendary · '+(n===40?'Ready':(40-n)+' left');
+  $('deckProgressBar').value=n;
+  $('count').textContent=n+'/40 cards · '+legends+'/2 legendary';
+  $('deck').replaceChildren();
+  for(const c of cards){
+    if(!deck[c.name])continue;
+    const chip=btn(c.name+' ×'+deck[c.name]+'  −',$('deck'),()=>remove(c));
+    chip.setAttribute('aria-label','Remove one '+c.name);
+    chip.style.borderColor=colors[c.group];
+  }
+  for(const article of $('cards').children){
+    const c=cards[article.dataset.index],qty=deck[c.name]||0;
+    article.classList.toggle('chosen',!!qty);
+    article.querySelector('small').textContent=c.school+(c.group===7?' · Legendary':'')+' · '+qty+'/'+c.max;
+    article.querySelector('.minus').disabled=!qty;
+    article.querySelector('.plus').disabled=n>=40||qty>=c.max||(c.group===7&&legends>=2);
+  }
+  if(refresh && ['deck','available'].includes($('category').value))renderCollection();
+}
+function renderCollection(){
+  const school=$('filter').value,category=$('category').value;
+  const words=$('search').value.toLowerCase().trim().split(/\s+/);
+  const list=$('cards');
+  list.replaceChildren();
+  cards.forEach((c,i)=>{
+    if(school!=='All'&&school!==c.school)return;
+    const qty=deck[c.name]||0;
+    const capped=total()>=40||qty>=c.max||(c.group===7&&legendary()>=2);
+    if(category==='legend'&&c.group!==7 || category==='deck'&&!qty || category==='available'&&capped)return;
+    const search=[c.name,c.description,c.school,castSteps[i]].join(' ').toLowerCase();
+    if(words.some(w=>!search.includes(w)))return;
+    const e=el('article','',list);e.dataset.index=i;e.className='card';e.classList.toggle('chosen',!!qty);
+    e.style.setProperty('--c',Grimoire.scenes[c.name].color);
+    e.innerHTML=art(c,i);el('strong',c.name,e);
+    el('small',c.school+(c.group===7?' · Legendary':'')+' · '+qty+'/'+c.max,e);
+    el('p',c.description,e);
+    const controls=el('div','',e);controls.className='adjust';
+    const minus=btn('−',controls,()=>remove(c)),plus=btn('+',controls,()=>add(c));
+    minus.className='minus';plus.className='plus';minus.disabled=!qty;plus.disabled=capped;
+    minus.setAttribute('aria-label','Remove '+c.name);plus.setAttribute('aria-label','Add '+c.name);
+    btn('Info',controls,()=>inspect(c,i));btn('Preview',controls,()=>preview(c,i));holdCard(e,c,i);
+  });
+  $('results').textContent=list.childElementCount?list.childElementCount+' spells':'No matching spells. Try clearing your filters.';
+}
+function render(){
+  renderCollection();updateCounts(false);
+  $('saved').replaceChildren();
+  if(!saved.length)el('small','No decks saved in this browser yet.',$('saved'));
+  saved.forEach(d=>{
+    const e=el('div','',$('saved'));e.className='panel';e.style.borderColor=colors[schools.indexOf(d.theme)]||'#777';
+    el('strong',d.name,e);el('p',d.theme+' — '+d.description,e);
+    btn('Load',e,()=>{
+      id=d.id;deck={...d.deck};$('name').value=d.name;$('description').value=d.description;$('theme').value=d.theme;
+      $('msg').textContent='Editing '+d.name+' · Saving updates this deck.';render();
+    });
+  });
+}

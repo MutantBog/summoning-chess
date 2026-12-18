@@ -1,0 +1,44 @@
+body:has(#workshop:not([hidden])){background:radial-gradient(ellipse at 28% 0,#332640,transparent 55vh),#0f101c;color:#eee3ca}
+#workshop{font:15px/1.45 system-ui}
+#workshop *{box-sizing:border-box;min-width:0}
+#workshop h1,#workshop h2,#workshop summary,#workshop .desk strong{font:small-caps 23px Georgia;letter-spacing:1px;color:#f4d99f;margin:4px 0 9px}
+#workshop h1{font-size:34px;margin:16px 0 0}
+#workshop p{margin:6px 0 10px;color:#cec6d8}
+#workshop .panel{background:linear-gradient(120deg,#252335,#191b29);border:1px solid #88735788;border-radius:10px;margin:8px 0;padding:13px;overflow-wrap:anywhere}
+#workshop summary{font-size:17px;margin:0;cursor:pointer}
+#workshop .desk{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:12px;margin-top:10px}
+#workshop .desk select,#workshop input,#workshop textarea,#workshop button,#workshop .filters select{max-width:100%;font-size:14px;margin:2px 0;padding:8px 10px;border:1px solid #88769c80;border-radius:6px;background:#121525;color:#efe6cd}
+#workshop textarea{width:100%;height:48px;display:block;resize:vertical}
+#workshop button{cursor:pointer;background:#332d45;min-height:38px}
+#workshop button:disabled{cursor:default;opacity:.48}
+#workshop button:enabled:hover,#workshop :focus-visible{outline:2px solid #ffda89;outline-offset:1px}
+#workshop #auto,#workshop #startgame{background:#e2c389;color:#191321;font-weight:700}
+#workshop #startgame{width:auto;margin:0}
+#workshop #deckProgress:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:100%;top:0;padding:8px 14px;background:#1e1b2cf5;border-color:#b79863;box-shadow:0 6px 18px #0006}
+#workshop #deckProgressBar{flex:1;min-width:65px;accent-color:#e2c389}
+#workshop .filters{display:flex;flex-wrap:wrap;gap:6px}
+#workshop .filters input{flex:1 1 190px}
+#workshop #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(192px,1fr));gap:14px}
+#workshop #cards .card{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:9px;border:1px solid color-mix(in srgb,var(--c) 55%,#171423);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 18%,#171423),#131421 65%);box-shadow:inset 0 0 0 4px #0c0d16,0 6px 15px #0006;scroll-margin:105px}
+#workshop .card .art{height:auto;aspect-ratio:5/4;border-radius:5px}
+#workshop .card strong{font:small-caps bold 18px Georgia;color:#fff0ce}
+#workshop .card small{font-size:12px;color:var(--c)}
+#workshop .card p{flex:1;font-size:13px;min-height:0;line-height:1.4}
+#workshop #cards .card:is(:hover,:focus-within,.chosen){border-color:var(--c);box-shadow:inset 0 0 0 3px #100d19,0 0 12px color-mix(in srgb,var(--c) 22%,transparent)}
+#workshop .adjust{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#workshop .adjust button{padding:3px;font-size:13px;margin:0}
+#workshop .adjust :is(.plus,.minus){font:bold 20px Georgia;background:#35334a}
+#workshop .adjust .plus:enabled{background:var(--c);color:#141321}
+#saved{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:6px}
+#deck{display:flex;flex-wrap:wrap;gap:4px}
+@media(max-width:720px){
+ #workshop .desk{display:block}
+ #workshop #cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #workshop .card strong{font-size:16px}
+ #workshop #cards .card{padding:6px}
+ #workshop .adjust button{min-height:42px;font-size:12px}
+ #workshop #deckProgress:not([hidden]){gap:4px 9px;padding:6px;font-size:13px}
+ #workshop .filters input{flex-basis:100%}
+ #workshop #deckProgressBar{display:none}
+}
+@media(max-width:350px){#workshop #cards{grid-template-columns:1fr}}
