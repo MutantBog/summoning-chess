@@ -23,3 +23,14 @@ for(const {name} of cards){
 }
 assert.equal(unique.size,56);
 console.log('Shared',shared.length,'distinct animated SVGs',unique.size);
+
+const fx=vm.runInContext('typeof SpellFX!=="undefined" && SpellFX',context);
+const sounds=vm.runInContext('typeof SpellAudio!=="undefined" && SpellAudio',context);
+for(const {name} of cards){
+  assert(fx.defs?.[name],name+' effect');
+  assert(fx.frames[fx.defs[name][1]],name+" motion");
+  assert(book.shapes[fx.defs[name][0]],name+' geometry');
+  assert(sounds.scores?.[name],name+' sound');
+}
+for(const map of [fx.defs,sounds.scores])assert.equal(new Set(Object.values(map).map(v=>JSON.stringify(v))).size,56);
+console.log('56 effect and 56 sound signatures');
