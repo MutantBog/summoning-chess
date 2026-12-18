@@ -3,7 +3,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const read = p => fs.readFileSync(p,'utf8');
 const chaos = read('chaos.html'), arcane = read('index.html');
-const cards = JSON.parse(chaos.match(/const cards=(\[.*?\]);const colors/)[1]);
+const inventory='assets/interface/chaos-catalog.js';
+assert(chaos.includes(inventory));
+const cards=vm.runInNewContext(read(inventory)+';cards.map((c,i)=>({...c,cast:castSteps[i]}))');
+assert(cards.every(c=>c.cast&&c.description&&c.max));
 const shared = arcane.match(/names=\[(.*?)\]/)[1].replaceAll("'",'').split(',');
 assert.equal(shared.length,6);
 assert.equal(new Set(cards.map(c=>c.name)).size,56);
@@ -34,3 +37,16 @@ for(const {name} of cards){
 }
 for(const map of [fx.defs,sounds.scores])assert.equal(new Set(Object.values(map).map(v=>JSON.stringify(v))).size,56);
 console.log('56 effect and 56 sound signatures');
+
+const animationCSS=read('assets/cards/card-animations.css');
+for(const {name} of cards){
+  for(const [,motion] of book.art(name).matchAll(/class="(motion-\w+|haste-runes)"/g)){
+    assert(animationCSS.includes('.'+motion+'{'),name+' missing '+motion);
+  }
+}
+assert(animationCSS.includes('prefers-reduced-motion'));
+assert(arcane.includes('Grimoire.art(names[k])')&&chaos.includes('Grimoire.art(c.name)'));
+for(const html of [arcane,chaos]){
+  for(const [,src] of html.matchAll(/(?:src|href)="(assets\/[^" ]+)"/g))assert(fs.existsSync(src),src);
+  for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(script);
+}

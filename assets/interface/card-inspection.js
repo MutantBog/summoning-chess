@@ -15,9 +15,11 @@ const CardLens = (() => {
   }
   function hide(){active=null;lens.hidden=true;lens.replaceChildren()}
   function show(card){
+    if(card?.classList.contains('padFocus') && active!==card)card.scrollIntoView({block:'nearest',inline:'nearest'});
     if(!card || !data.has(card) || !card.isConnected || !card.getClientRects().length ||
-        innerWidth<980 || document.querySelector('dialog[open]')) return hide();
+        document.querySelector('dialog[open]')) return hide();
     if(active===card)return;
+    if(innerWidth<980){if(card.classList.contains('padFocus'))active=card;return}
     active=card;
     const {name,school,description,cast,timing}=data.get(card);
     lens.style.setProperty('--accent',Grimoire.scenes[name].color);
@@ -31,8 +33,9 @@ const CardLens = (() => {
     lens.hidden=false;
   }
   const cardOf=node=>node.closest?.('.card');
-  document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')show(cardOf(e.target))});
-  document.addEventListener('pointerout',e=>{if(active && !active.contains(e.relatedTarget)) hide()});
+  document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse' && !active?.classList.contains('padFocus'))show(cardOf(e.target))});
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse' && active!==cardOf(e.target))show(cardOf(e.target))});
+  document.addEventListener('pointerout',e=>{if(active?.contains(e.target) && !active.contains(e.relatedTarget)) hide()});
   document.addEventListener('focusin',e=>show(cardOf(e.target)));
   document.addEventListener('focusout',hide);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});

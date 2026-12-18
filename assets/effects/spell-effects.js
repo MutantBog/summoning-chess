@@ -116,10 +116,11 @@ const SpellFX = (()=>{
     reverse:['rotate(150deg)','rotate(0)','rotate(-150deg)']
   };
   function play(name,board,square,{points=[],links=[],area=[],center,blocked=[],private:secret=false}={},reaction=0){
-    if(!board || !board.offsetWidth || !defs[name])return;
+    if(!board || !board.offsetWidth || !defs[name] || !board.animate)return;
     const [shape,action]=defs[name], color=secret?'#d6c9ed':Grimoire.scenes[name].color;
     const rect=board.getBoundingClientRect(), unit=rect.width/8, still=reduced();
     const layer=document.createElement('div');layer.className='castLight';
+    layer.setAttribute('aria-hidden','true');
     layer.dataset.spell=secret?'Concealed':name;
     layer.style.cssText=`position:absolute;pointer-events:none;z-index:10001;left:${rect.left+scrollX}px;top:${rect.top+scrollY}px;width:${rect.width}px;height:${rect.height}px;overflow:clip;color:${color}`;
     document.body.append(layer);
@@ -149,7 +150,23 @@ const SpellFX = (()=>{
       animate(e,[{opacity:0},{opacity:1,offset:.22},{transform:`translate(${u-x}px,${v-y}px)`,opacity:.95,offset:.9},{opacity:0,transform:`translate(${u-x}px,${v-y}px)`}],delay,520);
     }
     if(!still){
-      links.forEach(([i,j],n)=>trail(i,j,Math.min(300,n*56)));
+      links.forEach(([i,j],n)=>{
+        const delay=Math.min(300,n*56);
+        trail(i,j,delay);
+        if(!moves.has(name) || name==='Chaos Storm')return;
+        const piece=square(j)?.querySelector('.piece');
+        if(!piece)return;
+        const ghost=node(i,.8),[x,y]=xy(i),[u,v]=xy(j);
+        ghost.className='traveller';ghost.append(piece.firstElementChild.cloneNode(true));
+        ghost.firstElementChild.setAttribute('width','100%');ghost.firstElementChild.setAttribute('height','100%');
+        ghost.style.filter='drop-shadow(0 0 6px currentColor)';
+        const destination=`translate(${u-x}px,${v-y}px)`;
+        const blink=name==='Blink';
+        animate(ghost,[{transform:'scale(1)',opacity:1},
+          {transform:`translate(${(u-x)/2}px,${(v-y)/2}px) scale(${blink?.05:.86})`,opacity:blink?0:.88},
+          {transform:destination,opacity:1,offset:.93},{transform:destination,opacity:0}],delay,565);
+        piece.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{delay,duration:580,fill:'backwards'});
+      });
       if(name==='Awakening')points.forEach(i=>trail(null,i,0));
       if(name==='Black Hole')area.forEach(i=>trail(i,center,90));
       if(name==='Counterspell'){trail(24,points[0],0);trail(39,points[0],0)}

@@ -10,6 +10,13 @@ const assert=require('node:assert/strict');
  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())});
  const url=process.env.URL||'http://127.0.0.1:8731/';
  const run=fn=>page.evaluate(fn);
+
+ for(const [file,version] of [['index.html','v0.6.0'],['chaos.html','v0.5.0']]){
+  await page.goto(url+file);assert((await page.locator('body').innerText()).toLowerCase().includes(version));
+  if(file==='chaos.html'){await page.click('#auto');await page.click('#startgame');await page.click('#parityUpdates')}
+  else await page.click('#updates');
+  assert((await page.locator('dialog[open]').innerText()).toLowerCase().includes(version));
+ }
 for(const file of ['index.html','chaos.html']){
   await page.goto(url+file);
   const card=page.locator('.card').first(); await card.hover();
@@ -19,6 +26,109 @@ for(const file of ['index.html','chaos.html']){
   assert((await rail.boundingBox()).x >= (await run(()=>(document.querySelector('#cards')||document.querySelector('#board')).getBoundingClientRect().right)));
   await page.mouse.move(1,1); assert(!(await rail.isVisible()));
  }
+
+ await page.goto(url+'chaos.html');
+ assert.equal(await page.locator('#cards .card').count(),56);
+ assert.equal(await page.locator('#category').count(),1);
+ await page.selectOption('#category','legend');assert.equal(await page.locator('#cards .card').count(),5);
+ await page.selectOption('#category','all');await page.fill('#search','horizontal');
+ assert.equal(await page.locator('#cards .card strong').innerText(),'Firewall');
+
+ await page.locator('#cards button').filter({hasText:'+'}).first().click();assert.equal(await run(()=>total()),1);
+ await page.locator('#cards button').filter({hasText:'−'}).first().click();assert.equal(await run(()=>total()),0);
+ await page.fill('#search','');await page.fill('#name','Ember');await page.click('#auto');
+ const built=await run(()=>validDeck(deck)&&JSON.stringify(deck));assert(built);
+ await page.click('#save');await page.reload();await page.click('#library summary');await page.click('#saved button');
+ assert.equal(await run(()=>JSON.stringify(deck)),built);await page.click('#startgame');
+ assert.equal(await page.locator('#liveboard .sq').count(),64);console.log('Workshop filters, add/remove, save, reload, start');
+
+ await page.goto(url+'chaos.html');await page.click('#auto');await page.click('#startgame');
+ assert(await run(()=>{
+   G.reps={};G.b[22]={wall:true,life:3,appearance:'Firewall'};recordPosition();
+   G.b[22].appearance='Mirror Image';recordPosition();
+   return Object.keys(G.reps).length===1;
+ }),'visual metadata must not change repetition');
+
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ for(const file of ['index.html','chaos.html']){
+   await page.goto(url+file);
+   const chaos=file==='chaos.html';
+   if(chaos){
+     assert.equal(await run(()=>document.documentElement.scrollWidth),390);
+     await page.click('#auto');await page.click('#startgame');
+     await run(()=>{G.hand[0]=['Dimensional Rift','Temporal Reversal','Awakening','Counterspell','Black Hole','Army of the Fallen','Resurrection'];paint()});
+   }else await run(()=>{hand[1]=[...names,'Haste'];render()});
+   const first=page.locator(chaos?'#hand .card':'#bottom .card').first();
+   assert.equal(await run(()=>document.documentElement.scrollWidth),390);
+   assert(await first.evaluate(e=>e.clientWidth>=72),'hand readability');
+   assert.equal(await first.evaluate(e=>e.querySelector('svg').getAnimations({subtree:true}).length),0);
+   await first.scrollIntoViewIfNeeded();
+   const rect=await first.boundingBox();
+   const session=await page.context().newCDPSession(page);
+   await session.send('Emulation.setTouchEmulationEnabled',{enabled:true});
+   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+25,y:rect.y+30}]});
+   await page.waitForTimeout(620);
+   await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   assert(await page.locator(chaos?'#inspect':'#cardInfo').isVisible());
+   assert(!(await page.locator('#spellLens').isVisible()));
+   await session.send('Emulation.setTouchEmulationEnabled',{enabled:false});await session.detach();
+ }
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:940});
+ console.log('Mobile touch hold, hand readability, reduced motion');
+
+ await page.goto(url+'index.html');
+ await run(()=>{padActive=true;padAction(5);padPaint()});
+ assert(await page.locator('#spellLens').isVisible());
+ await run(()=>padAction(3));assert(await page.locator('#cardInfo').isVisible());
+ await page.goto(url+'chaos.html');
+ await page.click('#auto');await page.click('#startgame');
+ await run(()=>{
+   const pad={buttons:Array.from({length:17},(_,i)=>({pressed:i===5})),axes:[0,0]};
+   Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});
+ });
+ await page.waitForTimeout(180);
+ assert(await page.locator('#spellLens').isVisible());
+ await run(()=>{G.hidden=true;paint();navigator.getGamepads()[0].buttons[3].pressed=true});
+ await page.waitForTimeout(120);
+ assert(!(await page.locator('#spellLens').isVisible()));assert(!(await page.locator('#inspect').isVisible()));
+ console.log('Controller focus and hidden-hand inspection guard');
+
+ await page.goto(url+'index.html');
+ await page.selectOption('#mode','local');await page.click('#new');
+ await page.locator('#bottom .back').first().click();
+ await page.click('#sq52');await page.click('#sq36');
+ await page.waitForFunction(()=>moved&&!busy);
+ assert(await run(()=>st.b[36]==='P'&&st.c[36]>0));
+ await page.click('#end');await page.waitForFunction(()=>s===-1);
+ assert.equal(await page.locator('#bottom .card').count(),0);
+ await page.goto(url+'chaos.html');
+ await page.selectOption('#mode',{index:1});
+ for(let i=0;i<2;i++){await page.click('#auto');await page.click('#startgame')}
+ assert.equal(await page.locator('#hand .card').count(),0);
+ await page.click('#reveal');
+ await page.click('[data-square="52"]');await page.click('[data-square="36"]');
+ await page.waitForFunction(()=>G.moved&&!fxBusy);
+ assert(await run(()=>G.b[36].k==='p'&&G.b[36].c>0&&G.history.at(-1).replay));
+ await page.click('#endturn');
+ assert(await run(()=>G.s===1&&G.hidden&&$('liveboard').firstElementChild.dataset.square==='63'));
+ await page.click('#viewLastTurn');await page.waitForFunction(()=>$('lastReplay').naturalWidth>0);
+ console.log('Two-player starts, e2–e4, countdown, hidden handoff, Chaos rotation and replay');
+
+ await page.goto(url+'chaos.html');
+ await page.click('#auto');await page.click('#startgame');
+ await run(async()=>{
+  G.hand=[['Blink'],[]];paint();await cast('Blink',[48,40]);
+  if(!document.querySelector('.castLight .traveller'))throw Error('missing movement ghost');
+  if(!G.b[40]||G.b[48])throw Error('blink placement');
+ });
+ await page.waitForTimeout(1500);
+ assert.equal(await page.locator('.castLight').count(),0);
+
+ await page.goto(url+'chaos.html');
+ await run(()=>{paritySound=false;cards.forEach((c,i)=>preview(c,i));});
+ await page.waitForTimeout(550);
+ console.log('Collection demonstrations exercised');
 
  await page.goto(url+'chaos.html');
  assert.equal(await run(async()=>{
@@ -92,6 +202,33 @@ for(const file of ['index.html','chaos.html']){
    return tested.length;
  });
  assert.equal(played,55);console.log('Chaos:',played,'controlled resolutions, odd/even Counterspell and Ward');
+
+ await page.goto(url+'chaos.html'); await page.click('#auto');await page.click('#startgame');
+ await run(async()=>{
+   G.hand=[['Black Hole'],[]];G.turn[0]=6;G.b[27]=pc('p',1,27);G.b[27].fort=1;G.b[28]=pc('p',1,28);paint();
+   await cast('Black Hole',[27]);
+   if(!G.b[27]||G.b[28]||!document.querySelector('[data-spell="Fortify"] [data-at="27"]'))throw Error('missing destruction protection reveal');
+ });
+
+ await page.goto(url+'chaos.html');
+ await run(()=>{
+   const legends=cards.filter(c=>c.group===7);
+   legends.forEach(c=>add(c));if(legendary()!==2)throw Error('legendary limit');
+   for(let i=0;i<=cards[0].max;i++)add(cards[0]);if(deck.Haste!==cards[0].max)throw Error('quantity');
+   $('clear').click();$('auto').click();$('startgame').click();
+   G.hand[1]=['Stasis'];G.draw[1].push('Stasis');G.hand[0]=['Blink'];paint();
+   $('paritySound').click();if(paritySound)throw Error('mute');
+ });
+ await page.click('[data-square="52"]');await page.click('[data-square="36"]');
+ await page.waitForFunction(()=>G.moved&&!fxBusy);await page.click('#endturn');
+ await page.waitForFunction(()=>G.s===0&&G.turn[0]===2,null,{timeout:10000});
+ assert(await run(()=>G.history.some(x=>x.actor===1&&x.kind==='spell')&&!paritySound));
+ await page.goto(url+'index.html');
+ await run(()=>{hand[-1]=[];deck[-1]=[];hand[1]=['Haste'];render();$('sound').click()});
+ await page.click('#sq52');await page.click('#sq36');await page.waitForFunction(()=>moved&&!busy);await page.click('#end');
+ await page.waitForFunction(()=>turn===3&&s===1&&!busy,null,{timeout:10000});
+ assert(await run(()=>!soundOn));
+ console.log('AI reply in each mode, sound toggles, quantity and legendary limits');
 
  assert.deepEqual(errors,[]);
  } finally {await browser.close()}

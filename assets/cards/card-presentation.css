@@ -3,3 +3,11 @@
 .card .cardname{text-shadow:0 1px 3px #000}
 #infoArt .art,#inspectArt .art{width:100%;height:auto;max-height:32vh}
 #liveboard .gateSquare::after{content:"";position:absolute;inset:7% 18%;border:3px double #9cfff6;border-radius:50%;box-shadow:0 0 9px #41dde8,inset 0 0 10px #3437d2;pointer-events:none}
+/* A full hand can exceed the board width. Preserve card and discard targets. */
+#hand.hand,#bottom.hand{justify-content:safe center;overflow-x:auto;padding:15px 4px 6px;scroll-padding-inline:6px;scrollbar-width:thin}
+#hand.hand .card,#bottom.hand .card{flex:0 0 88px;min-width:88px;touch-action:pan-x pan-y}
+#hand.hand .card{height:144px}
+#hand.hand .cardname,#bottom.hand .cardname{font-size:11px;line-height:1.08;white-space:normal;overflow-wrap:anywhere}
+#hand.hand .discardCard{min-height:25px;font-size:11px;margin:0;width:100%}
+#hand.hand .cardtype,#bottom.hand .cardtype{font-size:9px}
+#liveboard .temporaryMagic{position:absolute;right:2px;top:2px;z-index:3;color:#ffd6ff;background:#331741;border:1px solid #ee9fff;border-radius:50%;font:12px/1.15 system-ui;width:1.2em;pointer-events:none}
