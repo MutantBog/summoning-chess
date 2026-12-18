@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
  const url=process.env.URL||'http://127.0.0.1:8731/';
  const run=fn=>page.evaluate(fn);
 
- for(const [file,version] of [['index.html','v0.6.0'],['chaos.html','v0.5.0']]){
+ for(const [file,version] of [['index.html','v0.6.1'],['chaos.html','v0.5.1']]){
   await page.goto(url+file);assert((await page.locator('body').innerText()).toLowerCase().includes(version));
   if(file==='chaos.html'){await page.click('#auto');await page.click('#startgame');await page.click('#parityUpdates')}
   else await page.click('#updates');
@@ -223,6 +223,7 @@ for(const file of ['index.html','chaos.html']){
  await page.waitForFunction(()=>G.moved&&!fxBusy);await page.click('#endturn');
  await page.waitForFunction(()=>G.s===0&&G.turn[0]===2,null,{timeout:10000});
  assert(await run(()=>G.history.some(x=>x.actor===1&&x.kind==='spell')&&!paritySound));
+ assert.equal(await page.locator('#lastSpell h2').innerText(),'Stasis');
  await page.goto(url+'index.html');
  await run(()=>{hand[-1]=[];deck[-1]=[];hand[1]=['Haste'];render();$('sound').click()});
  await page.click('#sq52');await page.click('#sq36');await page.waitForFunction(()=>moved&&!busy);await page.click('#end');

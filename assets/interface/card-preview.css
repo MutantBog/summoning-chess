@@ -1,18 +1,36 @@
-#spellLens {position:fixed;z-index:19;right:max(14px,calc(50vw - 665px));top:50%;transform:translateY(-50%);
+.spellPanel {position:fixed;z-index:19;right:max(14px,calc(50vw - 665px));top:50%;transform:translateY(-50%);
   box-sizing:border-box;width:clamp(260px,22vw,310px);padding:16px 19px;pointer-events:none;
   border:1px solid var(--accent);outline:1px solid #d2b57b66;outline-offset:-6px;border-radius:12px;
   text-align:left;color:#f3ecdd;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 17%,#10101e),#0c0e18 63%);
   box-shadow:0 16px 52px #000a;font:14px/1.4 system-ui}
-#spellLens small{display:block;color:var(--accent);font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
-#spellLens h2{font:small-caps 25px Georgia;color:#fff0cd;margin:3px 0 10px}
-#spellLens .art{width:100%;max-height:28vh;border-radius:4px}
-#spellLens p{margin:3px 0 7px;font:inherit;color:inherit}
+.spellPanel small{display:block;color:var(--accent);font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+.spellPanel h2{font:small-caps 25px Georgia;color:#fff0cd;margin:3px 0 10px}
+.spellPanel .art{width:100%;max-height:28vh;border-radius:4px}
+.spellPanel p{margin:3px 0 7px;font:inherit;color:inherit}
 @media(min-width:980px){
   body:has(#workshop:not([hidden])){box-sizing:border-box;max-width:1360px;padding-right:calc(clamp(260px,22vw,310px) + 36px)}
   body:has(#workshop:not([hidden])) #spellLens{right:max(14px,calc(50vw - 664px))}
 }
 @media(min-width:980px) and (max-width:1250px){
-  body:not(:has(#workshop:not([hidden]))){box-sizing:border-box;max-width:none;padding-right:285px}
+  body:not(:has(#workshop:not([hidden]))){box-sizing:border-box;max-width:none;padding-inline:clamp(224px,22vw,275px)}
 }
-@media(max-height:720px){#spellLens{font-size:12px;padding:10px 14px}#spellLens small{margin-top:4px}#spellLens .art{max-height:20vh}}
+@media(max-height:720px){.spellPanel{font-size:12px;padding:10px 14px}.spellPanel small{margin-top:4px}.spellPanel .art{max-height:20vh}}
 @media(max-width:979px),(max-height:480px){#spellLens{display:none}}
+
+/* The compact disclosure stays in flow, never over a square or a hand. */
+#opponentRecord [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#lastSpellToggle{max-width:100%;min-height:44px;padding:6px 12px;margin:5px auto;border:1px solid #9e8758;border-radius:8px;background:#1a1826;color:#f4e1bd;font:14px/1.4 Georgia,serif;cursor:pointer;white-space:normal}
+#lastSpellToggle::after{content:' ▾'}
+#lastSpellToggle[aria-expanded=true]::after{content:' ▴'}
+#lastSpellToggle:focus-visible{outline:3px solid #f8d894;outline-offset:2px}
+#lastSpell{right:auto;left:max(14px,calc(50vw - 665px));pointer-events:auto;max-height:calc(100dvh - 24px);overflow:auto;overflow-wrap:anywhere}
+#lastSpell header{font:small-caps 19px Georgia,serif;color:#f5dfac;letter-spacing:.5px;border-bottom:1px solid #af91695c;padding-bottom:8px}
+#lastSpell strong{display:block;margin:8px 0;color:#cebfaa;font:600 13px system-ui}
+#lastSpell[data-result=Resolved] strong{color:#99e8be}
+#lastSpell[data-result=Countered] strong{color:#ffaea9}
+@media(max-width:1250px),(max-height:599px){
+  #lastSpell{position:static;transform:none;width:min(100%,310px);margin:8px auto;max-height:none;overflow:visible}
+}
+@media(min-width:980px) and (max-width:1250px){
+  body:not(:has(#workshop:not([hidden]))) #spellLens{width:calc(clamp(224px,22vw,275px) - 22px);font-size:13px;padding:10px 14px}
+}

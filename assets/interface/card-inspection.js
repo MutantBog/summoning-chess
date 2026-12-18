@@ -2,7 +2,7 @@
 const CardLens = (() => {
   const data = new WeakMap();
   const lens = document.createElement('aside');
-  lens.id='spellLens'; lens.hidden=true; lens.setAttribute('aria-label','Spell inspection');
+  lens.id='spellLens'; lens.className='spellPanel'; lens.hidden=true; lens.setAttribute('aria-label','Spell inspection');
   let active;
   const observer = new IntersectionObserver(entries=>{
     for(const entry of entries) entry.target.classList.toggle('sleeping',!entry.isIntersecting);
@@ -21,16 +21,19 @@ const CardLens = (() => {
     if(active===card)return;
     if(innerWidth<980){if(card.classList.contains('padFocus'))active=card;return}
     active=card;
-    const {name,school,description,cast,timing}=data.get(card);
-    lens.style.setProperty('--accent',Grimoire.scenes[name].color);
-    lens.replaceChildren();
-    function add(tag,text){const el=document.createElement(tag);el.textContent=text;lens.append(el);return el}
+    present(lens,data.get(card));
+    lens.hidden=false;
+  }
+  function present(target,info){
+    const {name,school,description,cast,timing}=info;
+    target.style.setProperty('--accent',Grimoire.scenes[name].color);
+    target.replaceChildren();
+    function add(tag,text){const el=document.createElement(tag);el.textContent=text;target.append(el);return el}
     add('small',school);add('h2',name);
     add('div','').innerHTML=Grimoire.art(name);
     for(const [label,text] of [['Effect',description],['Casting',cast],['Timing',timing]]){
       add('small',label);add('p',text);
     }
-    lens.hidden=false;
   }
   const cardOf=node=>node.closest?.('.card');
   document.addEventListener('pointerover',e=>{if(e.pointerType==='mouse' && !active?.classList.contains('padFocus'))show(cardOf(e.target))});
@@ -47,5 +50,5 @@ const CardLens = (() => {
       if(active && (!active.isConnected || !active.getClientRects().length || document.querySelector('dialog[open]')))hide();
     }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden']});
   });
-  return {bind:(e,info)=>data.set(e,info),show,hide};
+  return {bind:(e,info)=>data.set(e,info),show,hide,present};
 })();
