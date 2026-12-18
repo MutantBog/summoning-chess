@@ -1,0 +1,18 @@
+#spellLens {position:fixed;z-index:19;right:max(14px,calc(50vw - 665px));top:50%;transform:translateY(-50%);
+  box-sizing:border-box;width:clamp(260px,22vw,310px);padding:16px 19px;pointer-events:none;
+  border:1px solid var(--accent);outline:1px solid #d2b57b66;outline-offset:-6px;border-radius:12px;
+  text-align:left;color:#f3ecdd;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 17%,#10101e),#0c0e18 63%);
+  box-shadow:0 16px 52px #000a;font:14px/1.4 system-ui}
+#spellLens small{display:block;color:var(--accent);font:bold 11px system-ui;letter-spacing:2px;text-transform:uppercase;margin-top:10px}
+#spellLens h2{font:small-caps 25px Georgia;color:#fff0cd;margin:3px 0 10px}
+#spellLens .art{width:100%;max-height:28vh;border-radius:4px}
+#spellLens p{margin:3px 0 7px;font:inherit;color:inherit}
+@media(min-width:980px){
+  body:has(#workshop:not([hidden])){box-sizing:border-box;max-width:1360px;padding-right:calc(clamp(260px,22vw,310px) + 36px)}
+  body:has(#workshop:not([hidden])) #spellLens{right:max(14px,calc(50vw - 664px))}
+}
+@media(min-width:980px) and (max-width:1250px){
+  body:not(:has(#workshop:not([hidden]))){box-sizing:border-box;max-width:none;padding-right:285px}
+}
+@media(max-height:720px){#spellLens{font-size:12px;padding:10px 14px}#spellLens small{margin-top:4px}#spellLens .art{max-height:20vh}}
+@media(max-width:979px),(max-height:480px){#spellLens{display:none}}
