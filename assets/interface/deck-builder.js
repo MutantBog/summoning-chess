@@ -5,9 +5,9 @@ function updateCounts(refresh=true){
   $('deckProgress').hidden=false;
   $('deckProgress').classList.toggle('complete',n===40);
   $('deckProgressCount').textContent=n+'/40 cards';
-  $('deckProgressRemaining').textContent=legends+'/2 legendary · '+(n===40?'Ready':(40-n)+' left');
+  $('deckProgressRemaining').textContent=legends+'/2 legendary · '+(deck['The Mist']||0)+'/2 Mist · '+(n===40?'Ready':(40-n)+' left');
   $('deckProgressBar').value=n;
-  $('count').textContent=n+'/40 cards · '+legends+'/2 legendary';
+  $('count').textContent=n+'/40 cards · '+legends+'/2 legendary · '+(deck['The Mist']||0)+'/2 Mist';
   $('deck').replaceChildren();
   for(const c of cards){
     if(!deck[c.name])continue;
@@ -20,7 +20,7 @@ function updateCounts(refresh=true){
     article.classList.toggle('chosen',!!qty);
     article.querySelector('small').textContent=c.school+(c.group===7?' · Legendary':'')+' · '+qty+'/'+c.max;
     article.querySelector('.minus').disabled=!qty;
-    article.querySelector('.plus').disabled=n>=40||qty>=c.max||(c.group===7&&legends>=2);
+    article.querySelector('.plus').disabled=n>=40||qty>=c.max||(c.group===7&&c.name!=="The Mist"&&legends>=2);
   }
   if(refresh && ['deck','available'].includes($('category').value))renderCollection();
 }
@@ -32,7 +32,7 @@ function renderCollection(){
   cards.forEach((c,i)=>{
     if(school!=='All'&&school!==c.school)return;
     const qty=deck[c.name]||0;
-    const capped=total()>=40||qty>=c.max||(c.group===7&&legendary()>=2);
+    const capped=total()>=40||qty>=c.max||(c.group===7&&c.name!=="The Mist"&&legendary()>=2);
     if(category==='legend'&&c.group!==7 || category==='deck'&&!qty || category==='available'&&capped)return;
     const search=[c.name,c.description,c.school,castSteps[i]].join(' ').toLowerCase();
     if(words.some(w=>!search.includes(w)))return;

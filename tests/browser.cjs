@@ -11,13 +11,13 @@ const assert=require('node:assert/strict');
  const url=process.env.URL||'http://127.0.0.1:8731/';
  const run=fn=>page.evaluate(fn);
 
- for(const [file,version] of [['index.html','v0.6.1'],['chaos.html','v0.5.1']]){
+ for(const [file,version] of [['arcane.html','v0.6.2'],['chaos.html','v0.5.8']]){
   await page.goto(url+file);assert((await page.locator('body').innerText()).toLowerCase().includes(version));
   if(file==='chaos.html'){await page.click('#auto');await page.click('#startgame');await page.click('#parityUpdates')}
   else await page.click('#updates');
   assert((await page.locator('dialog[open]').innerText()).toLowerCase().includes(version));
  }
-for(const file of ['index.html','chaos.html']){
+for(const file of ['arcane.html','chaos.html']){
   await page.goto(url+file);
   const card=page.locator('.card').first(); await card.hover();
   const rail=page.locator('#spellLens');
@@ -28,9 +28,9 @@ for(const file of ['index.html','chaos.html']){
  }
 
  await page.goto(url+'chaos.html');
- assert.equal(await page.locator('#cards .card').count(),56);
+ assert.equal(await page.locator('#cards .card').count(),57);
  assert.equal(await page.locator('#category').count(),1);
- await page.selectOption('#category','legend');assert.equal(await page.locator('#cards .card').count(),5);
+ await page.selectOption('#category','legend');assert.equal(await page.locator('#cards .card').count(),6);
  await page.selectOption('#category','all');await page.fill('#search','horizontal');
  assert.equal(await page.locator('#cards .card strong').innerText(),'Firewall');
 
@@ -51,7 +51,7 @@ for(const file of ['index.html','chaos.html']){
 
  await page.setViewportSize({width:390,height:844});
  await page.emulateMedia({reducedMotion:'reduce'});
- for(const file of ['index.html','chaos.html']){
+ for(const file of ['arcane.html','chaos.html']){
    await page.goto(url+file);
    const chaos=file==='chaos.html';
    if(chaos){
@@ -77,7 +77,7 @@ for(const file of ['index.html','chaos.html']){
  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:940});
  console.log('Mobile touch hold, hand readability, reduced motion');
 
- await page.goto(url+'index.html');
+ await page.goto(url+'arcane.html');
  await run(()=>{padActive=true;padAction(5);padPaint()});
  assert(await page.locator('#spellLens').isVisible());
  await run(()=>padAction(3));assert(await page.locator('#cardInfo').isVisible());
@@ -94,7 +94,7 @@ for(const file of ['index.html','chaos.html']){
  assert(!(await page.locator('#spellLens').isVisible()));assert(!(await page.locator('#inspect').isVisible()));
  console.log('Controller focus and hidden-hand inspection guard');
 
- await page.goto(url+'index.html');
+ await page.goto(url+'arcane.html');
  await page.selectOption('#mode','local');await page.click('#new');
  await page.locator('#bottom .back').first().click();
  await page.click('#sq52');await page.click('#sq36');
@@ -133,7 +133,7 @@ for(const file of ['index.html','chaos.html']){
  await page.goto(url+'chaos.html');
  assert.equal(await run(async()=>{
    let count=0;
-   for(const {name} of cards){
+   for(const {name} of cards.filter(c=>c.name!=='The Mist')){
      const offline=new OfflineAudioContext(1,16000,16000);
      SpellAudio.play(offline,name);
      const wave=(await offline.startRendering()).getChannelData(0);
@@ -142,7 +142,7 @@ for(const file of ['index.html','chaos.html']){
    }return count;
  }),56);console.log('Offline Web Audio: 56 non-silent renders below clipping');
 
- await page.goto(url+'index.html');
+ await page.goto(url+'arcane.html');
  await run(async()=>{
    for(const name of names){
      if(name==='Counterspell')continue;
@@ -159,15 +159,24 @@ for(const file of ['index.html','chaos.html']){
  });console.log('Arcane controlled casts and cancellation');
 
  await page.goto(url+'chaos.html');
- page.on('dialog',dialog=>dialog.accept());
+ await page.evaluate(()=>{new MutationObserver(()=>{const d=document.querySelector('#reactionDialog[open]');if(d)d.querySelector('#reactionChoices button')?.click()}).observe(document.getElementById('reactionDialog'),{attributes:true,attributeFilter:['open']})});
  await page.click('#auto');await page.click('#startgame');
  const played=await run(async()=>{
    const tested=[];
    paritySound=false;
    const initial=clone(G);
+   const originalCounter=counterVisual;
+   let observedCounters=[];
+   counterVisual=async(...args)=>{
+     const animation=originalCounter(...args);
+     const title=document.querySelector('.counterTitle');
+     if(!title||title.querySelector('.counterWord')?.textContent!=='COUNTERSPELL')throw Error('missing counter title');
+     if(document.querySelectorAll('.counterTitle').length!==1)throw Error('overlapping counters');
+     observedCounters.push(args[0]);await animation;
+   };
    // Keep the live cast, trial, counter, history and paint paths; supply controlled positions.
    async function exercise(k,t,count=0,ward=false){
-     G=clone(initial);G.ai=false;G.hidden=false;G.turn[0]=7;
+     observedCounters=[];G=clone(initial);G.ai=false;G.hidden=false;G.turn[0]=7;
      G.b=Array(64).fill(null);
      for(const [i,p,s] of [[60,'k',0],[4,'k',1],[35,'p',0],[36,'r',0],[27,'p',1],[26,'p',1]])G.b[i]=pc(p,s,i);
      G.b[35].i=51;G.b[27].w=+ward;
@@ -182,8 +191,8 @@ for(const file of ['index.html','chaos.html']){
      const layers=[...document.querySelectorAll('.castLight')];
      const names=layers.map(e=>e.dataset.spell);
      const hits=[...new Set(layers.flatMap(e=>[...e.querySelectorAll('[data-at]')].map(x=>+x.dataset.at)))].sort((a,b)=>a-b);
+     if(count){if(observedCounters.length!==count || names.includes(k)!==(count===2) || G.b[35].c!==count%2)throw Error('counter parity');return}
      if(!layers.length)throw Error('missing '+k);
-     if(count){if(names.filter(n=>n==='Counterspell').length!==count || names.includes(k)!==(count===2) || G.b[35].c!==count%2)throw Error('counter parity');return}
      if(ward){if(names.includes('Meteor')||!G.b[27]||G.b[27].w)throw Error('ward');return}
      if(SpellFX.hidden.has(k)&&(hits.length||names.includes(k)||G.log.includes(k)))throw Error('secret '+k);
      const expected={Firewall:[16,17,18],'Dimensional Rift':[16,17,24,25],'Mirror Image':[16],Portal:[16,17],
@@ -193,7 +202,7 @@ for(const file of ['index.html','chaos.html']){
      tested.push(k);
    }
    for(const {name:k} of cards){
-     if(k==='Counterspell')continue;
+     if(k==='Counterspell'||k==='The Mist')continue;
      const specific={Blink:[35,34],Recall:[35,51],Gust:[27,28],'Mind Control':[26,34],'Gravity Well':[27,28],Transposition:[35,36],Mimic:[35,36],Portal:[16,17],Phantom:[36],Guardian:[36],Firewall:[16],'Dimensional Rift':[16],'Mirror Image':[16]};
      const hostile=['Slow','Stasis','Eternal Prison','Banishment','Possession','Frostbite','Lightning Strike','Chain Lightning','Earthquake','Meteor','Polymorph','Dispel','Black Hole'];
      await exercise(k,specific[k]||(zero.has(k)?[]:[hostile.includes(k)?27:35]));
@@ -224,7 +233,7 @@ for(const file of ['index.html','chaos.html']){
  await page.waitForFunction(()=>G.s===0&&G.turn[0]===2,null,{timeout:10000});
  assert(await run(()=>G.history.some(x=>x.actor===1&&x.kind==='spell')&&!paritySound));
  assert.equal(await page.locator('#lastSpell h2').innerText(),'Stasis');
- await page.goto(url+'index.html');
+ await page.goto(url+'arcane.html');
  await run(()=>{hand[-1]=[];deck[-1]=[];hand[1]=['Haste'];render();$('sound').click()});
  await page.click('#sq52');await page.click('#sq36');await page.waitForFunction(()=>moved&&!busy);await page.click('#end');
  await page.waitForFunction(()=>turn===3&&s===1&&!busy,null,{timeout:10000});

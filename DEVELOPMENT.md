@@ -1,14 +1,14 @@
-# Summoning Chess · Arcane 0.6.1 / Chaos 0.5.1
+# Summoning Chess · Arcane 0.6.2 / Chaos 0.5.8
 
 Serve this directory intact. No build, network assets or game runtime dependencies. From the repository root:
 
     python -m http.server 8731 --bind 127.0.0.1
 
-Open http://127.0.0.1:8731/index.html or http://127.0.0.1:8731/chaos.html. Publish both pages and assets/ together if approved. Keep backups/ local. Baseline b633fc3 preserves the approved Haste. Use `git show b633fc3:index.html` to inspect it, not a backup copy.
+Open http://127.0.0.1:8731/index.html for the intro and title screen. The two links open arcane.html and chaos.html. Publish all three HTML pages and assets/ together. Keep backups/ local. Baseline b633fc3 preserves the approved Haste. Use `git show b633fc3:index.html` to inspect it, not a backup copy.
 
 ## Editing one spell
 
-- Spell names are keys. Find the name in assets/interface/chaos-catalog.js for its school, max, description and targeting. Keep card order stable. The six Arcane help entries are in index.html (`names`, `fullDesc`, `arcaneDetails`). Engines and game state remain in their original HTML (`opts`/`effect`/`cast` for Arcane, `arity`/`effect`/`trial`/`cast` for Chaos). Do not add audiovisual work to trial or AI simulation.
+- Spell names are keys. Find the name in assets/interface/chaos-catalog.js for its school, max, description and targeting. Keep card order stable. The six Arcane help entries are in arcane.html (`names`, `fullDesc`, `arcaneDetails`). Engines and game state remain in their original HTML (`opts`/`effect`/`cast` for Arcane, `arity`/`effect`/`trial`/`cast` for Chaos). Do not add audiovisual work to trial or AI simulation.
 - assets/cards/<school>.js defines each scene, ordered back to front. Layers: shape, x, y, scale, rotation in degrees, motion, material. Omitted values default to 50,40,1,0,breathe,metal. Use the 100 × 80 viewBox. See shared-art.js for paths, skies, per-instance gradient IDs and the approved Haste override. card-animations.css controls motion and accessibility; card-presentation.css handles hands and markers.
 - assets/effects/spell-effects.js: defs map names to path and motion, plan compares committed positions and links pieces by uid, play creates temporary pointer-transparent overlays. Chaos resolves Echo before presentation. Hidden casts use anonymous feedback rather than target, identity or sound; reveal cues occur on triggers. Keep cosmetic state out of repetition keys.
 - assets/audio/spell-sounds.js: scores are [voice, attack Hz, middle Hz, release Hz, spacing seconds]. At most three spell buses. Movement, targeting, teleport, capture and haptics remain in the pages.
@@ -25,7 +25,7 @@ Also run `node tests/last-spell.cjs` with the same NODE_PATH and CHROME for chai
 
 The catalog test checks coverage, unique signatures, animation references and page scripts. The browser test uses isolated storage, real click and emulated touch, controlled board/hand fixtures and offline audio. It exercises normal moves, counters, Ward, Fortify, secret masking, unusual targets, saves, AI replies and replay. It does not establish exhaustive gameplay correctness or device compatibility. Recheck visual balance, speaker levels, rumble and gamepad navigation on physical devices. Review workshop previews as illustrations, not legality simulations.
 
-Regression notes: coverage initially caught duplicate rise cues; browser checks caught mobile hand compression, controller hover loss on scroll, and cosmetic wall metadata influencing repetition. These have dedicated checks or distinct definitions now. The existing Chaos rules engine uses automatic revival placement, knight-only Ascension and a single blocking Mirror Image. Descriptions follow implementation. Existing browser-native Chaos counter prompts remain in place.
+Regression notes: coverage initially caught duplicate rise cues; browser checks caught mobile hand compression, controller hover loss on scroll, and cosmetic wall metadata influencing repetition. These have dedicated checks or distinct definitions now. The existing Chaos rules engine uses automatic revival placement, knight-only Ascension and a single blocking Mirror Image. Descriptions follow implementation. Chaos counter prompts were replaced with themed dialogs in v0.5.3.
 
 Reference: local 06-website-development/css/css-specifications/all-css/index.md chunk 3975, animation shorthand guidance only (edition not established). Owner requirements govern reduced motion and verification; no independent accessibility or release certification.
 

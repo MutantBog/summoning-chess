@@ -1,0 +1,1 @@
+Visual-only update from v0.5.3. Density mask applies only to cloud fill, not contour strokes. Revealed squares use 13% cloud density; friendly half 18%; concealed enemy half full density. Feathered edges. Existing visibility logic and audio unchanged. Syntax checked; live Safari rendering not verified.

@@ -18,7 +18,7 @@ const assert=require('node:assert/strict');
    assert.equal(await panel.locator('svg.art').count(),1);
  };
  for(const chaos of [false,true]){
-   await page.goto(url+(chaos?'chaos.html':'index.html'));
+   await page.goto(url+(chaos?'chaos.html':'arcane.html'));
    if(chaos){assert(!await panel.isVisible());await page.click('#auto');await page.click('#startgame')}
    assert(await panel.isVisible(),'desktop placeholder');
    assert((await panel.innerText()).includes('No public spell'));
@@ -63,7 +63,7 @@ const assert=require('node:assert/strict');
        G.s=1;G.hand=[[],['Ward','Echo','Meteor']];paint();await cast('Ward',[8]);await cast('Echo',[9]);
        await cast('Meteor',[60]);G.s=0;paint();
      });await expectSpell('Stasis','Resolved');
-     page.on('dialog',dialog=>dialog.accept());
+     await run(()=>{new MutationObserver(()=>{const d=document.querySelector('#reactionDialog[open]');if(d)d.querySelector('#reactionChoices button')?.click()}).observe(document.getElementById('reactionDialog'),{attributes:true,attributeFilter:['open']})});
      for(const depth of [1,2,3]){
        await page.evaluate(async n=>{
          G.s=1;G.hand=[Array(Math.ceil(n/2)).fill('Counterspell'),['Sanctuary',...Array(Math.floor(n/2)).fill('Counterspell')]];paint();

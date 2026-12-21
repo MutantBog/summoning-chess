@@ -1,0 +1,14 @@
+/* Keep navigation independent of either rules engine. A live match is not saved. */
+(() => {
+  const home = () => { location.replace('index.html?menu=1'); };
+  document.querySelectorAll('#mainMenu,[data-main-menu]').forEach(button => {
+    button.addEventListener('click', event => { event.preventDefault(); home(); });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.repeat || event.defaultPrevented) return;
+    // Respect the existing modal and mandatory reaction/promotion flow.
+    if (document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    home();
+  });
+})();

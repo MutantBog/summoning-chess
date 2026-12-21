@@ -55,7 +55,8 @@ const cards=[
   {"name": "Chaos Storm", "max": 1, "school": "Chaos", "group": 7, "description": "Randomly rearrange non-kings subject to king safety."},
   {"name": "Army of the Fallen", "max": 1, "school": "Chaos", "group": 7, "description": "Restore captured pawns to empty starting squares."},
   {"name": "Apocalypse", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy non-kings on central four squares; locked until turn six."},
-  {"name": "Temporal Reversal", "max": 1, "school": "Chaos", "group": 7, "description": "Reverse the opponent’s last eligible chess move only."}
+  {"name": "Temporal Reversal", "max": 1, "school": "Chaos", "group": 7, "description": "Reverse the opponent’s last eligible chess move only."},
+  {"name":"The Mist","max":2,"school":"Illusion","group":7,"description":"For five minutes, mist conceals enemy pieces except on squares threatened by your pieces. Two copies allowed outside the standard legendary limit."}
 ];
 const castingByName={
   "Haste": "Select a friendly summoning piece.",
@@ -115,4 +116,5 @@ const castingByName={
   "Apocalypse": "From personal turn six, cast without a target. Exempt from hand limit while locked.",
   "Temporal Reversal": "Select the spell to reverse the opponent’s last eligible chess move; spells and cards are not undone."
 };
+castingByName["The Mist"]="Cast without a target. Affects both players; recasting refreshes the five-minute timer.";
 const castSteps=cards.map(c=>castingByName[c.name]);
