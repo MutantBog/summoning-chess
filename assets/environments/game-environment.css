@@ -1,0 +1,29 @@
+/* The background is fixed to the viewport, outside the board and input layers. */
+html { background:#0e1016; }
+body.sc-environment-active { isolation:isolate; background:transparent !important; }
+#sc-environment {
+  position:fixed; inset:0; width:100%; height:100%; z-index:-1;
+  overflow:hidden; pointer-events:none; background-position:center;
+  background-size:cover; background-color:#10131d;
+}
+#sc-environment::after {
+  position:absolute; inset:0; content:""; pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(8,10,18,.42) 0%,rgba(8,10,18,.24) 52%,rgba(8,10,18,.26) 100%),
+    linear-gradient(180deg,rgba(8,10,18,.38),transparent 27%,transparent 68%,rgba(8,10,18,.40));
+}
+body.sc-environment-active #workshop > h1,
+body.sc-environment-active #workshop > p,
+body.sc-environment-active #workshop > a,
+body.sc-environment-active .label { text-shadow:0 1px 3px #000,0 0 8px #000; }
+.sc-environment-tools {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  flex-wrap:wrap; margin:5px auto 9px; font-size:12px; color:#eee5d1;
+}
+.sc-environment-tools [data-sc-environment-name] {
+  background:#151925c9; border:1px solid #a4875b77; border-radius:6px;
+  padding:5px 10px; text-shadow:0 1px 2px #000;
+}
+.sc-environment-tools button {
+  font-size:12px !important; padding:5px 9px !important; margin:0 !important;
+  min-height:32px;
+}

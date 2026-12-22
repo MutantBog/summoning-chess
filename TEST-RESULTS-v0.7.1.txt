@@ -1,0 +1,17 @@
+Shared 6 distinct animated SVGs 56
+56 effect and 56 sound signatures
+Page and asset links, WebP and exact 2 s approved Mist audio verified.
+Intro completion, skip, focus, reduced motion, return path and modal guard passed.
+Mist catalog, legal deck, waiting-knight attack reveal, hidden enemy, 5-minute timer, expiry, sound request and Counterspell parity passed.
+PASS shared menu rotation: 22 alternating mode choices, two wraparounds, stable reload
+PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings
+PASS storage restrictions, return URL fallback, cycle preserved without persistent storage
+PASS intro guard
+PASS all 20 approved WebP hashes and both game entry points
+PASS integrated initialization and labels
+PASS automatic portrait switching without rotating environment
+PASS shared graphics, event suppression in static/reduced motion
+PASS page lifecycle pause/resume/disposal
+PASS JavaScript syntax parsing for all three pages and all referenced scripts.
+Browser test: attempted, blocked at Chromium launch (missing browser executable);
+not established: real DOM layout, iPhone performance, controller regression or full game browser suite.

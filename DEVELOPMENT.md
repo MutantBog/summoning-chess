@@ -1,4 +1,4 @@
-# Summoning Chess · Arcane 0.6.2 / Chaos 0.5.8
+# Summoning Chess · Arcane 0.6.3 / Chaos 0.5.9
 
 Serve this directory intact. No build, network assets or game runtime dependencies. From the repository root:
 
@@ -30,3 +30,18 @@ Regression notes: coverage initially caught duplicate rise cues; browser checks 
 Reference: local 06-website-development/css/css-specifications/all-css/index.md chunk 3975, animation shorthand guidance only (edition not established). Owner requirements govern reduced motion and verification; no independent accessibility or release certification.
 
 Last-spell reference guidance (local library, not a conformance claim): under 06-website-development/accessibility/web-content-accessibility-guidelines/, understanding/21/reflow.html chunk 18 informed the 320 CSS px disclosure check; techniques/failures/F103.html chunk 1 informed the non-focus-stealing status announcement.
+
+
+## Environment integration v0.7.1
+
+- assets/environments/environment-config.js and environment-engine.js are
+  the approved background preview renderer and scene configuration.
+- rotation.js stores the last selected environment and graphics setting in
+  their own keys, independent of decks and match state. menu-rotation.js
+  advances the shared cycle only on menu link activation.
+- game-environment.js renders behind the viewport, never intercepting input.
+  Use SCGameEnvironment.pulse only for committed public events, never trials,
+  hidden spell plans or Mist-period reactions. All adapter errors are isolated
+  from existing rules.
+- The original v0.7.0 menu, rules, card art and sound files remain otherwise
+  unchanged. See README for new deterministic and optional browser tests.

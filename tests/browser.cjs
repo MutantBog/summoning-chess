@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
  const url=process.env.URL||'http://127.0.0.1:8731/';
  const run=fn=>page.evaluate(fn);
 
- for(const [file,version] of [['arcane.html','v0.6.2'],['chaos.html','v0.5.8']]){
+ for(const [file,version] of [['arcane.html','v0.6.3'],['chaos.html','v0.5.9']]){
   await page.goto(url+file);assert((await page.locator('body').innerText()).toLowerCase().includes(version));
   if(file==='chaos.html'){await page.click('#auto');await page.click('#startgame');await page.click('#parityUpdates')}
   else await page.click('#updates');

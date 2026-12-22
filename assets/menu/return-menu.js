@@ -1,6 +1,9 @@
 /* Keep navigation independent of either rules engine. A live match is not saved. */
 (() => {
-  const home = () => { location.replace('index.html?menu=1'); };
+  const home = () => {
+    const id = globalThis.SCGameEnvironment?.id;
+    location.replace('index.html?menu=1'+(id?'&lastEnvironment='+encodeURIComponent(id):''));
+  };
   document.querySelectorAll('#mainMenu,[data-main-menu]').forEach(button => {
     button.addEventListener('click', event => { event.preventDefault(); home(); });
   });
