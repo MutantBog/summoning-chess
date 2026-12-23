@@ -52,5 +52,7 @@ const LastSpell = (()=>{
       target.animate?.([{boxShadow:'0 0 24px var(--accent,#f8d894)'},{boxShadow:getComputedStyle(target).boxShadow}],750);
     }
   }
-  return {reset,settle,show};
+  function snapshot(){return [...latest.entries()]}
+  function restore(entries){reset();for(const [side,entry] of Array.isArray(entries)?entries:[]){if(Number.isInteger(side)&&entry&&Grimoire.scenes[entry.name]&&['Countered','Resolved'].includes(entry.result))latest.set(side,entry)}}
+  return {reset,settle,show,snapshot,restore};
 })();

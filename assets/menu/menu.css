@@ -107,3 +107,5 @@ nav{display:grid;gap:13px;width:min(100%,330px)}
   nav{margin-top:auto}
   .portal,.energy,.collision,.shockwave,.ember{top:49%}
 }
+
+.mode.resume{--edge:#d6b46c;--glow:#bd975d80;background:linear-gradient(115deg,#4a3525,#211b2a);grid-column:1/-1;min-height:52px}.mode[hidden]{display:none}.resume-detail{display:block;font:normal 12px/1.4 system-ui;letter-spacing:.06em;text-transform:none;text-align:center;color:#efdbb6;margin-top:3px}

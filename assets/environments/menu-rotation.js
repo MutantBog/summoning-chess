@@ -8,7 +8,7 @@
     if(!link) continue;
     link.addEventListener('click',event=>{
       if(event.defaultPrevented || document.getElementById('modeChoices').inert) return;
-      link.setAttribute('href',file+'?environment='+encodeURIComponent(rotation.next(location.search)));
+      link.setAttribute('href',file+'?environment='+encodeURIComponent(rotation.next(location.search))+'&new=1');
     });
   }
 })();

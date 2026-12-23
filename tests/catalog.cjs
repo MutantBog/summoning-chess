@@ -47,6 +47,6 @@ for(const {name} of cards.filter(c=>c.name!=="The Mist")){
 assert(animationCSS.includes('prefers-reduced-motion'));
 assert(arcane.includes('Grimoire.art(names[k])')&&chaos.includes('Grimoire.art(c.name)'));
 for(const html of [arcane,chaos]){
-  for(const [,src] of html.matchAll(/(?:src|href)="(assets\/[^" ]+)"/g))assert(fs.existsSync(src),src);
+  for(const [,src] of html.matchAll(/(?:src|href)="(assets\/[^" ]+)"/g))assert(fs.existsSync(src.split('?')[0]),src);
   for(const [,script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(script);
 }

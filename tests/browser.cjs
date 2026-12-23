@@ -11,14 +11,14 @@ const assert=require('node:assert/strict');
  const url=process.env.URL||'http://127.0.0.1:8731/';
  const run=fn=>page.evaluate(fn);
 
- for(const [file,version] of [['arcane.html','v0.6.3'],['chaos.html','v0.5.9']]){
-  await page.goto(url+file);assert((await page.locator('body').innerText()).toLowerCase().includes(version));
+ for(const [file,version] of [['arcane.html','v0.6.8'],['chaos.html','v0.5.15']]){
+  await page.goto(url+file+'?new=1');assert((await page.locator('body').innerText()).toLowerCase().includes(version));
   if(file==='chaos.html'){await page.click('#auto');await page.click('#startgame');await page.click('#parityUpdates')}
   else await page.click('#updates');
   assert((await page.locator('dialog[open]').innerText()).toLowerCase().includes(version));
  }
 for(const file of ['arcane.html','chaos.html']){
-  await page.goto(url+file);
+  await page.goto(url+file+'?new=1');
   const card=page.locator('.card').first(); await card.hover();
   const rail=page.locator('#spellLens');
   assert(await rail.isVisible(),file+' preview');
@@ -27,7 +27,7 @@ for(const file of ['arcane.html','chaos.html']){
   await page.mouse.move(1,1); assert(!(await rail.isVisible()));
  }
 
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  assert.equal(await page.locator('#cards .card').count(),57);
  assert.equal(await page.locator('#category').count(),1);
  await page.selectOption('#category','legend');assert.equal(await page.locator('#cards .card').count(),6);
@@ -36,13 +36,13 @@ for(const file of ['arcane.html','chaos.html']){
 
  await page.locator('#cards button').filter({hasText:'+'}).first().click();assert.equal(await run(()=>total()),1);
  await page.locator('#cards button').filter({hasText:'−'}).first().click();assert.equal(await run(()=>total()),0);
- await page.fill('#search','');await page.fill('#name','Ember');await page.click('#auto');
+ await page.fill('#search','');await page.hover('#draftBox');await page.fill('#name','Ember');await page.click('#auto');
  const built=await run(()=>validDeck(deck)&&JSON.stringify(deck));assert(built);
- await page.click('#save');await page.reload();await page.click('#library summary');await page.click('#saved button');
+ await page.click('#save');await page.reload();if(!await page.locator('#library').evaluate(e=>e.open))await page.click('#library summary');await page.hover('#saved .deck-case');await page.getByRole('button',{name:'Load',exact:true}).click();
  assert.equal(await run(()=>JSON.stringify(deck)),built);await page.click('#startgame');
  assert.equal(await page.locator('#liveboard .sq').count(),64);console.log('Workshop filters, add/remove, save, reload, start');
 
- await page.goto(url+'chaos.html');await page.click('#auto');await page.click('#startgame');
+ await page.goto(url+'chaos.html?new=1');await page.click('#auto');await page.click('#startgame');
  assert(await run(()=>{
    G.reps={};G.b[22]={wall:true,life:3,appearance:'Firewall'};recordPosition();
    G.b[22].appearance='Mirror Image';recordPosition();
@@ -52,7 +52,7 @@ for(const file of ['arcane.html','chaos.html']){
  await page.setViewportSize({width:390,height:844});
  await page.emulateMedia({reducedMotion:'reduce'});
  for(const file of ['arcane.html','chaos.html']){
-   await page.goto(url+file);
+   await page.goto(url+file+'?new=1');
    const chaos=file==='chaos.html';
    if(chaos){
      assert.equal(await run(()=>document.documentElement.scrollWidth),390);
@@ -77,11 +77,11 @@ for(const file of ['arcane.html','chaos.html']){
  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:940});
  console.log('Mobile touch hold, hand readability, reduced motion');
 
- await page.goto(url+'arcane.html');
+ await page.goto(url+'arcane.html?new=1');
  await run(()=>{padActive=true;padAction(5);padPaint()});
  assert(await page.locator('#spellLens').isVisible());
  await run(()=>padAction(3));assert(await page.locator('#cardInfo').isVisible());
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  await page.click('#auto');await page.click('#startgame');
  await run(()=>{
    const pad={buttons:Array.from({length:17},(_,i)=>({pressed:i===5})),axes:[0,0]};
@@ -94,7 +94,7 @@ for(const file of ['arcane.html','chaos.html']){
  assert(!(await page.locator('#spellLens').isVisible()));assert(!(await page.locator('#inspect').isVisible()));
  console.log('Controller focus and hidden-hand inspection guard');
 
- await page.goto(url+'arcane.html');
+ await page.goto(url+'arcane.html?new=1');
  await page.selectOption('#mode','local');await page.click('#new');
  await page.locator('#bottom .back').first().click();
  await page.click('#sq52');await page.click('#sq36');
@@ -102,7 +102,7 @@ for(const file of ['arcane.html','chaos.html']){
  assert(await run(()=>st.b[36]==='P'&&st.c[36]>0));
  await page.click('#end');await page.waitForFunction(()=>s===-1);
  assert.equal(await page.locator('#bottom .card').count(),0);
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  await page.selectOption('#mode',{index:1});
  for(let i=0;i<2;i++){await page.click('#auto');await page.click('#startgame')}
  assert.equal(await page.locator('#hand .card').count(),0);
@@ -115,7 +115,7 @@ for(const file of ['arcane.html','chaos.html']){
  await page.click('#viewLastTurn');await page.waitForFunction(()=>$('lastReplay').naturalWidth>0);
  console.log('Two-player starts, e2–e4, countdown, hidden handoff, Chaos rotation and replay');
 
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  await page.click('#auto');await page.click('#startgame');
  await run(async()=>{
   G.hand=[['Blink'],[]];paint();await cast('Blink',[48,40]);
@@ -125,12 +125,12 @@ for(const file of ['arcane.html','chaos.html']){
  await page.waitForTimeout(1500);
  assert.equal(await page.locator('.castLight').count(),0);
 
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  await run(()=>{paritySound=false;cards.forEach((c,i)=>preview(c,i));});
  await page.waitForTimeout(550);
  console.log('Collection demonstrations exercised');
 
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  assert.equal(await run(async()=>{
    let count=0;
    for(const {name} of cards.filter(c=>c.name!=='The Mist')){
@@ -142,7 +142,7 @@ for(const file of ['arcane.html','chaos.html']){
    }return count;
  }),56);console.log('Offline Web Audio: 56 non-silent renders below clipping');
 
- await page.goto(url+'arcane.html');
+ await page.goto(url+'arcane.html?new=1');
  await run(async()=>{
    for(const name of names){
      if(name==='Counterspell')continue;
@@ -158,7 +158,7 @@ for(const file of ['arcane.html','chaos.html']){
    if(!discard[-1].includes('Counterspell')||st.c[48]!==2)throw Error('Arcane cancel');
  });console.log('Arcane controlled casts and cancellation');
 
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  await page.evaluate(()=>{new MutationObserver(()=>{const d=document.querySelector('#reactionDialog[open]');if(d)d.querySelector('#reactionChoices button')?.click()}).observe(document.getElementById('reactionDialog'),{attributes:true,attributeFilter:['open']})});
  await page.click('#auto');await page.click('#startgame');
  const played=await run(async()=>{
@@ -212,14 +212,14 @@ for(const file of ['arcane.html','chaos.html']){
  });
  assert.equal(played,55);console.log('Chaos:',played,'controlled resolutions, odd/even Counterspell and Ward');
 
- await page.goto(url+'chaos.html'); await page.click('#auto');await page.click('#startgame');
+ await page.goto(url+'chaos.html?new=1'); await page.click('#auto');await page.click('#startgame');
  await run(async()=>{
    G.hand=[['Black Hole'],[]];G.turn[0]=6;G.b[27]=pc('p',1,27);G.b[27].fort=1;G.b[28]=pc('p',1,28);paint();
    await cast('Black Hole',[27]);
    if(!G.b[27]||G.b[28]||!document.querySelector('[data-spell="Fortify"] [data-at="27"]'))throw Error('missing destruction protection reveal');
  });
 
- await page.goto(url+'chaos.html');
+ await page.goto(url+'chaos.html?new=1');
  await run(()=>{
    const legends=cards.filter(c=>c.group===7);
    legends.forEach(c=>add(c));if(legendary()!==2)throw Error('legendary limit');
@@ -233,7 +233,7 @@ for(const file of ['arcane.html','chaos.html']){
  await page.waitForFunction(()=>G.s===0&&G.turn[0]===2,null,{timeout:10000});
  assert(await run(()=>G.history.some(x=>x.actor===1&&x.kind==='spell')&&!paritySound));
  assert.equal(await page.locator('#lastSpell h2').innerText(),'Stasis');
- await page.goto(url+'arcane.html');
+ await page.goto(url+'arcane.html?new=1');
  await run(()=>{hand[-1]=[];deck[-1]=[];hand[1]=['Haste'];render();$('sound').click()});
  await page.click('#sq52');await page.click('#sq36');await page.waitForFunction(()=>moved&&!busy);await page.click('#end');
  await page.waitForFunction(()=>turn===3&&s===1&&!busy,null,{timeout:10000});

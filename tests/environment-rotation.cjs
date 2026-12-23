@@ -27,7 +27,7 @@ assert.equal(ids.length,10);assert.equal(new Set(ids).size,10);
 for(let i=0;i<22;i++){
   const mode=i%2?'chaosMode':'arcaneMode';
   const href=choose('?menu=1',mode);
-  assert.equal(href,mode.replace('Mode','')+'.html?environment='+ids[i%10]);
+  assert.equal(href,mode.replace('Mode','')+'.html?environment='+ids[i%10]+'&new=1');
   const search=href.slice(href.indexOf('?'));
   const game=context(search);
   assert.equal(game.SCEnvironmentRotation.current(search),ids[i%10]);
@@ -47,10 +47,10 @@ console.log('PASS shared menu rotation: 22 alternating mode choices, two wraparo
 console.log('PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings');
 {
   session.clear();
-  assert.equal(choose('','arcaneMode','session'),'arcane.html?environment='+ids[0]);
-  assert.equal(choose('','chaosMode','session'),'chaos.html?environment='+ids[1]);
-  assert.equal(choose('?lastEnvironment='+ids[8],'arcaneMode','none'),'arcane.html?environment='+ids[9]);
-  assert.equal(choose('?lastEnvironment='+ids[9],'chaosMode','none'),'chaos.html?environment='+ids[0]);
+  assert.equal(choose('','arcaneMode','session'),'arcane.html?environment='+ids[0]+'&new=1');
+  assert.equal(choose('','chaosMode','session'),'chaos.html?environment='+ids[1]+'&new=1');
+  assert.equal(choose('?lastEnvironment='+ids[8],'arcaneMode','none'),'arcane.html?environment='+ids[9]+'&new=1');
+  assert.equal(choose('?lastEnvironment='+ids[9],'chaosMode','none'),'chaos.html?environment='+ids[0]+'&new=1');
   const c=context('?environment='+ids[5],'none'),events={},dest=[];
   c.SCGameEnvironment={id:ids[5]};
   c.location.replace=v=>dest.push(v);
@@ -58,7 +58,7 @@ console.log('PASS invalid/direct URL fallback, preserved cycle on direct link, s
   vm.runInContext(back,c);
   events.keydown({key:'Escape',defaultPrevented:false,repeat:false,preventDefault(){}});
   assert.deepEqual(dest,['index.html?menu=1&lastEnvironment='+ids[5]]);
-  assert.equal(choose(dest[0].split('?')[1],'chaosMode','none'),'chaos.html?environment='+ids[6]);
+  assert.equal(choose(dest[0].split('?')[1],'chaosMode','none'),'chaos.html?environment='+ids[6]+'&new=1');
 }
 console.log('PASS storage restrictions, return URL fallback, cycle preserved without persistent storage');
 {
@@ -77,7 +77,7 @@ console.log('PASS intro guard');
  for(const f of ['arcane.html','chaos.html']){
    const html=read(f);
    assert(html.includes('assets/environments/game-environment.js'));
-   assert(html.includes('data-sc-graphics'));assert(html.includes('content="0.7.1"'));
+   assert(html.includes('data-sc-graphics'));assert(html.includes('content="0.7.7"'));
  }
 }
 console.log('PASS all 20 approved WebP hashes and both game entry points');

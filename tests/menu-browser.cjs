@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
   await p.waitForURL('**/index.html?menu=1&lastEnvironment=*');
   assert(!await p.locator('#skipIntro').isVisible());
   await p.locator('#chaosMode').click();
-  await p.waitForURL('**/chaos.html?environment=02-volcanic-fortress');
+  await p.waitForURL('**/chaos.html?environment=02-volcanic-fortress&new=1');
   assert.equal(await p.locator('#cards .card').count(),57);
   await p.selectOption('#category','legend');
   const mist=p.locator('#cards .card').filter({has:p.getByText('The Mist',{exact:true})});

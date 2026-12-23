@@ -72,7 +72,7 @@ const assert=require('node:assert/strict');
        await expectSpell(depth===1?'Sanctuary':'Counterspell',depth%2?'Countered':'Resolved');
        await run(()=>{G.s=1;paint()});await expectSpell('Counterspell',depth===2?'Countered':'Resolved');
      }
-     await page.click('#exitmatch');assert(!await panel.isVisible());await page.click('#startgame');
+     await page.click('#exitmatch');await page.getByRole('button',{name:'Return to decks',exact:true}).click();await page.waitForFunction(()=>$('match').hidden);assert(!await panel.isVisible());await page.click('#startgame');
    }else{
      await run(()=>{
        ai=false;s=1;revealed=true;used=false;hand[1]=['Sanctuary','Counterspell'];hand[-1]=['Counterspell'];render();

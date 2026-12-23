@@ -1,4 +1,4 @@
-/* Keep navigation independent of either rules engine. A live match is not saved. */
+/* Keep navigation independent of either rules engine. Completed-action checkpoints are saved by the rules engines. */
 (() => {
   const home = () => {
     const id = globalThis.SCGameEnvironment?.id;

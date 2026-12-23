@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="game-version" content="0.7.1">
+<meta name="game-version" content="0.7.7">
 <meta name="theme-color" content="#0b0b16">
 <title>Summoning Chess</title>
 <link rel="preload" href="assets/menu/duel.webp" as="image">
 <link rel="stylesheet" href="assets/menu/menu.css">
+<script src="assets/interface/game-save.js" defer></script>
+<script src="assets/menu/resume.js" defer></script>
 <script src="assets/menu/menu.js" defer></script>
 <script src="assets/environments/environment-config.js" defer></script>
 <script src="assets/environments/rotation.js" defer></script>
@@ -31,6 +33,7 @@
     <nav id="modeChoices" aria-label="Choose a game mode">
       <a class="mode arcane" href="arcane.html" id="arcaneMode"><span class="mode-title">Arcane Mode</span></a>
       <a class="mode chaos" href="chaos.html" id="chaosMode"><span class="mode-title">Chaos Mode</span></a>
+      <a class="mode resume" href="#" id="resumeGame" hidden><span class="mode-title">Resume last game<small class="resume-detail"></small></span></a>
     </nav>
   </div>
   <button id="skipIntro" type="button" hidden>Skip intro <span aria-hidden="true">»</span></button>

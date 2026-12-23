@@ -1,6 +1,6 @@
-# Summoning Chess 0.7.1 — Animated Environments
+# Summoning Chess 0.7.7 — White AI opening, menus and rules
 
-A magical chess variant. Arcane v0.6.3 and Chaos v0.5.9.
+A magical chess variant. Arcane v0.6.8 and Chaos v0.5.15.
 
 ## Play
 
@@ -8,12 +8,60 @@ Open the repository root through an ordinary static web server or GitHub Pages. 
 
     python3 -m http.server 8731 --bind 127.0.0.1
 
-Then visit http://127.0.0.1:8731/. The opening sequence lasts about 4.1 seconds. Skip it with the on-screen control, Enter, Space, Escape, or controller A/Cross. Reduced motion is respected. Arcane and Chaos are separate choices; selecting Main menu or pressing Escape from an unobstructed game screen returns immediately to the menu without repeating the opening. Leaving a match ends it; saved Chaos decks remain in their existing browser storage. If a game dialog is open, resolve/close it first.
+Then visit http://127.0.0.1:8731/. The opening sequence lasts about 4.1 seconds. Skip it with the on-screen control, Enter, Space, Escape, or controller A/Cross. Reduced motion is respected. Arcane and Chaos are separate choices; selecting Main menu or pressing Escape from an unobstructed game screen returns immediately to the menu without repeating the opening. Resume last game restores your most recent unfinished match in the same browser. Saved Chaos decks remain in browser-local storage. If a game dialog is open, resolve/close it first.
 
 - `index.html` — intro and main menu (GitHub Pages entry point).
 - `arcane.html` — original Arcane gameplay.
 - `chaos.html` — Chaos deck workshop and match.
 - `assets/` — required local illustrations, audio, shared card artwork, effects and interface scripts. Upload this entire directory along with all three HTML pages.
+
+## Release 0.7.7
+
+Arcane v0.6.8 and Chaos v0.5.15 use explicit high-contrast option colors.
+Choose Play as Black in either game. White AI starts with a chess move and
+skips casting on that opening turn. Arcane New game and Chaos Restart repeat
+this behavior. Chaos now shows the same side and difficulty selectors in
+the workshop and above the board. Changing sides in a match asks before
+starting over, and the human keeps their deck when switching AI colors.
+Changing the level in the match keeps the current position.
+
+The updated script URLs and optional LastSpell snapshot avoid a failure
+observed with a cached v0.7.5 script. A save error can no longer block the
+AI scheduler or prevent leaving the board. Return to Decks opens the workshop
+and preserves the last successful save. Reloading the workshop stays there.
+Both modes include a short turn guide, an example countdown and expandable
+rules. Chaos rules are also available during deck setup.
+
+For local UI regression testing with Playwright and Chromium, run
+`node tests/turn-controls-browser.cjs` from the project root with the game
+served on localhost. Use the URL and CHROME variables described below.
+See TEST-RESULTS-v0.7.7.txt for this build's checks and limitations.
+
+## Release 0.7.6: AI and saved matches
+
+- Arcane v0.6.7 and Chaos v0.5.14 offer White AI (play Black) as well as Black AI (play White) and pass-and-play. The human side is displayed at the bottom. Choose AI difficulty 1–10; default 5. Both games allow in-match difficulty changes as of 0.7.7. Changing Arcane mode begins a new match. Chaos restart preserves both deck compositions, AI color and level.
+- The shared AI strategy ranks legal moves with material, position, readiness and visible protection. Higher levels reduce randomness and add bounded lookahead. Spell choices and counterspell probability also vary. The engine remains authoritative for legal moves and spells. Search is approximate in Chaos (especially portals, temporary effects, concealed information and future spells); level labels are not Elo ratings or empirically calibrated.
+- The main menu shows Resume last game when a browser-local checkpoint exists. Normal mode buttons start a new game; opening the same game URL after a refresh restores the checkpoint. Return to decks preserves the match until another match begins. The checkpoint includes board, turns, effects, hand/deck/discard, match configuration, last public spell, and history. Restored two-player hands are concealed until revealed. Mist uses its original wall-clock expiry.
+- One unfinished match is saved per browser origin/profile, not per mode, account, or online device. Each committed human action and start of turn is saved. Interrupting an animation or mandatory reaction may return to the preceding completed action; an interrupted AI turn restarts from that turn's beginning. Finishing the game removes the resume entry. A storage failure leaves the previous checkpoint intact and shows a warning. Clear browser storage to remove all browser-local data (including saved decks); do not do so merely to update the game.
+- The existing wizard art remains unchanged. Rigged 3D wizards are a future asset/animation milestone.
+
+## Portrait deck cases
+
+The draft and saved Chaos deck boxes use the 5:7 proportions of a playing card, retaining the original composition-based artwork, tilted perspective and visible box depth. Naming controls remain below the draft box.
+
+## Piece appearance hotfix
+
+This update preserves the 0.7.2 candidate gameplay and fixes duplicated inline SVG gradient identifiers in pieces. Every piece, demonstration, inspection and animated copy gets an independent paint identifier and opaque fallback. Waiting badges in both modes now match the user-provided Arcane reference style: a 20px minimum width, 13px bold numeral, two-pixel dark outline, full rune color, and lower-right placement. No piece shapes, palette, spells, timing or rules have changed.
+
+## Refinement candidate
+
+- Countdown badges use compact edge-positioned numbers in both modes. Chaos now displays no more than two waiting turns, matching Arcane. The internal timer remains three until the owner’s next turn begins, preserving two missed owner turns.
+- Chaos restart repeats the initial two deck compositions and match mode with a fresh shuffle. Return-to-decks requests wait for any in-flight move or spell reaction and prompt before discarding the match.
+- Chaos hand limit is eight, with the original five starting cards, normal draw and locked-legendary exemption. The fan offers cursor/touch surveying.
+- New Deck offers Custom or Pre-built. Custom random completion covers useful schools and seeded tests confirm legal decks. Fill Remaining retains all selected quantities, even with 39 or 40 selected. Pre-built themes are fixed school-based recipes. Balance is heuristic, not yet competitively calibrated.
+- Draft/saved decks use CSS perspective deck cases whose art and colors are drawn from the actual card composition. Five slots per browser (no accounts yet); legacy records beyond five are preserved in a browser-local archive key. A user must delete a deck before saving a sixth.
+- Preview uses actual gameplay chess piece art, shared spell effects and sound. The positions are illustrations, not actual legality simulations. The Mist uses the existing approved WAV.
+- This is a candidate, not a production-qualified release. Read WORK-PACKAGES-v0.7.2.md before progressing.
 
 ## Animated environments
 
@@ -51,11 +99,14 @@ Extract the contents of the release ZIP at the **root** of the existing reposito
 
 ## Verification
 
+    node tests/ai-resume.cjs
     node tests/catalog.cjs
+    node tests/refinement.cjs
+    node tests/piece-art.cjs
     node tests/menu-mist.cjs
     node tests/environment-rotation.cjs
 
-These passed for this release. The new test exercises the actual rotation and
+These passed for this candidate. The environment test exercises the actual rotation and
 menu-link code, including 22 alternating choices across two full wraparounds,
 reload, direct-link behavior, storage fallbacks, graphics persistence, intro
 guard and SHA-256 verification of the 20 approved artwork files.
@@ -76,6 +127,7 @@ binary, plus the HTTP server above):
     node tests/environment-browser.cjs
     node tests/browser.cjs
     node tests/last-spell.cjs
+    node tests/refinement-browser.cjs
 
 Browser tests could not be executed here because the Chromium binary was
 unavailable. Live game layout, actual mobile performance and controller-based

@@ -1,4 +1,4 @@
-# Summoning Chess · Arcane 0.6.3 / Chaos 0.5.9
+# Summoning Chess · Arcane 0.6.6 / Chaos 0.5.13
 
 Serve this directory intact. No build, network assets or game runtime dependencies. From the repository root:
 
@@ -45,3 +45,38 @@ Last-spell reference guidance (local library, not a conformance claim): under 06
   from existing rules.
 - The original v0.7.0 menu, rules, card art and sound files remain otherwise
   unchanged. See README for new deterministic and optional browser tests.
+
+
+## Refinement v0.7.2
+
+Pure deck-composition and seeded prebuilt recipes are in
+assets/interface/deck-composer.js. No inference model is required in-game.
+The current draft and saved case cover are presentation of a composition, not
+game state; native browser storage is still used. Five saved records are
+visible; older records are archived under summoning-chaos-decks-v1-legacy-archive.
+
+The move engine still uses c=3 as the internal clock (decrements at each owner
+turn start). displayedChaosCountdown caps the number at 2, matching the prior
+Arcane behavior and preserving the two missed-turn design. No spell duration
+or check/capture rule was changed. The new navigation queue defers until the
+active action or mandatory reaction finishes; it cancels the not-yet-started
+AI timer before confirmation. Restart clones both initial deck lists rather
+than reconstructing from a partially played hand/draw/discard.
+
+ChaosDemo is illustrative only; it renders the existing pieceArt and invokes
+the same SpellFX and SpellAudio machinery. HandFan calculates stable card
+hit-test positions; hover/touch changes only the fan presentation, not match
+state. Direct device QA is still required (see WORK-PACKAGES-v0.7.2.md).
+
+## v0.7.3 appearance hotfix
+
+The new shared assets/interface/piece-art.js renderer owns a monotonically increasing gradient ID per piece SVG, all instances including previews and replay. Its clone helper renews paint IDs for capture fragments and moving spell ghosts, with solid fill fallbacks. The shapes and original two-color gradients are unchanged.
+Waiting badges in both modes use a 14px circle and a high-contrast 10.5px numeral placed at the lower-right rune edge.
+
+## v0.7.4 reference countdown badge
+
+Both modes use the original Arcane countdown style matching the owner reference: 13px bold numeral, 20px minimum width, 2px dark border, rune-colored background, lower-right position. The unique gradients from v0.7.3 and all game logic remain intact.
+
+## v0.7.5 portrait deck cases
+
+The case cover is constrained to portrait 5:7 proportions and centered, with flex artwork, a two-line deck name and card count. All storage and deck generation logic is unchanged.

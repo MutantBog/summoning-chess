@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const flag = 'summoning-title-intro-seen-v1';
   let returning = new URLSearchParams(location.search).get('menu') === '1';
-  try { returning ||= sessionStorage.getItem(flag) === 'yes'; } catch (_) {}
+  try { returning=returning|| sessionStorage.getItem(flag) === 'yes'; } catch (_) {}
   let intro = false, timer;
   function finish(transition = false) {
     if (!intro) return;
@@ -50,9 +50,10 @@
   reduced.addEventListener?.('change',e=>{if(e.matches)finish(false)});
   addEventListener('pageshow',e=>{if(e.persisted)finish(false)});
   // Standard gamepad navigation: D-pad/stick to focus, A/Cross to choose.
-  const links=[...choices.querySelectorAll('a')];
+  let links=[...choices.querySelectorAll('a')].filter(a=>!a.hidden);
   let selected=0,previous=new Map();
   function tick(){
+    links=[...choices.querySelectorAll('a')].filter(a=>!a.hidden);selected=Math.min(selected,links.length-1);
     const active=new Map();
     for(const pad of navigator.getGamepads?.()||[]){
       if(!pad)continue;

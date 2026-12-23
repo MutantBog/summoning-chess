@@ -157,7 +157,7 @@ const SpellFX = (()=>{
         const piece=square(j)?.querySelector('.piece');
         if(!piece)return;
         const ghost=node(i,.8),[x,y]=xy(i),[u,v]=xy(j);
-        ghost.className='traveller';ghost.append(piece.firstElementChild.cloneNode(true));
+        ghost.className='traveller';ghost.append(PieceArt.clone(piece.firstElementChild));
         ghost.firstElementChild.setAttribute('width','100%');ghost.firstElementChild.setAttribute('height','100%');
         ghost.style.filter='drop-shadow(0 0 6px currentColor)';
         const destination=`translate(${u-x}px,${v-y}px)`;
