@@ -12,7 +12,7 @@ assert.equal(shared.length,6);
 assert.equal(new Set(cards.map(c=>c.name)).size,57);
 const context = vm.createContext({});
 for(const [,src] of chaos.matchAll(/<script src="(assets\/(?:cards|effects|audio)\/[^" ]+)"/g)) {
-  assert(arcane.includes(src)); vm.runInContext(read(src),context,{filename:src});
+  assert(arcane.includes(src)); vm.runInContext(read(src.split('?')[0]),context,{filename:src});
 }
 assert.equal(vm.runInContext('typeof Grimoire',context),'object');
 const book = vm.runInContext('Grimoire',context);

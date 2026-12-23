@@ -1,0 +1,97 @@
+Summoning Chess 0.7.8 · Arcane 0.6.9 · Chaos 0.5.16
+=== tests/catalog.cjs ===
+Shared 6 distinct animated SVGs 56
+56 effect and 56 sound signatures
+=== tests/menu-mist.cjs ===
+Page and asset links, WebP and exact 2 s approved Mist audio verified.
+Intro completion, skip, focus, reduced motion, return path and modal guard passed.
+Mist catalog, legal deck, waiting-knight attack reveal, hidden enemy, 5-minute timer, expiry, sound request and Counterspell parity passed.
+=== tests/environment-rotation.cjs ===
+PASS shared menu rotation: 22 alternating mode choices, two wraparounds, stable reload
+PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings
+PASS storage restrictions, return URL fallback, cycle preserved without persistent storage
+PASS intro guard
+PASS all 20 approved WebP hashes and both game entry points
+=== tests/environment-renderer.cjs ===
+PASS integrated initialization and labels
+PASS automatic portrait switching without rotating environment
+PASS shared graphics, event suppression in static/reduced motion
+PASS page lifecycle pause/resume/disposal
+=== tests/refinement.cjs ===
+PASS 500 distinct-seed balanced builds, 3500 partial-fill cases (0–40), deterministic pre-built themes and illegal input rejection
+PASS all 57 illustrative scene fixtures contain valid board positions and chess piece IDs; shared Arcane/Chaos piece renderer
+PASS countdown display + unchanged two missed owner turns; restart retains exact decks; deferred return restores workshop
+PASS all hand-limit paths updated to eight by source inspection
+=== tests/piece-art.cjs ===
+PASS 96 independent paint IDs (board, hidden workshop, inspection), 32 capture copies, opaque fallbacks, common renderer and moving spell integration
+PASS rasterized all 32 pieces: opaque base interiors and consistent repeated-piece colors
+=== tests/ai-resume.cjs ===
+PASS ten distinct AI profiles, deeper search avoids tactical bait, atomic save, mode guard and quota preservation
+PASS Arcane White AI initial schedule, level restore, exact board/deck/hand/turn resume without draw, local hand privacy, all 20 color/level legal selections
+PASS Chaos White AI initial schedule, exact snapshot and match setup, 20 complete AI turns across both colors/levels using actual legal and spell rules, local privacy and no duplicate draw
+=== tests/figures.cjs ===
+PASS 20 distinct 3D poses, ten automatic stances per side, mirrored hand and staff projections, high and low gestures, return to idle
+
+Browser exercises in Qt WebEngine
+The desktop and compact layouts used simulated viewports. The test host supplied
+Element.replaceChildren compatibility, muted audio and disabled gamepad input.
+No checks of real touch hardware, controllers, device frame rates or audible output.
+The Playwright suites require a separate Chromium binary and were not run.
+
+tests/wizards.js passed in both modes at 1366x940 and 390x844 with the
+background renderer omitted. Both modes passed again at 412x915 with
+the environment renderer enabled. The game retained its original timing.
+The first run identified incomplete Web Animations keyframes in Counterspell.
+The starting transform and the final pull transform now have explicit values.
+
+Results at 412x915
+arcane
+PASS two wizards outside squares
+PASS both meshes painted
+PASS wizard 0 cast
+PASS lit cast effect
+PASS Stasis applied to e7
+PASS wizard 0 move
+PASS lit move effect
+PASS pawn reached e4
+PASS wizard 1 cast
+PASS lit cast effect
+PASS wizard toggle and fallback
+PASS black viewer at bottom
+PASS static graphics retain still models
+chaos
+PASS two wizards outside squares
+PASS both meshes painted
+PASS wizard 0 cast
+PASS lit cast effect
+PASS Stasis applied to e7
+PASS wizard 0 move
+PASS lit move effect
+PASS pawn reached e4
+PASS wizard 1 cast
+PASS lit cast effect
+PASS concealed target stays private
+PASS no wizard target through Mist
+PASS wizard toggle and fallback
+PASS black viewer at bottom
+PASS static graphics retain still models
+tests/turn-controls.js at 393x852
+arcane
+PASS White opening level 10
+PASS White opens again level 1
+PASS readable rules
+chaos
+PASS White opening level 10
+PASS White opens again level 1
+PASS readable rules
+PASS change sides from board
+PASS return to decks and cancel, saved game intact
+Standalone viewer at 1200x760 and 390x844
+1200x760
+PASS figure switch, rotation and stance
+PASS cast pressed
+PASS move pressed
+390x844
+PASS figure switch, rotation and stance
+PASS cast pressed
+PASS move pressed

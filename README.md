@@ -1,6 +1,12 @@
-# Summoning Chess 0.7.7 — White AI opening, menus and rules
+# Summoning Chess 0.7.9 — Card previews
 
-A magical chess variant. Arcane v0.6.8 and Chaos v0.5.15.
+A magical chess variant. Arcane v0.6.10 and Chaos v0.5.17.
+
+During matches, wide screens place spell previews outside the wizards. Laptop layouts stack each wizard and preview. The illustration scales to leave room for the spell text. On smaller screens, tap Opponent’s Last Spell to read its details, scroll if needed, then tap Close to return to the same board position. Hold a card in your hand to read its effect and casting instructions.
+
+See TEST-RESULTS-v0.7.9.txt for the checks performed on this release.
+
+The two 3D wizards follow the board orientation. They guide pieces with a gesture and channel spells through their staffs and hands. Each has ten idle stances. Use the Wizards button next to Graphics to hide or show them. The setting is saved locally. Static graphics and reduced motion keep the figures still. The models use a local software renderer and need no downloads or WebGL. Open wizard-preview.html to inspect the figures individually or try each pose.
 
 ## Play
 
@@ -35,7 +41,7 @@ rules. Chaos rules are also available during deck setup.
 For local UI regression testing with Playwright and Chromium, run
 `node tests/turn-controls-browser.cjs` from the project root with the game
 served on localhost. Use the URL and CHROME variables described below.
-See TEST-RESULTS-v0.7.7.txt for this build's checks and limitations.
+See TEST-RESULTS-v0.7.7.txt for the previous release.
 
 ## Release 0.7.6: AI and saved matches
 
@@ -43,7 +49,7 @@ See TEST-RESULTS-v0.7.7.txt for this build's checks and limitations.
 - The shared AI strategy ranks legal moves with material, position, readiness and visible protection. Higher levels reduce randomness and add bounded lookahead. Spell choices and counterspell probability also vary. The engine remains authoritative for legal moves and spells. Search is approximate in Chaos (especially portals, temporary effects, concealed information and future spells); level labels are not Elo ratings or empirically calibrated.
 - The main menu shows Resume last game when a browser-local checkpoint exists. Normal mode buttons start a new game; opening the same game URL after a refresh restores the checkpoint. Return to decks preserves the match until another match begins. The checkpoint includes board, turns, effects, hand/deck/discard, match configuration, last public spell, and history. Restored two-player hands are concealed until revealed. Mist uses its original wall-clock expiry.
 - One unfinished match is saved per browser origin/profile, not per mode, account, or online device. Each committed human action and start of turn is saved. Interrupting an animation or mandatory reaction may return to the preceding completed action; an interrupted AI turn restarts from that turn's beginning. Finishing the game removes the resume entry. A storage failure leaves the previous checkpoint intact and shows a warning. Clear browser storage to remove all browser-local data (including saved decks); do not do so merely to update the game.
-- The existing wizard art remains unchanged. Rigged 3D wizards are a future asset/animation milestone.
+- The original wizard artwork remains on the menu. The match figures arrived in 0.7.8.
 
 ## Portrait deck cases
 
@@ -129,7 +135,8 @@ binary, plus the HTTP server above):
     node tests/last-spell.cjs
     node tests/refinement-browser.cjs
 
-Browser tests could not be executed here because the Chromium binary was
-unavailable. Live game layout, actual mobile performance and controller-based
-navigation should be checked locally before publishing. Set NODE_PATH, CHROME
-and URL if needed; see DEVELOPMENT.md.
+## Wizard checks
+
+Run `node tests/figures.cjs` to verify all ten poses, both characters and the projected action points. The in-game exercise in `tests/wizards.js` changes the current test match and saves it. Run it only in a disposable browser profile with a fresh game at normal graphics settings. Use `?new=1` when opening each mode. The preview page runs independently of game saves.
+
+The standard Playwright suites need a Chromium executable. Set NODE_PATH, CHROME and URL as described in DEVELOPMENT.md.

@@ -1,0 +1,83 @@
+Summoning Chess v0.7.9 — Arcane v0.6.10 and Chaos v0.5.17
+Card previews and mobile readers
+
+Qt WebEngine layout tests, simulated browser sizes in CSS pixels
+The test harness loaded the game pages locally, supplied replaceChildren for
+the older browser, muted audio, stubbed gamepads and used static graphics.
+The tests populated sample hand and public spell data in a temporary session.
+The compact reader and hand inspection dialogs were opened programmatically.
+Physical phone gestures and the separate Playwright suite remain unverified.
+
+Both modes passed the following measurements
+- Both side previews fit the viewport with no overlap with a wizard or square.
+- Artwork stays above effect text. Timing remains inside the panel.
+- Each mode's full catalog was checked at 980x640, 1251x640, 1366x768
+  and 1898x940. Only the right preview is pinned at 980px wide.
+- At 320x568, 390x844 and 844x390 the compact last-spell reader opened
+  and closed with the board at the original scroll position. Close remained
+  reachable and all text could be read. Hand inspection also had a visible close control.
+- The wizard and board rendering tests below ran separately with Node.
+
+arcane-again
+PASS 390x844 DONE
+PASS 320x568 DONE
+PASS 844x390 DONE
+PASS 980x640 DONE
+PASS 1024x768 DONE
+PASS 1251x640 DONE
+PASS 1366x768 DONE
+PASS 1440x900 DONE
+PASS 1898x940 DONE
+chaos-checks
+PASS 980x640 DONE
+PASS 390x844 DONE
+PASS 320x568 DONE
+PASS 844x390 DONE
+PASS 1024x768 DONE
+PASS 1251x640 DONE
+PASS 1440x900 DONE
+PASS 1898x940 DONE
+arcane-all
+PASS 980x640 DONE
+PASS 1251x640 DONE
+PASS 1366x768 DONE
+PASS 1898x940 DONE
+chaos-all
+PASS 980x640 DONE
+PASS 980x481 DONE
+PASS 1251x640 DONE
+PASS 1251x840 DONE
+PASS 1366x768 DONE
+PASS 1898x940 DONE
+=== tests/catalog.cjs ===
+Shared 6 distinct animated SVGs 56
+56 effect and 56 sound signatures
+=== tests/menu-mist.cjs ===
+Page and asset links, WebP and exact 2 s approved Mist audio verified.
+Intro completion, skip, focus, reduced motion, return path and modal guard passed.
+Mist catalog, legal deck, waiting-knight attack reveal, hidden enemy, 5-minute timer, expiry, sound request and Counterspell parity passed.
+=== tests/environment-rotation.cjs ===
+PASS shared menu rotation: 22 alternating mode choices, two wraparounds, stable reload
+PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings
+PASS storage restrictions, return URL fallback, cycle preserved without persistent storage
+PASS intro guard
+PASS all 20 approved WebP hashes and both game entry points
+=== tests/environment-renderer.cjs ===
+PASS integrated initialization and labels
+PASS automatic portrait switching without rotating environment
+PASS shared graphics, event suppression in static/reduced motion
+PASS page lifecycle pause/resume/disposal
+=== tests/refinement.cjs ===
+PASS 500 distinct-seed balanced builds, 3500 partial-fill cases (0–40), deterministic pre-built themes and illegal input rejection
+PASS all 57 illustrative scene fixtures contain valid board positions and chess piece IDs; shared Arcane/Chaos piece renderer
+PASS countdown display + unchanged two missed owner turns; restart retains exact decks; deferred return restores workshop
+PASS all hand-limit paths updated to eight by source inspection
+=== tests/piece-art.cjs ===
+PASS 96 independent paint IDs (board, hidden workshop, inspection), 32 capture copies, opaque fallbacks, common renderer and moving spell integration
+PASS rasterized all 32 pieces: opaque base interiors and consistent repeated-piece colors
+=== tests/ai-resume.cjs ===
+PASS ten distinct AI profiles, deeper search avoids tactical bait, atomic save, mode guard and quota preservation
+PASS Arcane White AI initial schedule, level restore, exact board/deck/hand/turn resume without draw, local hand privacy, all 20 color/level legal selections
+PASS Chaos White AI initial schedule, exact snapshot and match setup, 20 complete AI turns across both colors/levels using actual legal and spell rules, local privacy and no duplicate draw
+=== tests/figures.cjs ===
+PASS 20 distinct 3D poses, ten automatic stances per side, mirrored hand and staff projections, high and low gestures, return to idle

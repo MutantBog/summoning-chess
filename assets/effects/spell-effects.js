@@ -147,7 +147,7 @@ const SpellFX = (()=>{
     function trail(from,to,delay){
       const [x,y]=xy(from),[u,v]=xy(to),e=node(from,.19);
       e.style.cssText+=';border-radius:50%;background:white;box-shadow:0 0 9px 4px currentColor';
-      animate(e,[{opacity:0},{opacity:1,offset:.22},{transform:`translate(${u-x}px,${v-y}px)`,opacity:.95,offset:.9},{opacity:0,transform:`translate(${u-x}px,${v-y}px)`}],delay,520);
+      animate(e,[{opacity:0,transform:'translate(0px,0px)'},{opacity:1,offset:.22},{transform:`translate(${u-x}px,${v-y}px)`,opacity:.95,offset:.9},{opacity:0,transform:`translate(${u-x}px,${v-y}px)`}],delay,520);
     }
     if(!still){
       links.forEach(([i,j],n)=>{
@@ -183,7 +183,7 @@ const SpellFX = (()=>{
           const p=node(i,.074);p.style.background='currentColor';p.style.boxShadow='0 0 5px white';
           const spread={transform:`translate(${Math.cos(j*.785)*unit*.66}px,${Math.sin(j*.785)*unit*.66}px) rotate(145deg)`,opacity:0};
           const center={opacity:1,transform:'scale(1.5)'};
-          animate(p,mode==='pull'?[spread,center,{opacity:0}]:[center,spread],delay+240,480);
+          animate(p,mode==='pull'?[spread,center,{opacity:0,transform:'scale(1.5)'}]:[center,spread],delay+240,480);
         }
       }
     }

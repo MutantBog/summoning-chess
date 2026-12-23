@@ -32,19 +32,40 @@ const assert=require('node:assert/strict');
    await expectSpell('Stasis','Resolved');
    const board=page.locator(chaos?'#liveboard':'#board');
    const hand=page.locator(chaos?'#hand .card':'#bottom .card').first();
-   for(const width of [1440,1251,1024,980,390,320]){
-     await page.setViewportSize({width,height:840});await page.mouse.move(1,1);
+   for(const [width,height] of [[1898,940],[1440,900],[1366,768],[1251,640],[1024,768],[980,640],[390,844],[320,568],[844,390]]){
+     await page.setViewportSize({width,height});
+     await run(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));await page.mouse.move(1,1);
      const r=await board.boundingBox();assert(Math.abs(r.x+r.width/2-width/2)<6,'centered '+width);
      if(width>=980){
        await hand.hover();const right=await page.locator('#spellLens').boundingBox();
        assert(right&&right.x>=r.x+r.width,'right rail '+width);
        if(width>=1251){const left=await panel.boundingBox();assert(left.x+left.width<=r.x);assert.equal(left.width,right.width)}
        assert((await page.locator('#spellLens').innerText()).includes('Haste'));
+       const fits=await run(()=>{
+         const box=e=>e.getBoundingClientRect();
+         const wizards=Array.from(document.querySelectorAll('.sc-mage'),box);
+         const separate=(a,b)=>a.right<=b.left||a.left>=b.right||a.top>=b.bottom||a.bottom<=b.top;
+         return ['lastSpell','spellLens'].every(id=>{
+           const el=document.getElementById(id),rect=box(el);
+           if(!rect.width)return id==='lastSpell'&&innerWidth<1251;
+           const art=el.querySelector('.art');
+           return rect.left>=0&&rect.right<=document.documentElement.clientWidth&&rect.top>=0&&rect.bottom<=innerHeight&&
+             el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1&&
+             box(art).bottom<=box(art.parentElement.nextElementSibling).top+1&&
+             wizards.every(w=>separate(w,rect));
+         });
+       });
+       assert(fits,'Cards must fit beside the board and clear the wizards at '+width);
      }else{
        const button=page.locator('#lastSpellToggle');assert(!await panel.isVisible());
+       await button.scrollIntoViewIfNeeded();
+       const before=(await board.boundingBox()).y;
        await button.click();await expectSpell('Stasis','Resolved');
-       const box=await panel.boundingBox();assert(box.y+box.height<=(await board.boundingBox()).y);
-       assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth));await button.click();
+       const close=page.locator('#lastSpellSheet[open] button');
+       const bounds=await close.boundingBox();assert(bounds&&bounds.y>=0&&bounds.y+bounds.height<=height);
+       assert(await panel.evaluate(e=>e.scrollWidth<=e.clientWidth));
+       await close.click();await page.waitForSelector('#lastSpellSheet[open]',{state:'detached'});
+       assert(Math.abs(before-(await board.boundingBox()).y)<2,'board scroll restored');
      }
    }
    await page.setViewportSize({width:1440,height:940});await expectSpell('Stasis','Resolved');

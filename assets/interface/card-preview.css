@@ -34,3 +34,73 @@
 @media(min-width:980px) and (max-width:1250px){
   body:not(:has(#workshop:not([hidden]))) #spellLens{width:calc(clamp(224px,22vw,275px) - 22px);font-size:13px;padding:10px 14px}
 }
+
+/* Match previews use the measured margins. The workshop keeps its own lens. */
+@media(min-width:980px) and (max-width:1250px){
+ body.sc-rails{box-sizing:border-box;max-width:none;padding-left:clamp(224px,22vw,275px);padding-right:clamp(224px,22vw,275px)}
+}
+.spellPanel{background-color:#10101e}
+body.sc-rails #spellLens:not([hidden]),body.sc-rails #opponentRecord>#lastSpell:not([hidden]){
+  --panel-pad:16px;
+  width:var(--sc-panel-width);max-height:var(--sc-panel-height);padding:var(--panel-pad);
+  display:flex;flex-direction:column;overflow-wrap:anywhere;
+  font:14px/1.38 system-ui;color:#f3ecdd;
+}
+body.sc-rails #spellLens{right:var(--sc-panel-inset)}
+body.sc-rails #opponentRecord>#lastSpell{left:var(--sc-panel-inset)}
+body.sc-stack #spellLens{top:auto;bottom:14px;transform:none}
+body.sc-stack #opponentRecord>#lastSpell{top:14px;transform:none}
+body.sc-rails #opponentRecord>#lastSpell>div{display:contents}
+body.sc-rails .spellPanel *{flex-shrink:0}
+body.sc-rails #spellLens>div,body.sc-rails #opponentRecord>#lastSpell>div>div{
+  position:relative;flex:0 1 var(--sc-art-height);min-height:46px;
+}
+body.sc-rails #spellLens>div>.art,body.sc-rails #opponentRecord>#lastSpell>div>div>.art{
+ position:absolute;left:0;top:0;display:block;height:100%;max-height:none;width:100%
+}
+body.sc-rails .spellPanel small{margin-top:8px}
+body.sc-rails .spellPanel p{margin:3px 0 2px}
+body.sc-rails .spellPanel h2{font-size:23px;line-height:1.08;margin:3px 0 9px}
+body.sc-rails #opponentRecord>#lastSpell strong{margin:7px 0 0}
+body.sc-rails #spellLens>small:first-child{margin-top:0}
+body.sc-dense #spellLens:not([hidden]),body.sc-dense #opponentRecord>#lastSpell:not([hidden]){
+  --panel-pad:12px;font-size:13px;line-height:1.28;
+}
+body.sc-dense .spellPanel h2{font-size:20px;margin:2px 0 6px}
+body.sc-dense .spellPanel small{margin-top:5px;letter-spacing:1.4px}
+body.sc-dense .spellPanel p{margin:2px 0}
+body.sc-dense #opponentRecord>#lastSpell header{padding-bottom:5px;font-size:17px}
+
+/* The compact last-spell reader is a modal. Opening it never moves the board. */
+#lastSpellSheet{
+ position:fixed;left:0;right:0;top:0;bottom:0;margin:auto;
+ width:min(378px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+ max-height:90vh;max-height:90dvh;box-sizing:border-box;padding:0;
+ border:1px solid #b79b6e;border-radius:14px;background:#10101e;color:#f5dfac;
+}
+#lastSpellSheet[open]{display:flex;flex-direction:column}
+#lastSpellSheet::backdrop,#cardInfo::backdrop,#inspect::backdrop{background:#03030bd4}
+#lastSpellSheet>button{flex:none;margin:6px 12px 12px;min-height:44px}
+body #lastSpellSheet #lastSpell:not([hidden]){
+ position:static;transform:none;display:block;width:100%;margin:0;padding:16px;min-height:0;
+ border:none;outline:none;box-shadow:none;max-height:none;overflow:auto;overscroll-behavior:contain;
+ font-size:15px;line-height:1.4;
+}
+body #lastSpellSheet #lastSpell .art{display:block;width:100%;height:auto;max-height:22vh;max-height:22dvh}
+#lastSpellToggle{touch-action:manipulation}
+@media(max-width:979px),(max-height:599px){
+ body #inspect,body #cardInfo{
+  box-sizing:border-box;width:min(388px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+  max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;
+  padding:14px 18px 0;text-align:left;font-size:15px;line-height:1.45;
+ }
+ body #inspect h2,body #cardInfo h2{margin:2px 0 8px}
+ body #inspect h3{margin:10px 0 4px}
+ body #inspectArt svg,body #cardInfo .art{width:100%;height:19vh;height:19dvh;display:block;margin:6px auto}
+ body #inspect p,body #cardInfo p{margin:6px 0 12px}
+ body #inspect p:last-child,body #cardInfo #infoClose{
+  position:sticky;bottom:0;display:block;background:#222734;margin:0;padding:8px 0;
+ }
+ body #inspectClose,body #cardInfo #infoClose{width:100%;min-height:44px;margin:0}
+ body #cardInfo #infoClose{bottom:6px;background:#30384a;box-shadow:0 8px #202632}
+}
