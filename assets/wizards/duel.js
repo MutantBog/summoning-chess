@@ -27,7 +27,12 @@ function redraw(){for(let a of actors)a.last=-Infinity}
 function invalidate(){
  dirty=true;clearTimeout(timer);if(!queued)queued=requestAnimationFrame(frame)
 }
-function reset(){
+function react(i,kind){
+ const a=actors[i];if(!a||!enabled||still)return;
+ a.reaction={kind,start:performance.now()};a.last=-Infinity;invalidate()
+}
+function reset(clear=false){
+ if(clear===true)for(const a of actors)a.reaction=null;
  for(const a of actors)a.spell=null;
  fx.hidden=true;redraw();invalidate()
 }
@@ -39,15 +44,9 @@ function settings(){
 function layout(){
  dirty=false;
  visible=enabled&&!match.hidden&&board.clientWidth>0;
- // Both sides reserve space even with no hovered card, so the figures stay put.
- const playing=!match.hidden&&board.clientWidth>0;
- const rails=playing&&matchMedia('(min-width:980px) and (min-height:481px)').matches;
- body.classList.toggle('sc-rails',rails);
  const r=board.getBoundingClientRect(),vw=document.documentElement.clientWidth,h=innerHeight;
  const gap=Math.floor(Math.min(r.left,vw-r.right));
- const columns=rails&&visible&&gap>=492;
- const small=visible&&(gap<144||(rails&&!columns&&h<640));
- const stacked=rails&&visible&&!columns&&!small;
+ const small=visible&&(gap<144||matchMedia('(max-width:979px),(max-height:600px)').matches);
  if(small!==compact){
   compact=small;
   if(compact){board.before(topLabel);board.after(bottomLabel)}
@@ -55,20 +54,8 @@ function layout(){
   redraw()
  }
  body.classList.toggle('sc-compact',small);
- body.classList.toggle('sc-stack',stacked);
- const panelWidth=columns?Math.min(310,Math.floor(gap*.50)):Math.min(310,gap-26);
- const figureRoom=columns?gap-panelWidth-38:gap-8;
- const size=Math.floor(small?Math.min(110,Math.max(78,vw*.22)):
-  Math.min(356,figureRoom,r.height*.54,stacked?Math.min(h*.35,h-468):h-16));
- if(rails){
-  const available=stacked?h-size-42:h-28;
-  const inset=columns?gap-panelWidth-size-20:Math.floor((gap-panelWidth)/2);
-  body.style.setProperty('--sc-panel-inset',inset+'px');
-  body.style.setProperty('--sc-panel-width',panelWidth+'px');
-  body.style.setProperty('--sc-panel-height',available+'px');
-  body.style.setProperty('--sc-art-height',Math.floor((panelWidth-36)*.8)+'px');
-  body.classList.toggle('sc-dense',available<550||panelWidth<258);
- }else body.classList.remove('sc-dense');
+ const size=Math.floor(small?(vw>h?Math.min(50,h*.105):h<=680?38:Math.min(72,Math.max(48,h*.078))):
+  Math.min(356,gap-8,r.height*.54,h-16));
  if(!visible){
   for(const a of actors){a.c.hidden=true;a.spell=null}
   fx.hidden=true;return
@@ -80,10 +67,6 @@ function layout(){
   const label=(bottom?bottomLabel:topLabel).getBoundingClientRect();
   let x=small?(bottom?label.left:label.right-size):(bottom?b.left-size-4:b.right+4);
   let y=small?label.top:bottom?Math.max(b.top+b.height*.40,Math.min(h-size-4,b.bottom-size)):Math.min(b.bottom-size,Math.max(b.top,4));
-  if(stacked){
-   x=bottom?(gap-size)/2:vw-(gap+size)/2;
-   y=bottom?h-size-12:12;
-  }
   const pixels=Math.round(size*(quality==='low'?1:quality==='ultra'?2:1.55));
   if(c.width!==pixels||c.height!==pixels){c.width=c.height=pixels;a.last=-Infinity}
   a.x=Math.round(x);a.y=Math.round(y);a.size=size;a.bottom=bottom;
@@ -95,7 +78,7 @@ function center(target){
  const r=target.getBoundingClientRect();
  return [r.left+r.width/2,r.top+r.height/2]
 }
-function act(i,type,targets,tint){
+function act(i,type,targets,tint,school){
  if(!enabled||still||document.hidden||!targets.length||targets.some(e=>!e))return false;
  try{
   layout();const a=actors[i];
@@ -107,7 +90,7 @@ function act(i,type,targets,tint){
    const [x,y]=center(target);return [(x-b.left)/b.width,(y-b.top)/b.height]
   });
   const [x,y]=center(targets[0]);
-  a.spell={type,coords,color:tint||a.color,start:performance.now(),
+  a.spell={school,type,coords,color:tint||a.color,start:performance.now(),
    aim:Math.max(-.74,Math.min(.74,Math.atan2(a.y+a.size*.47-y,Math.abs(x-a.x-a.size/2))))};
   a.last=-Infinity;invalidate();return true
  }catch(_){return false}
@@ -163,9 +146,11 @@ function frame(now){
    onscreen=true;
    if(a.spell&&now-a.spell.start>1150){a.spell=null;a.last=-Infinity}
    const action=a.spell,elapsed=action?Math.max(0,now-action.start)/1000:0;
-   const interval=action?(quality==='low'?65:32):still?Infinity:quality==='low'?230:quality==='ultra'?66:100;
+   const age=a.reaction?(now-a.reaction.start)/1000:0;
+   if(age>1.46&&!['victory','defeat'].includes(a.reaction.kind))a.reaction=null;
+   const interval=action||a.reaction&&age<1.5?(quality==='low'?65:32):still?Infinity:quality==='low'?230:quality==='ultra'?66:100;
    if(a.last===-Infinity||now-a.last>=interval){
-    a.points=a.draw(still?0:now/1000,{mirror:!a.bottom,action:action?.type,elapsed,aim:action?.aim});
+    a.points=a.draw(still?0:now/1000,{mirror:!a.bottom,action:action?.type,elapsed,aim:action?.aim,school:action?.school,reaction:a.reaction?.kind,age});
     a.last=now
    }
    if(action&&elapsed<.86)live=true;
@@ -200,7 +185,7 @@ if(globalThis.ResizeObserver){
 }
 globalThis.SCWizards=Object.freeze({
  orient(bottom){if(side!==bottom){side=bottom;reset()}else invalidate()},
- move:(i,src,dst)=>act(i,'move',[src,dst]),cast:(i,targets,color)=>act(i,'cast',targets,color),reset
+ move:(i,src,dst)=>act(i,'move',[src,dst]),cast:(i,targets,color,school='Arcane')=>act(i,'cast',targets,color,school),react,reset:()=>reset(true)
 });
 side=el('liveboard')?(typeof G!=='undefined'&&G?(G.ai?1-(G.aiSide??1):G.s):0):(viewSide()===1?0:1);
 settings();

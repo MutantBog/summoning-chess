@@ -1,0 +1,321 @@
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id),display=(id,t)=>el(id).textContent=t,who=x=>x?'Black':'White';
+const prompt=el('prompt');
+let code=location.hash.slice(1).toUpperCase(),seat='',rev=-1,state,mode,lastEvent=0;
+let busy=false,sel=-1,spell=-1,chosen=[],allowed=[],errorTimer;
+const fail=err=>{
+ display('error',err.message);el('error').hidden=false;clearTimeout(errorTimer);
+ errorTimer=setTimeout(()=>el('error').hidden=true,4500)
+};
+const authKey='sc.player.v1',guestKey='sc.guest.games.v1';
+let token=localStorage.getItem(authKey)||'',player='',sockets=true,connected=false,ws,retry,attempt=0,stopped=false;
+let players=[],nextId=0;
+const pending=new Map();
+const issue=d=>Object.assign(Error(d.error||'Could not reach the game server.'),{status:d.status});
+async function request(a){
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+ try{
+  const r=await fetch('duel',{method:'POST',headers:{'Content-Type':'application/json','X-Seat':seat,'X-Player':token},body:JSON.stringify({code,rev,...a}),signal:ctrl.signal});
+  const data=await r.json();
+  if(!r.ok)throw issue({...data,status:r.status});return data
+ }finally{clearTimeout(timer)}
+}
+function status(message){
+ const banner=el('connection');banner.hidden=!message;banner.textContent=message||'';
+ if(message){const a=document.createElement('a');a.href='online.html';a.textContent='Lobby';banner.append(a)}
+}
+function remember(){
+ if(!seat||seat==='account')return;
+ const games=JSON.parse(localStorage.getItem(guestKey)||'{}');
+ if(state?.result)delete games[code];
+ else games[code]={seat,mode,waiting:!state,side:state?.side??0,code};
+ localStorage.setItem(guestKey,JSON.stringify(games))
+}
+function action(a){
+ if(!sockets)return request(a);
+ if(!connected||ws?.readyState!==1)return Promise.reject(Error('Reconnecting. Wait for your board to refresh.'));
+ return new Promise((resolve,reject)=>{
+  const id=++nextId;
+  const timer=setTimeout(()=>{pending.delete(id);reject(Error('Reply delayed. Restoring saved position.'));reopen()},10000);
+  pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({code,rev,id,...a}))
+ })
+}
+function detach(){
+ connected=false;clearTimeout(retry);
+ if(ws){const old=ws;ws=null;old.close()}
+ for(const entry of pending.values()){clearTimeout(entry.timer);entry.reject(Error('Connection interrupted.'))}
+ pending.clear()
+}
+function again(err){
+ detach();if(stopped)return;
+ if([401,403,404].includes(err?.status)){stopped=true;status(err.message+' ');return}
+ status('Reconnecting… ');retry=setTimeout(openGame,Math.min(12000,500*2**Math.min(attempt++,5)))
+}
+function reopen(){
+ if(!seat||stopped)return;
+ detach();openGame()
+}
+let generation=0;
+async function openGame(){
+ if(stopped||!seat)return;
+ const n=++generation;
+ try{
+  if(!sockets){
+   const data=await request({type:'poll'});
+   if(n!==generation)return;
+   connected=true;status();attempt=0;receive(data);
+   retry=setTimeout(openGame,2600);return
+  }
+  const {ticket}=await request({type:'connect'});
+  if(n!==generation||stopped)return;
+  const url=new URL('live',location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';
+  const link=ws=new WebSocket(url,['sc-v1',ticket]);
+  retry=setTimeout(()=>{if(ws===link&&!connected)again()},11000);
+  link.onmessage=e=>{
+   if(ws!==link)return;
+   const data=JSON.parse(e.data);
+   const job=pending.get(data.id);
+   if(job){
+    clearTimeout(job.timer);pending.delete(data.id);
+    if(data.error)job.reject(issue(data));else job.resolve(data);
+    return
+   }
+   if(data.error)return again(issue(data));
+   if(!connected){connected=true;clearTimeout(retry);attempt=0;status();rev=-1}
+   receive(data)
+  };
+  link.onclose=e=>{
+   if(ws!==link)return;
+   if(e.code===4001){stopped=true;detach();status('Game opened in another tab. ');return}
+   again()
+  }
+ }catch(e){if(n===generation)again(e)}
+}
+addEventListener('online',reopen);
+addEventListener('offline',()=>{if(seat){generation++;again()}});
+addEventListener('pagehide',()=>{generation++;detach()});
+addEventListener('pageshow',e=>{if(e.persisted)reopen()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seat&&!stopped&&!busy){
+ if(!connected)reopen();else action({type:'poll'}).then(receive).catch(()=>reopen())
+}});
+function ask(title,text,items){
+ display('question',title);display('explain',text);el('buttons').replaceChildren();
+ for(const [label,action] of items){
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{prompt.close();action?.()};el('buttons').append(b)
+ }
+ if(!prompt.open)prompt.showModal()
+}
+prompt.oncancel=e=>{if(state?.pending?.respond)e.preventDefault()};
+function clear(){PlayingHand.hide();sel=spell=-1;chosen=[];allowed=[]}
+function receive(data){
+ if(data.unchanged||data.rev<=rev)return;
+ const first=!state;
+ rev=data.rev;mode=data.mode;state=data.state;
+ players=data.players||[];remember();
+ if(!state)return waiting();
+ el('again').hidden=!state.result;el('end').hidden=!!state.result;el('cancelspell').hidden=!!state.result;
+ el('lobby').hidden=true;el('match').hidden=false;
+ clear();prompt.close();paint();
+ for(const evt of state.events){
+  if(evt.id<=lastEvent)continue;
+  lastEvent=evt.id;if(first)continue;
+  const dest=evt.targets.map(i=>el('sq'+i));
+  if(evt.kind==='move'){
+   SCWizards.move(evt.who,...dest);
+   if(evt.capture)SCWizards.react(1-evt.who,'capture')
+  }else if(evt.spell&&!evt.canceled){
+   const item=cards.find(c=>c.name===evt.spell);
+   SCWizards.cast(evt.who,dest.length?dest:[el('liveboard')],Grimoire.scenes[evt.spell].color,item?.school)
+  }
+ }
+ if(state.result.includes('wins')){
+  const w=state.result.startsWith('White')?0:1;
+  SCWizards.react(w,'victory');SCWizards.react(1-w,'defeat')
+ }else if(state.checked)SCWizards.react(state.active,'check');
+ if(state.pending?.respond){
+  const p=state.pending;
+  ask('Counter '+p.spell+'?',p.targets.length?'Target '+p.targets.map(square).join(', '):'You can play Counterspell now.',
+   [['Counterspell',()=>send('counter')],['Pass',()=>send('pass')]])
+ }
+}
+async function send(type,args={}){
+ if(busy||!connected)return;busy=true;
+ try{
+  const data=await action({type,...args});
+  if(type==='targets'){
+   allowed=data.targets;
+   if(!allowed.length){clear();fail(Error('No legal targets for this spell.'))}
+   paint();if(!chosen.length&&spell>=0)PlayingHand.selected()
+  }else receive(data)
+ }catch(e){
+  fail(e);clear();if(state)paint();if(connected)reopen()
+ }finally{busy=false}
+}
+function square(i){return 'abcdefgh'[i%8]+(8-(i>>3))}
+function tap(i){
+ if(busy||state.side!==state.active||state.pending||state.result)return;
+ PlayingHand.hide();
+ if(spell>=0){
+  if(!allowed.includes(i))return;
+  chosen.push(i);
+  return send(chosen.length===state.hand[spell].arity?'cast':'targets',{index:spell,targets:chosen})
+ }
+ const moves=state.moves.filter(m=>m[0]===sel&&m[1]===i);
+ if(moves.length){
+  const play=m=>send('move',{from:m[0],to:m[1],promote:m[2]});
+  if(moves.length===1)return play(moves[0]);
+  return ask('Promote pawn','Choose a piece.',moves.map(m=>[({q:'Queen',r:'Rook',b:'Bishop',n:'Knight'})[m[2].toLowerCase()],()=>play(m)]))
+ }
+ sel=state.moves.some(m=>m[0]===i)&&i!==sel?i:-1;paint()
+}
+function select(i){
+ if(busy)return;
+ const count=state.hand[i].arity;
+ if(spell===i&&!count)return send('cast',{index:i,targets:[]});
+ clear();spell=i;
+ if(count)return send('targets',{index:i,targets:[]});
+ paint();PlayingHand.selected()
+}
+function paint(){
+ const s=state,x=s.side,our=x===s.active&&!s.pending&&!s.result;
+ const label=i=>who(i)+(i===x?' (you)':players[i]?' · '+players[i]:'')+' · Deck '+s.counts[i].deck+' · Discard '+s.counts[i].discard+' · Hand '+s.counts[i].hand;
+ display('topLabel',label(1-x));display('bottomLabel',label(x));
+ if(s.last)LastSpell.restore([[1-x,s.last]]);
+ LastSpell.show(1-x,k=>({...cards.find(c=>c.name===k),cast:castingByName[k],timing:k==='Counterspell'?'Reaction on either turn.':'Before or after moving.'}));
+ const board=el('liveboard');board.replaceChildren();
+ for(let j=0;j<64;j++){
+  const i=x?63-j:j,p=s.board[i],b=document.createElement('button');b.id='sq'+i;
+  b.className='sq'+((i+(i>>3))%2?' dark':'');
+  b.title=square(i);
+  if(p?.fog){b.classList.add('fog');b.textContent='☁'}
+  if(p?.wall)b.textContent='▥';
+  if(p?.p){
+   b.innerHTML=PieceArt.render(p.p);
+   if(p.c){
+    const badge=document.createElement('span');badge.className='count';badge.textContent=p.c;
+    b.classList.add('waiting');b.style.setProperty('--aura',p.c===2?'#b375fb':'#75bfff');
+    badge.style.setProperty('--r',p.c===2?'#b375fb':'#75bfff');b.append(badge)
+   }
+   const mark=document.createElement('em');mark.textContent=(p.f?'❄':'')+(p.h||p.ward?'⬡':'')+(p.dispel?'✧':'')+(p.portal?'◉':'');b.append(mark)
+  }
+  if(i===sel||chosen.includes(i)||s.pending?.targets.includes(i))b.classList.add('chosen');
+  if(allowed.includes(i))b.classList.add('spellTarget');
+  if(sel!==-1&&s.moves.some(m=>m[0]===sel&&m[1]===i))b.classList.add('legal');
+  b.onclick=()=>tap(i);board.append(b)
+ }
+ const hand=el('hand');hand.replaceChildren();
+ s.hand.forEach(({info,why,arity},i)=>{
+  const b=document.createElement('button');
+  b.className='card'+(i===spell?' sel':'');b.style.setProperty('--c',Grimoire.scenes[info.name].color);
+  b.textContent=info.name;b.insertAdjacentHTML('beforeend',Grimoire.art(info.name));hand.append(b);
+  PlayingHand.bind(b,info,arity,our?why:'Wait for your turn.',()=>select(i))
+ });
+ HandFan.refresh(hand);SCWizards.orient(x);
+ el('end').disabled=!s.canEnd;el('resign').disabled=!!s.result;
+ display('cancelspell',s.extra&&spell<0&&sel<0?'Skip extra move':'Cancel');
+ const turn=s.pending?'Waiting for Counterspell response…':(our?'Your turn':who(s.active)+' to play')+(s.checked?' · Check':'');
+ display('notice',s.result||(spell>=0?(s.hand[spell].arity?'Choose a highlighted target':'Tap again to cast'):turn+' · '+s.log));
+}
+el('cancelspell').onclick=()=>{
+ if(!state||busy)return;
+ if(state.extra&&sel===-1&&spell===-1)return send('skip');
+ clear();paint()
+};
+el('end').onclick=()=>{
+ if(!state.canEnd)return;
+ if(state.over)return ask('Hand limit','Choose one card to discard. Then end your turn.',
+  [...state.hand.flatMap((h,i)=>h.locked?[]:[[h.info.name,()=>send('discard',{index:i})]]),['Go back']]);
+ send('end')
+};
+el('resign').onclick=()=>ask('Resign this game?','Your opponent wins the duel.',[['Keep playing'],['Resign',()=>send('resign')]]);
+el('sync').onclick=()=>{stopped=false;reopen()};
+function start(room){
+ code=room.code;seat=room.seat;mode=room.mode||el('mode').value;stopped=false;
+ history.replaceState(null,'','#'+code);
+ el('options').hidden=true;el('waiting').hidden=true;display('welcome','Opening your game…');
+ remember();openGame()
+}
+function waiting(){
+ el('waiting').hidden=false;display('invite',code.match(/.{4}/g).join(' '));
+ display('welcome','Share this code or invitation link privately. White moves first.')
+}
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);display('copy','Link copied')}catch{display('welcome','Share the code below or copy your address bar.')}};
+const selection=()=>({mode:el('mode').value,theme:el('theme').value});
+async function enter(type){
+ if(busy||seat)return;busy=true;
+ try{
+  const roomCode=type==='join'?el('code').value.replace(/\s/g,'').toUpperCase():'';
+  if(roomCode&&JSON.parse(localStorage.getItem(guestKey)||'{}')[roomCode])return fail(Error('You already have this game. Choose Resume.'));
+  start(await request({type,code:roomCode,...selection()}))
+ }catch(e){fail(e)}finally{busy=false}
+}
+el('create').onclick=()=>enter('create');
+el('enter').onsubmit=e=>{e.preventDefault();enter('join')};
+el('mode').onchange=()=>el('choose').hidden=el('mode').value!=='chaos';
+function toggle(pub){
+ el('public').hidden=!pub;el('private').hidden=pub;
+ el('publicTab').setAttribute('aria-pressed',String(pub));el('privateTab').setAttribute('aria-pressed',String(!pub));
+ display('find',player?'Find opponent':'Sign in to play')
+}
+el('privateTab').onclick=()=>toggle(false);el('publicTab').onclick=()=>toggle(true);
+let timer,searching=false,queueBusy=false;
+function searchUI(on){
+ searching=on;clearTimeout(timer);el('searching').hidden=!on;el('setup').hidden=on;
+ el('saves').hidden=on||!el('savedGames').children.length;el('account').disabled=on
+}
+async function matchmake(cancel=false){
+ if(queueBusy||seat)return;
+ if(!player)return el('auth').showModal();
+ queueBusy=true;searchUI(true);el('stop').disabled=true;
+ display('queueStatus','Looking for an opponent in '+el('mode').selectedOptions[0].textContent+'…');
+ try{
+  const r=await request({type:cancel?'cancelQueue':'queue',...selection()});
+  if(r.code){searchUI(false);start(r)}
+  else if(r.waiting)timer=setTimeout(()=>matchmake(),7000);
+  else searchUI(false)
+ }catch(e){searchUI(false);fail(e)}finally{queueBusy=false;el('stop').disabled=false}
+}
+el('stop').onclick=()=>matchmake(true);el('find').onclick=()=>matchmake();
+el('account').onclick=async()=>{
+ if(!player)return el('auth').showModal();
+ try{await request({type:'logout'});localStorage.removeItem(authKey);location.replace('online.html')}catch(e){fail(e)}
+};
+el('back').onclick=()=>el('auth').close();
+el('auth').oncancel=e=>{if(!el('newKey').hidden)e.preventDefault()};
+async function sign(type){
+ if(busy||!el('player').reportValidity())return;
+ busy=true;
+ try{
+  const data=await request({type,name:el('player').value.trim(),secret:el('secret').value.trim()});
+  el('secret').value='';localStorage.setItem(authKey,data.token);
+  if(type==='register'){
+   el('credentials').hidden=true;el('newKey').hidden=false;display('shownKey',data.secret)
+  }else location.reload()
+ }catch(e){display('authError',e.message)}finally{busy=false}
+}
+el('credentials').onsubmit=e=>{e.preventDefault();sign('login')};
+el('register').onclick=()=>sign('register');
+el('copyKey').onclick=async()=>{try{await navigator.clipboard.writeText(el('shownKey').textContent);display('copyKey','Copied')}catch{display('copyKey','Select and copy the key above')}};
+el('savedKey').onclick=()=>{display('shownKey','');location.reload()};
+addEventListener('storage',e=>{if(e.key===authKey&&token!==e.newValue)location.replace('online.html')});
+addEventListener('hashchange',()=>{if(seat)return location.reload();code=location.hash.slice(1).toUpperCase();el('code').value=code;toggle(false)});
+request({type:'hello'}).then(data=>{
+ sockets=data.sockets;player=data.name;
+ if(token&&!player){token='';localStorage.removeItem(authKey)}
+ for(const theme of data.themes)el('theme').add(new Option(theme,theme));
+ const games=[...data.games,...Object.values(JSON.parse(localStorage.getItem(guestKey)||'{}'))];
+ const resume=games.find(g=>g.code===code);
+ if(resume)return start({...resume,seat:resume.seat||'account'});
+ for(const g of games){
+  const b=document.createElement('button');
+  b.textContent=(g.mode==='chaos'?'Chaos':'Arcane')+' · '+who(g.side)+' · '+(g.waiting?'Waiting':g.public?'Public':'Private')+' · '+g.code.slice(-5);
+  b.onclick=()=>start({...g,seat:g.seat||'account'});el('savedGames').append(b)
+ }
+ el('saves').hidden=!games.length;el('options').hidden=false;el('code').value=code;
+ display('identity',player||'Guest');display('account',player?'Sign out':'Sign in or register');
+ display('welcome',player?'Your games are saved to this account.':'Guest games stay linked to this browser. Sign in first to play across devices.');
+ toggle(false)
+}).catch(()=>display('welcome','Open the game on a multiplayer server. For local play run node online/server.cjs and open http://127.0.0.1:8732/online.html.'));
+})();

@@ -1,0 +1,50 @@
+Summoning Chess 0.8.0
+Arcane 0.6.11 and Chaos 0.5.19
+
+Browser checks used offscreen Qt WebEngine with simulated viewports and pointer input. WebAudio and hardware gamepads were disabled for these runs. The test harness added an Element.replaceChildren fallback for the older test engine. Actual iPhone Safari, physical controllers, hosted internet sessions and audible effects were not verified. The full Playwright suites were not executed.
+
+Hand tests in both local games passed for mouse preview, swiping without playing, first selection, cancel, highlighted targets and second-tap cast. Checks included 390x844, 844x390 and 1280x900. Chaos also ran at 320x568. Chaos hand-limit tests verified no discard buttons for either side, selection from the bottom of a card, locked-card exemptions and end-turn discard.
+
+In both local games, tests/wizards.js exercised visible 3D models off the board, lit casting and move effects, Stasis, e2 to e4, a reaction, toggling, orientation and static graphics. Chaos also passed checks for concealed spell targets and Mist. Separate mesh checks covered eight gestures and four reactions per wizard.
+
+Two independent offscreen browser sessions on a loopback server played Arcane as White and Black, synchronized e2-e4 and e7-e5, then opened the last-spell reader. A Chaos browser client and HTTP opponent completed the same opening. Additional in-process smoke runs exercised 246 chess moves and 243 spell casts across the two rules adapters. These were short sequences, not complete game balance tests.
+
+Automated test output
+=== tests/catalog.cjs ===
+Shared 6 distinct animated SVGs 56
+56 effect and 56 sound signatures
+=== tests/menu-mist.cjs ===
+Page and asset links, WebP and exact 2 s approved Mist audio verified.
+Intro completion, skip, focus, reduced motion, return path and modal guard passed.
+Mist catalog, legal deck, waiting-knight attack reveal, hidden enemy, 5-minute timer, expiry, sound request and Counterspell parity passed.
+=== tests/environment-rotation.cjs ===
+PASS shared menu rotation: 22 alternating mode choices, two wraparounds, stable reload
+PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings
+PASS storage restrictions, return URL fallback, cycle preserved without persistent storage
+PASS intro guard
+PASS all 20 approved WebP hashes and both game entry points
+=== tests/environment-renderer.cjs ===
+PASS integrated initialization and labels
+PASS automatic portrait switching without rotating environment
+PASS shared graphics, event suppression in static/reduced motion
+PASS page lifecycle pause/resume/disposal
+=== tests/refinement.cjs ===
+PASS 500 distinct-seed balanced builds, 3500 partial-fill cases (0–40), deterministic pre-built themes and illegal input rejection
+PASS all 57 illustrative scene fixtures contain valid board positions and chess piece IDs; shared Arcane/Chaos piece renderer
+PASS countdown display + unchanged two missed owner turns; restart retains exact decks; deferred return restores workshop
+PASS all hand-limit paths updated to eight by source inspection
+=== tests/piece-art.cjs ===
+PASS 96 independent paint IDs (board, hidden workshop, inspection), 32 capture copies, opaque fallbacks, common renderer and moving spell integration
+PASS rasterized all 32 pieces: opaque base interiors and consistent repeated-piece colors
+=== tests/ai-resume.cjs ===
+PASS ten distinct AI profiles, deeper search avoids tactical bait, atomic save, mode guard and quota preservation
+PASS Arcane White AI initial schedule, level restore, exact board/deck/hand/turn resume without draw, local hand privacy, all 20 color/level legal selections
+PASS Chaos White AI initial schedule, exact snapshot and match setup, 20 complete AI turns across both colors/levels using actual legal and spell rules, local privacy and no duplicate draw
+=== tests/figures.cjs ===
+PASS 20 distinct 3D poses, ten automatic stances per side, mirrored hand and staff projections, high and low gestures, return to idle
+PASS eight casting styles, four reactions and recovery for both wizards
+PASS arcane HTTP seats, invalid credentials, out of turn, stale move, reconnect, two turns, resignation
+PASS arcane private hands, targeted spell and counter chain
+PASS chaos HTTP seats, invalid credentials, out of turn, stale move, reconnect, two turns, resignation
+PASS chaos private hands, targeted spell and counter chain
+PASS concealed spell, Mist privacy, portal, draw two

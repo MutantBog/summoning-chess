@@ -77,7 +77,7 @@ console.log('PASS intro guard');
  for(const f of ['arcane.html','chaos.html']){
    const html=read(f);
    assert(html.includes('assets/environments/game-environment.js'));
-   assert(html.includes('data-sc-graphics'));assert(html.includes('content="0.7.9"'));
+   assert(html.includes('data-sc-graphics'));assert(html.includes('content="0.9.0"'));
  }
 }
 console.log('PASS all 20 approved WebP hashes and both game entry points');

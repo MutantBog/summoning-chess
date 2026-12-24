@@ -3,13 +3,9 @@ const LastSpell = (()=>{
   const latest=new Map();
   let panel, toggle, summary, content, announcement, displayed, sheet, root;
   const title="Opponent's Last Spell";
-  const desktop=matchMedia('(min-width:1251px) and (min-height:600px)');
   function layout(){
-    if(desktop.matches&&sheet.open)sheet.close();
-    if(desktop.matches)root.insertBefore(panel,sheet);
-    else sheet.insertBefore(panel,sheet.firstChild);
-    toggle.hidden=desktop.matches;
-    panel.hidden=!desktop.matches&&!sheet.open;
+    if(panel.parentElement!==sheet)sheet.insertBefore(panel,sheet.firstChild);
+    panel.hidden=!sheet.open;
     toggle.setAttribute('aria-expanded',String(sheet.open));
   }
   function mount(){
@@ -28,11 +24,11 @@ const LastSpell = (()=>{
     sheet.querySelector('button').onclick=()=>sheet.close();
     let savedY;
     function restoreScroll(){
-      if(savedY!==undefined&& !desktop.matches)window.scrollTo(0,savedY);
+      if(savedY!==undefined)window.scrollTo(0,savedY);
     }
     sheet.onclose=()=>{
       if(sheet.open)return;
-      toggle.setAttribute('aria-expanded','false');panel.hidden=!desktop.matches;
+      toggle.setAttribute('aria-expanded','false');panel.hidden=true;
       restoreScroll();savedY=undefined;
     };
     sheet.onclick=e=>{if(e.target===sheet){
@@ -40,12 +36,12 @@ const LastSpell = (()=>{
       if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)sheet.close();
     }};
     toggle.onclick=()=>{
-      if(desktop.matches||sheet.open)return;
+      if(sheet.open)return;
       savedY=window.scrollY;panel.hidden=false;sheet.showModal();panel.scrollTop=0;restoreScroll();
       toggle.setAttribute('aria-expanded','true');
     };
     document.getElementById('topLabel').before(root);
-    desktop.addEventListener('change',layout);layout();
+    layout();
   }
   function reset(){
     latest.clear();displayed=undefined;if(sheet?.open)sheet.close();

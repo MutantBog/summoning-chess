@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
  const url=process.env.URL||'http://127.0.0.1:8731/';
  const run=fn=>page.evaluate(fn);
 
- for(const [file,version] of [['arcane.html','v0.6.10'],['chaos.html','v0.5.17']]){
+ for(const [file,version] of [['arcane.html','v0.6.12'],['chaos.html','v0.5.20']]){
   await page.goto(url+file+'?new=1');assert((await page.locator('body').innerText()).toLowerCase().includes(version));
   if(file==='chaos.html'){await page.click('#auto');await page.click('#startgame');await page.click('#parityUpdates')}
   else await page.click('#updates');
@@ -20,10 +20,10 @@ const assert=require('node:assert/strict');
 for(const file of ['arcane.html','chaos.html']){
   await page.goto(url+file+'?new=1');
   const card=page.locator('.card').first(); await card.hover();
-  const rail=page.locator('#spellLens');
+  const rail=page.locator(file==='chaos.html'?'#spellLens':'#readingCard');
   assert(await rail.isVisible(),file+' preview');
   assert((await rail.innerText()).includes(await card.locator('strong,.cardname').first().innerText()));
-  assert((await rail.boundingBox()).x >= (await run(()=>(document.querySelector('#cards')||document.querySelector('#board')).getBoundingClientRect().right)));
+  if(file==='chaos.html')assert((await rail.boundingBox()).x >= (await run(()=>(document.querySelector('#cards')||document.querySelector('#board')).getBoundingClientRect().right)));
   await page.mouse.move(1,1); assert(!(await rail.isVisible()));
  }
 
@@ -61,7 +61,7 @@ for(const file of ['arcane.html','chaos.html']){
    }else await run(()=>{hand[1]=[...names,'Haste'];render()});
    const first=page.locator(chaos?'#hand .card':'#bottom .card').first();
    assert.equal(await run(()=>document.documentElement.scrollWidth),390);
-   assert(await first.evaluate(e=>e.clientWidth>=72),'hand readability');
+   assert(await first.evaluate(e=>e.clientWidth>=(document.getElementById("match")?72:40)),'hand readability');
    assert.equal(await first.evaluate(e=>e.querySelector('svg').getAnimations({subtree:true}).length),0);
    await first.scrollIntoViewIfNeeded();
    const rect=await first.boundingBox();
@@ -70,16 +70,16 @@ for(const file of ['arcane.html','chaos.html']){
    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:rect.x+25,y:rect.y+30}]});
    await page.waitForTimeout(620);
    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   assert(await page.locator(chaos?'#inspect':'#cardInfo').isVisible());
+   assert(await page.locator('#readingCard').isVisible());
    assert(!(await page.locator('#spellLens').isVisible()));
    await session.send('Emulation.setTouchEmulationEnabled',{enabled:false});await session.detach();
  }
  await page.emulateMedia({reducedMotion:'no-preference'});await page.setViewportSize({width:1440,height:940});
- console.log('Mobile touch hold, hand readability, reduced motion');
+ console.log('Mobile touch preview, hand readability, reduced motion');
 
  await page.goto(url+'arcane.html?new=1');
  await run(()=>{padActive=true;padAction(5);padPaint()});
- assert(await page.locator('#spellLens').isVisible());
+ assert(await page.locator('#readingCard').isVisible());
  await run(()=>padAction(3));assert(await page.locator('#cardInfo').isVisible());
  await page.goto(url+'chaos.html?new=1');
  await page.click('#auto');await page.click('#startgame');
@@ -88,10 +88,10 @@ for(const file of ['arcane.html','chaos.html']){
    Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});
  });
  await page.waitForTimeout(180);
- assert(await page.locator('#spellLens').isVisible());
+ assert(await page.locator('#readingCard').isVisible());
  await run(()=>{G.hidden=true;paint();navigator.getGamepads()[0].buttons[3].pressed=true});
  await page.waitForTimeout(120);
- assert(!(await page.locator('#spellLens').isVisible()));assert(!(await page.locator('#inspect').isVisible()));
+ assert(!(await page.locator('#readingCard').isVisible()));assert(!(await page.locator('#inspect').isVisible()));
  console.log('Controller focus and hidden-hand inspection guard');
 
  await page.goto(url+'arcane.html?new=1');

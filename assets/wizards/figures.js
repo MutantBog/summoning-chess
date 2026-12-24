@@ -102,6 +102,11 @@ function sculpt(dark){
  }
  oval([0,36,22],6,7,3,trim);gem(0,36,25,3.7);
  // Wind-swept front sash.
+ for(let s of [-1,1]){
+  strand([[s*18,46,15,.9],[s*14,35,19,1],[s*8,28,22,1],[0,24,23,.8]],gold);
+  for(let i=1;i<=3;i++)oval([s*i*3,24+i*1.45,23-i*.4],1.4,1.4,1.2,trim,6)
+ }
+ oval([0,24,23],4,5,2,gold,8);oval([0,24,25],2.6,3.5,1.7,jewel,7);
  bind('sash');
  surface(13,7,(i,_,j)=>{
   let f=i/12;return [-50*f*f+(j-3)*(1.7+f*1.6)+5*sin(f*6),-89*f+f*f*(j-3)*2,18+f*26+4*sin(9*f+j*.3)]
@@ -111,6 +116,11 @@ function sculpt(dark){
  oval([0,2,0],13.2,17,13,hair3,14);
  lathe([[-13,4,5,0,6],[-9,9,9,0,4],[-1,11.6,12,0,2],[7,11.6,12,0,1],[13,10,10],[16,4,5]],face,14);
  for(const s of [-1,1]){
+  // Framing locks, cheek highlights and a silver edge to each brow.
+  strand([[s*7,12,9,2],[s*11,7,9,2.6],[s*12,0,7,1.3],[s*15,-8,1,.1]],hair2);
+  strand([[s*9,11,6,1.4],[s*14,6,-3,1.8],[s*15,2,-14,1],[s*12,5,-23,.1]],hair);
+  strand([[s*3,4,14,.4],[s*6,4.8,13,.65],[s*10,5,10,.1]],hair);
+  strand([[s*4,-2,13,.3],[s*8,-1,11,.9],[s*10,-3,8,.2]],skin);
   oval([s*11,0,.6],2.5,4,3,skin,7);
   strand([[s*1,3,14,1],[s*5,4,13,1.8],[s*10,4,9,.5]],hair3);
   oval([s*5,1.5,13],3,1,1,eye,7);
@@ -137,6 +147,8 @@ function sculpt(dark){
   lathe([[-32,6],[-24,8],[-10,10],[0,11],[6,7],[6,0]],i=>i===1?trim:shade);
   lathe([[-29,8],[-27,9],[-25,9],[-14,10],[-12,11],[-11,9]],i=>i===3?boot:i%2?trim:gold);
   for(let k=0;k<3;k++)oval([0,-24+k*4,9],1.4,1.4,1.2,gold,5);
+  for(let d of [-1,1])strand([[0,-26,9,.6],[5*d,-20,8.8,.8],[0,-14,10.6,.6]],gold);
+  oval([0,-20,10.2],2.1,2.5,1.5,jewel,7);
   bind('drape'+s);
   surface(8,11,(i,_,j)=>[s*(j-5)*(1.9+i*.18)-i*2,-i*6.7+i*.95*abs(j-5),-2-5*sin(j*1.5+i*.4)-i*2],(i,j)=>i===7||j===0||j===9?trim:cloth,false);
   bind('palm'+s);
@@ -176,17 +188,39 @@ const poses=[
 ];
 const clamp=x=>min(1,max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
 function mix(a,b,f){return a.map((x,i)=>x+(b[i]-x)*f)}
+const reactions={
+ capture:[.14,-.26,.4,.36,.39,2.33,.94,.24,-1.09,-1.64,-.12],
+ check:[.08,.22,.52,-.08,.97,2.58,.68,-.56,-1.14,-1.96,-.24],
+ victory:[-.04,.03,.33,-.32,2.07,2.65,.23,.18,-1.42,-1.91,.04],
+ defeat:[-.16,-.14,.05,.65,.23,.02,.12,.12,-.94,-1.66,.19]
+};
+// Shoulder, elbow, wrist, torso twist and staff tilt offsets at release.
+const gestures={
+ Temporal:[.1,.26,-.58,-.21,.15],Spatial:[-.28,.19,.48,.31,.08],
+ Necromancy:[-.48,.62,.22,-.12,.21],Elemental:[.34,-.37,-.32,.26,.18],
+ Illusion:[.12,.12,.64,-.32,.34],Protective:[-.36,.71,-.58,-.28,.08],
+ Arcane:[.08,.02,.18,.09,-.04],Chaos:[.42,-.24,.59,-.29,.19]
+};
 function rig(dark,time,opt={}){
  const cycle=time/(dark?7.6:6.8)+(dark?3:0),index=opt.pose==null?Math.floor(cycle)%10:opt.pose;
  const idle=poses[index].slice(1),breath=sin(time*1.86+dark*2),wind=sin(time*2.4);
- let p=mix(idle,poses[(index+1)%10].slice(1),opt.pose==null?smooth((cycle%1-.74)/.26):0);
+ let p=mix(idle,poses[(index+1)%10].slice(1),opt.pose==null?smooth(smooth((cycle%1-.56)/.44)):0);
  const cast=opt.action==='cast',t=opt.elapsed||0,aim=opt.aim||0;
  let intensity=0;
+ if(reactions[opt.reaction]){
+  const age=opt.age||0,final=['victory','defeat'].includes(opt.reaction);
+  p=mix(p,reactions[opt.reaction],smooth(age/(final?.85:.21))*(final?1:1-smooth((age-.58)/.86)))
+ }
  if(opt.action){
   const cock=smooth(t/.11)*(1-smooth((t-.1)/.14));
   intensity=smooth((t-.085)/.15)*(1-smooth((t-(cast?.5:.67))/.46));
   p=mix(p,[.12,-.2,-.1,-.1,.62,2.62,.64,.23,-1.16,-2.04,.12],cock);
   p=mix(p,[-.16,.16,.61,-aim*.6+.1,1.7+aim*.64,1.68+aim,.32,.07,-1.36,cast?-2.14:-1.73,cast?-.29:.04],intensity);
+  if(cast&&gestures[opt.school]){
+   const g=gestures[opt.school],sweep=sin(t*12)*intensity;
+   [4,5,7,1,10].forEach((k,i)=>p[k]+=intensity*g[i]);
+   p[7]+=sweep*g[2];p[5]+=sweep*g[0]*.65
+  }
   if(!cast)p[5]+=.24*sin(t*8)*intensity;
  }
  let [roll,turn,gaze,nod,upper,lower,reach,wrist,left,lift,tilt]=p;

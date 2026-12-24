@@ -1,0 +1,67 @@
+Summoning Chess 0.9.0 • Multiplayer verification
+Arcane 0.6.12 / Chaos 0.5.20
+
+Tested with Node.js 24.24.0, Chromium 158, Wrangler 4.177.0 and the local Workers runtime.
+This was a local simulation with a loopback-only interface shim for Wrangler's network enumeration. Production deployment, live eviction and billing, large-scale load, physical phones and access over the public internet have not been tested.
+The WebSocket exercise verified updates following an idle interval. It does not prove a specific eviction happened. Separate hard restart and reconnection tests verified persistence.
+
+Node and SQLite
+PASS arcane HTTP seats, invalid credentials, out of turn, stale move, reconnect, two turns, resignation
+PASS arcane private hands, targeted spell and counter chain
+PASS chaos HTTP seats, invalid credentials, out of turn, stale move, reconnect, two turns, resignation
+PASS chaos private hands, targeted spell and counter chain
+PASS concealed spell, Mist privacy, portal, draw two
+PASS private invitation, hidden hands, socket push, stale and illegal moves, account resume after SQLite restart
+PASS mode separation, no self-match, queue cancellation, pairing, resignation, logout
+PASS suspended spell and counter chain restore in both modes
+PASS guest invitation, synchronized moves, reconnect after offline turn and resume from lobby
+PASS public matchmaking, reload, sign-out and recovery in a third browser profile
+Cloudflare local runtime
+PASS guest invitation, synchronized moves, reconnect after offline turn and resume from lobby
+PASS public matchmaking, reload, sign-out and recovery in a third browser profile
+PASS private invitation, hidden hands, socket push, stale and illegal moves, account resume
+PASS mode separation, no self-match, queue cancellation, pairing, resignation, logout
+PASS suspended spell and counter chain restore in both modes
+PASS socket push after 12.5 seconds idle
+PASS worker restart, identical hand and board, continued play
+Your Worker has access to the following bindings:
+Binding                            Resource            
+env.LOBBY (Lobby)                  Durable Object      
+env.MATCH (Match)                  Durable Object      
+env.LIMIT (180 requests/60s)       Rate Limit          
+env.ASSETS                         Assets              
+
+--dry-run: exiting now.
+=== tests/catalog.cjs ===
+Shared 6 distinct animated SVGs 56
+56 effect and 56 sound signatures
+=== tests/menu-mist.cjs ===
+Page and asset links, WebP and exact 2 s approved Mist audio verified.
+Intro completion, skip, focus, reduced motion, return path and modal guard passed.
+Mist catalog, legal deck, waiting-knight attack reveal, hidden enemy, 5-minute timer, expiry, sound request and Counterspell parity passed.
+=== tests/environment-rotation.cjs ===
+PASS shared menu rotation: 22 alternating mode choices, two wraparounds, stable reload
+PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings
+PASS storage restrictions, return URL fallback, cycle preserved without persistent storage
+PASS intro guard
+PASS all 20 approved WebP hashes and both game entry points
+=== tests/environment-renderer.cjs ===
+PASS integrated initialization and labels
+PASS automatic portrait switching without rotating environment
+PASS shared graphics, event suppression in static/reduced motion
+PASS page lifecycle pause/resume/disposal
+=== tests/refinement.cjs ===
+PASS 500 distinct-seed balanced builds, 3500 partial-fill cases (0–40), deterministic pre-built themes and illegal input rejection
+PASS all 57 illustrative scene fixtures contain valid board positions and chess piece IDs; shared Arcane/Chaos piece renderer
+PASS countdown display + unchanged two missed owner turns; restart retains exact decks; deferred return restores workshop
+PASS all hand-limit paths updated to eight by source inspection
+=== tests/piece-art.cjs ===
+PASS 96 independent paint IDs (board, hidden workshop, inspection), 32 capture copies, opaque fallbacks, common renderer and moving spell integration
+PASS rasterized all 32 pieces: opaque base interiors and consistent repeated-piece colors
+=== tests/ai-resume.cjs ===
+PASS ten distinct AI profiles, deeper search avoids tactical bait, atomic save, mode guard and quota preservation
+PASS Arcane White AI initial schedule, level restore, exact board/deck/hand/turn resume without draw, local hand privacy, all 20 color/level legal selections
+PASS Chaos White AI initial schedule, exact snapshot and match setup, 20 complete AI turns across both colors/levels using actual legal and spell rules, local privacy and no duplicate draw
+=== tests/figures.cjs ===
+PASS 20 distinct 3D poses, ten automatic stances per side, mirrored hand and staff projections, high and low gestures, return to idle
+PASS eight casting styles, four reactions and recovery for both wizards

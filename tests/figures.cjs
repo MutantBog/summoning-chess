@@ -37,3 +37,12 @@ for(let side=0;side<2;side++){
 }
 assert.equal(meshes.size,20);
 console.log('PASS 20 distinct 3D poses, ten automatic stances per side, mirrored hand and staff projections, high and low gestures, return to idle')
+for(const side of [0,1]){
+ const draw=create({getContext:()=>ctx},side);
+ const render=o=>{draw(2,o);return digest()};
+ const casts=['Temporal','Spatial','Necromancy','Elemental','Illusion','Protective','Arcane','Chaos'];
+ assert.equal(new Set(casts.map(school=>render({action:'cast',elapsed:.37,school}))).size,8);
+ assert.equal(new Set(['capture','check','victory','defeat'].map(reaction=>render({reaction,age:.52}))).size,4);
+ assert.equal(render({reaction:'check',age:2}),render({}))
+}
+console.log('PASS eight casting styles, four reactions and recovery for both wizards')

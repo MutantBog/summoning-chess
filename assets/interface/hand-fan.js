@@ -8,7 +8,7 @@ const HandFan=(()=>{
  }
  function refresh(el){
   zone=el;const list=cards();active=-1;zone.classList.toggle('fan-hand',list.length>0);if(!list.length)return;
-  const w=Math.min(112,Math.max(84,zone.clientWidth*.24)),step=list.length<=1?0:Math.min(w*.86,Math.max(16,(zone.clientWidth-w-8)/(list.length-1)));
+  const w=Math.min(112,Math.max(84,zone.clientWidth*.24)),step=list.length<=1?0:Math.min(w*.86,Math.max(16,(zone.clientWidth-w-26)/(list.length-1)));
   zone.dataset.fanWidth=w;zone.dataset.fanStep=step;zone.style.setProperty('--fan-width',w+'px');
   list.forEach((card,n)=>{const d=n-(list.length-1)/2;card.style.setProperty('--fan-x',d*step+'px');card.style.setProperty('--fan-y',Math.abs(d)*4+'px');card.style.setProperty('--fan-angle',d*3+'deg');card.style.setProperty('--fan-order',n+1);});
   if(zone.dataset.fanBound)return;zone.dataset.fanBound='1';
@@ -19,5 +19,5 @@ const HandFan=(()=>{
   zone.addEventListener('pointercancel',()=>{start=null;moved=false;select(-1)});
   window.addEventListener('resize',()=>{if(zone?.isConnected)refresh(zone)});
  }
- return {refresh,dragged:()=>performance.now()<suppressUntil};
+ return {refresh,indexAt,dragged:()=>performance.now()<suppressUntil};
 })();

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="game-version" content="0.9.0">
+<title>Multiplayer · Summoning Chess</title>
+<link rel="stylesheet" href="assets/wizards/duel.css">
+<link rel="stylesheet" href="assets/cards/card-animations.css">
+<link rel="stylesheet" href="assets/interface/card-preview.css?v=080">
+<link rel="stylesheet" href="assets/interface/chaos-refinement.css">
+<link rel="stylesheet" href="assets/interface/playing-hand.css?v=080">
+<link rel="stylesheet" href="online/client.css">
+<body>
+<section id="lobby">
+<small>SUMMONING CHESS &nbsp; / &nbsp; v0.9.0</small>
+<h1>Find a duel</h1>
+<p id="welcome">Connecting to the game server…</p>
+<div id="options" hidden>
+<div id="profile"><strong id="identity"></strong><button id="account">Sign in or register</button></div>
+<div id="saves" hidden><h2>Resume a game</h2><div id="savedGames"></div></div>
+<div id="setup">
+<label>Game <select id="mode"><option value="arcane">Arcane</option><option value="chaos">Chaos</option></select></label>
+<label id="choose" hidden>Your Chaos deck <select id="theme"></select></label>
+<div class="tabs"><button id="privateTab" aria-pressed="true">Private</button><button id="publicTab" aria-pressed="false">Public</button></div>
+<div id="private">
+<button class="gold" id="create">Create room as White</button>
+<div class="line">or</div>
+<form id="enter">
+<p>The host sets the mode. For a Chaos invite, select Chaos above to pick your deck.</p>
+<label>Invite code <input id="code" autocapitalize="characters" maxlength="16" autocomplete="off" placeholder="XXXX XXXX XXXX"></label>
+<button>Join as Black</button>
+</form></div>
+<div id="public" hidden>
+<p>Play the next available player in this mode. Your opponent sees your player name.</p>
+<button id="find" class="gold">Find opponent</button>
+</div>
+</div>
+<div id="searching" hidden><p id="queueStatus" role="status"></p><button id="stop">Cancel search</button></div>
+</div>
+<div id="waiting" hidden><output id="invite"></output><button id="copy">Copy invite link</button><p>Waiting for Black to join…</p><a href="online.html">Back to lobby</a></div>
+<a href="index.html?menu=1">Main menu</a>
+</section>
+<dialog id="auth"><h2>Player account</h2><form id="credentials">
+<p>Use a nickname. Your sign-in key lets you return on another device.</p>
+<label>Player name <input id="player" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></label>
+<label>Sign-in key <input id="secret" type="password" autocomplete="current-password" placeholder="Leave blank to register"></label>
+<p id="authError" role="alert"></p>
+<button class="gold" id="signIn">Sign in</button><button id="register" type="button">Create account</button>
+<button type="button" id="back">Cancel</button>
+</form><div id="newKey" hidden><p>Save this key in your password manager. It is shown once. Anyone with it can sign in as you. There is no email reset.</p><code id="shownKey"></code><button id="copyKey">Copy key</button><button id="savedKey" class="gold">I saved my key</button></div></dialog>
+<div id="connection" hidden role="status"></div>
+<main id="match" hidden>
+<div id="tools"><a href="online.html">Save &amp; leave</a> <button data-wizards>Wizards</button> <button data-sc-graphics id="sync">Refresh</button> <button id="resign">Resign</button></div>
+<div id="topLabel"></div>
+<div id="liveboard"></div>
+<div id="bottomLabel"></div>
+<div id="hand"></div>
+<div id="notice" role="status"></div>
+<div class="bar"><a id="again" hidden href="online.html">Back to lobby</a><button id="cancelspell">Cancel</button> <button class="gold" id="end">End turn</button></div>
+</main>
+<div id="error" role="alert" hidden></div>
+<dialog id="prompt"><h2 id="question"></h2><p id="explain"></p><div id="buttons"></div></dialog>
+<script src="assets/cards/shared-art.js"></script>
+<script src="assets/cards/temporal.js"></script>
+<script src="assets/cards/spatial.js"></script>
+<script src="assets/cards/necromancy.js"></script>
+<script src="assets/cards/elemental.js"></script>
+<script src="assets/cards/illusion.js"></script>
+<script src="assets/cards/protective.js"></script>
+<script src="assets/cards/arcane.js"></script>
+<script src="assets/cards/chaos.js"></script>
+<script src="assets/interface/chaos-catalog.js"></script>
+<script src="assets/interface/piece-art.js"></script>
+<script src="assets/interface/card-inspection.js?v=080"></script>
+<script src="assets/interface/hand-fan.js?v=080"></script>
+<script src="assets/interface/last-spell.js?v=080"></script>
+<script src="assets/interface/playing-hand.js?v=080"></script>
+<script src="assets/wizards/figures.js?v=080"></script>
+<script src="assets/wizards/duel.js?v=080"></script>
+<script src="online/client.js"></script>
+</body></html>

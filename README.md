@@ -1,14 +1,27 @@
-# Summoning Chess 0.7.9 — Card previews
+# Summoning Chess 0.9.0
 
-A magical chess variant. Arcane v0.6.10 and Chaos v0.5.17.
+Arcane v0.6.12 and Chaos v0.5.20 support private invitations, resumable online games, player accounts and public matchmaking. The same game can run on Node.js or Cloudflare Workers.
 
-During matches, wide screens place spell previews outside the wizards. Laptop layouts stack each wizard and preview. The illustration scales to leave room for the spell text. On smaller screens, tap Opponent’s Last Spell to read its details, scroll if needed, then tap Close to return to the same board position. Hold a card in your hand to read its effect and casting instructions.
+[Play multiplayer](https://summoning-chess.mhvk7nghhy.workers.dev/online.html) · [Open the main menu](https://mutantbog.github.io/summoning-chess/)
 
-See TEST-RESULTS-v0.7.9.txt for the checks performed on this release.
+## Multiplayer quick start
 
-The two 3D wizards follow the board orientation. They guide pieces with a gesture and channel spells through their staffs and hands. Each has ten idle stances. Use the Wizards button next to Graphics to hide or show them. The setting is saved locally. Static graphics and reduced motion keep the figures still. The models use a local software renderer and need no downloads or WebGL. Open wizard-preview.html to inspect the figures individually or try each pose.
+Use Node.js 24. From the extracted folder run these commands.
 
-## Play
+    npm ci --omit=dev
+    npm start
+
+Visit http://127.0.0.1:8732/online.html to start a game. For Cloudflare setup, sign-in keys, backups and two-device play, see [MULTIPLAYER.md](MULTIPLAYER.md). Release verification is in TEST-RESULTS-v0.9.0.txt.
+
+## Playing from your hand
+
+Hover or touch a card to see its art, effect, casting instructions and timing. Slide across the hand to browse. Releasing a swipe spends nothing. Tap to select a card. Choose targets to lower the reading card and reveal the highlighted squares. For an untargeted spell, tap that card a second time or press Cast. Cancel clears the selection. Cards have no discard button. End turn prompts for discards only when the hand limit applies.
+
+Open Opponent’s Last Spell to read the latest public spell. On phones, Game opens the settings. Turn the phone sideways for the board on the left and hand on the right. The workshop still supports holding a card to inspect it. Hold a piece to read its status during local games.
+
+Both 3D wizards have ten idle stances with smoother transitions, gestures for eight schools, and reactions to captures, check, victory and defeat. Use the Wizards toggle to hide or show them. Static graphics and reduced motion keep them still.
+
+## Local AI and pass-and-play
 
 Open the repository root through an ordinary static web server or GitHub Pages. No build or runtime package install is needed.
 

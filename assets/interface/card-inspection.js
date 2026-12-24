@@ -15,6 +15,10 @@ const CardLens = (() => {
   }
   function hide(){active=null;lens.hidden=true;lens.replaceChildren()}
   function show(card){
+    if(card&&globalThis.PlayingCardUI?.owns(card)){
+      if(card.classList.contains('padFocus'))globalThis.PlayingCardUI.show(card);
+      return hide()
+    }
     if(card?.classList.contains('padFocus') && active!==card)card.scrollIntoView({block:'nearest',inline:'nearest'});
     if(!card || !data.has(card) || !card.isConnected || !card.getClientRects().length ||
         document.querySelector('dialog[open]')) return hide();
