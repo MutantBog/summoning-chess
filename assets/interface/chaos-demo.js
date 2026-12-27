@@ -14,16 +14,17 @@ const ChaosDemo=(()=>{
   const relocate=(i,j)=>{prepare(i,before[i]||'N');clear(j);patch(j,before[i]);patch(i,null);links.push([i,j])};
   switch(mode){
    case 'move':case 'reverse':case 'phantom':relocate(points[0],points.slice(-1)[0]);break;
-   case 'double':relocate(36,38);links.splice(0,1,[36,37],[37,38]);break;
+   case 'trap':prepare(36,'P');prepare(27,'b');relocate(27,36);patch(36,'b');break;
+   case 'double':prepare(36,'R');relocate(36,38);links.splice(0,1,[36,37],[37,38]);break;
    case 'swap':{const [i,j]=points;prepare(i,'N');prepare(j,'R');patch(i,'R');patch(j,'N');links.push([i,j],[j,i]);break}
-   case 'shuffle':{let ps=points.map(i=>before[i]||'p');points.forEach((i,n)=>{patch(points[(n+1)%points.length],ps[n]);links.push([i,points[(n+1)%points.length]])});break}
+   case 'shuffle':{points.forEach((i,n)=>{const j=[60,36,4,45,27,18][n];patch(j,before[i]);links.push([i,j])});break}
    case 'vanish':case 'meteor':patch(points.slice(-1)[0],null);break;
    case 'blackhole':case 'apocalypse':area.push(...points);points.forEach(i=>{if(before[i]&&before[i].toLowerCase()!=='k')patch(i,null)});break;
    case 'raise':points.forEach(i=>{clear(i);patch(i,name==='Resurrection'?'R':'P')});break;
    case 'transform':prepare(27,'r');patch(27,'p');break;
    case 'ascend':prepare(36,'P');patch(36,'N');break;
    case 'possess':prepare(18,'p');patch(18,'P');break;
-   case 'exchange':prepare(36,'B');patch(36,null);clear(57);patch(57,'N');links.push([36,57]);break;
+   case 'exchange':prepare(36,'P');patch(36,'Q');break;
    case 'phoenix':clear(52);patch(36,null);patch(52,'N');links.push([36,52]);break;
    case 'mirror':clear(37);break;
    case 'fire':case 'rift':case 'portal':points.forEach(clear);if(mode==='portal')links.push(points);break;
@@ -41,12 +42,18 @@ const ChaosDemo=(()=>{
   SpellAudio.stop();Mist.stopSound();
   status.textContent=c.name+' — '+c.description+' · Illustrative effect';
   const fixture=scene(c.name,illustration);restore(fixture.before);
+  const counts={Slow:[{27:2,18:1},{27:4}],Haste:[{36:2},{}],Awakening:[{36:2,45:1},{36:1}],'Time Warp':[{18:1,27:2},{18:2,27:3}],'Time Collapse':[{18:1,27:4,36:2,45:1},{}],'Soul Exchange':[{},{36:2}],'Vengeful Spirit':[{},{36:4}],'Divine Shield':[{36:2},{36:'⬡'}],'Chaos Storm':[{18:1,36:2},{}]};
+  function mark(n){for(const [i,label] of Object.entries(counts[c.name]?.[n]||{})){
+   const badge=document.createElement('span');badge.className='demoCount';badge.textContent=label;
+   badge.style.borderColor=['','#489cff','#ab78ff','#ffb838','#f44367'][label]||'#88e1cb';squares[i].append(badge)
+  }}
+  mark(0);
   if(c.name==='The Mist'){let layer=Mist.layer(board,[18,27]);if(enabled)Mist.sound();setTimeout(()=>{if(token===epoch)layer.remove()},5000);return}
   if(enabled)sound(c.name);
   // Ensure the pre/post change is visible even if Web Animations is unavailable.
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const commit=()=>{
-   if(token!==epoch)return;restore(fixture.after);
+   if(token!==epoch)return;restore(fixture.after);mark(1);
    const prev=new Set(document.querySelectorAll('.castLight'));
    try{SpellFX.play(c.name,board,i=>squares[i],{points:fixture.points,links:fixture.links,area:fixture.area,center:fixture.center})}catch(error){console.warn('Demo animation unavailable',error)}
    for(const e of document.querySelectorAll('.castLight'))if(!prev.has(e))e.dataset.demo='true';

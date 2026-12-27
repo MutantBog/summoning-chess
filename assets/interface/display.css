@@ -1,0 +1,60 @@
+.displayTools{display:flex;justify-content:center;gap:6px;align-items:center;min-height:38px}
+.displayTools button,#displayPanel button{color:#ffe6ac;background:#161c2bed;border:1px solid #ad9164;border-radius:8px;font:600 14px system-ui;padding:7px 12px;min-height:36px;margin:1px}
+.displayTools button[aria-pressed=true],#displayPanel button{background:#efd39c;color:#171823}
+#displayPanel{width:min(355px,93vw);padding:22px;border:1px solid #ac8c5a;background:#151b2a;color:#fff5e3;border-radius:16px;text-align:left}
+#displayPanel::backdrop{background:#050915bf}
+#displayPanel h2{font:25px Georgia;color:#f4d499;margin:0 0 14px}
+#displayPanel label{padding:12px 0;display:block;font:16px system-ui;cursor:pointer;border-top:1px solid #ffffff21}
+#displayPanel output{float:right;padding:0;font-size:15px;background:none;color:#ffd58f}
+#displayPanel input{accent-color:#e7c586;vertical-align:middle;min-height:0;width:20px;height:20px}
+#displayPanel input[type=range],#displayPanel button{display:block;width:100%;max-width:none;margin:10px 0 0}
+.display-contrast .playing .sq .piece,.display-contrast .playing .sq>svg{filter:contrast(1.25) drop-shadow(0 0 1px #fff) drop-shadow(0 1px 1px #000)}
+body:is(.display-compact,.display-focus) .playing :is(#topLabel,#bottomLabel,#top),
+body:is(.display-compact,.display-focus) .sc-mage,body.display-focus .sc-conduit,
+body.display-focus .playing:not(.settings-open)>:is(h1,.sc-environment-tools,#liveSettings,#opponentRecord,#log,#viewLastTurn),
+body.display-focus .playing:not(.settings-open)>h1+.label{display:none!important}
+body.display-focus #matchMenu{display:block;float:left}
+body.display-focus .playing:not(.settings-open)>.bar:has(#mode,#restartMatch){display:none!important}
+.playing .statusGlyph{position:absolute;left:1px;top:0;font:12px system-ui;color:#fff;text-shadow:0 1px 2px black}
+body .playing :is(#board,#liveboard) .sq .numberBadge{background:#111624;color:white;border:2px solid var(--r);box-shadow:0 0 4px var(--r);font-weight:800}
+body .playing #bottom.fan-hand{display:block;position:relative;height:168px;min-height:0;overflow:visible;isolation:isolate;margin:0;touch-action:pan-y}
+body .playing #bottom.fan-hand .card{box-sizing:border-box;position:absolute;margin:0;top:22px;left:calc(50% - var(--fan-width)/2 + var(--fan-x));width:var(--fan-width);max-width:none;min-width:0;height:124px;transform:translateY(var(--fan-y)) rotate(var(--fan-angle));transform-origin:50% 85%;z-index:var(--fan-order);transition:transform .16s}
+body .playing #bottom.fan-hand .card:is(.reading,.sel,.padFocus,.fan-raised,:focus-visible){transform:translateY(-16px) scale(1.08);z-index:55}
+body .playing #bottom.fan-hand .card.fan-raised{z-index:60}
+@media (orientation:portrait),(min-height:601px) and (min-width:980px){
+ body .playing #board,body #match.playing #liveboard{box-sizing:border-box;width:var(--board-size)!important;height:auto!important;aspect-ratio:1;max-width:none!important;max-height:none!important;margin-inline:auto;grid-template-rows:repeat(8,minmax(0,1fr))}
+}
+@media(max-width:979px) and (orientation:portrait){
+ body .playing:not([hidden]),body #match.playing:not([hidden]){padding-inline:0!important;width:100%;max-width:780px}
+ body .playing #board,body #match.playing #liveboard{border-width:3px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ body .playing:not([hidden]),body #match.playing:not([hidden]){--board-edge:calc(min(55vw,100dvh - 12px) * var(--board-scale))!important}
+}
+@media(max-width:979px),(max-height:600px){
+ body .playing :is(#board,#liveboard) .sq .numberBadge{top:1px;right:1px;bottom:auto;left:auto;min-width:0;width:15px;height:15px;padding:0;font:800 9.5px/13px system-ui;border-width:1px;z-index:5;transform:none}
+ body .playing :is(#board,#liveboard) .rune .numberBadge{top:-3px;right:-3px}
+ body .playing #bottom.fan-hand{height:113px}
+ body .playing #bottom.fan-hand .card{height:89px;top:9px}
+ .displayTools{justify-content:flex-end;padding-right:5px}
+}
+@media(prefers-reduced-motion:reduce){body .playing #bottom.fan-hand .card{transition:none}}
+
+.demoCount{position:absolute;right:2px;top:2px;z-index:12;color:white;background:#111625;border:2px solid;border-radius:50%;min-width:1.4em;text-align:center;font:bold 13px/1.2 system-ui}
+#reactionChoices button:disabled,#buttons button:disabled{opacity:.55;cursor:not-allowed}
+#reactionDialog,#prompt{max-height:90dvh;overflow:auto}
+#returnTray:empty{display:none}
+#returnTray{background:#161928eb;color:#f4da9e;font:15px system-ui;padding:4px;text-align:center}
+body:not(.display-compact,.display-focus) #returnTray{display:none}
+body.display-focus .playing:not(.settings-open)>#tools{display:none}
+@media(max-width:979px),(max-height:600px){
+ body #match.playing #liveboard .sq .count.numberBadge{width:15px;height:15px;font:800 9.5px/13px system-ui}
+}
+
+body .playing #board .sq.target{outline:2px solid #ffd879;outline-offset:-3px}
+#displayPanel form{margin:0}
+body .playing .displayTools button:focus-visible,#displayPanel input:focus-visible{outline:2px solid #ffe096;outline-offset:2px}
+@media(max-width:979px) and (orientation:portrait){
+ body .playing #board,body #match.playing #liveboard{margin-left:auto!important;margin-right:auto!important}
+ body .playing #bottom.fan-hand{padding-inline:0}
+}

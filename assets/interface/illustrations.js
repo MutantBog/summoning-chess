@@ -18,7 +18,7 @@ const illustrations={
   "Raise Dead": ["raise", [48]],
   "Vengeful Spirit": ["trap", [36, 27]],
   "Resurrection": ["raise", [56]],
-  "Soul Exchange": ["exchange", [36, 57]],
+  "Soul Exchange": ["exchange", [36]],
   "Possession": ["possess", [18]],
   "Undead Legion": ["raise", [48, 49, 50]],
   "Phoenix Rising": ["phoenix", [36, 52]],
@@ -52,7 +52,7 @@ const illustrations={
   "Silence": ["silence", [3, 4, 5]],
   "Echo": ["echo", [27]],
   "Black Hole": ["blackhole", [18, 19, 20, 26, 27, 28, 34, 35, 36]],
-  "Chaos Storm": ["shuffle", [18, 27, 36, 45]],
+  "Chaos Storm": ["shuffle", [4, 18, 27, 36, 45, 60]],
   "Army of the Fallen": ["raise", [48, 49, 50, 51, 52, 53, 54, 55]],
   "Apocalypse": ["apocalypse", [27, 28, 35, 36]],
   "Temporal Reversal": ["reverse", [36, 44]]

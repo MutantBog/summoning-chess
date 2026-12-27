@@ -2,123 +2,123 @@
 'use strict';
 // Keep inventory order: it determines school order and seeded deck expansion.
 const cards=[
-  {"name": "Haste", "max": 8, "school": "Temporal", "group": 0, "description": "Activate a friendly summoning piece."},
-  {"name": "Slow", "max": 6, "school": "Temporal", "group": 0, "description": "Increase enemy summoning countdown by one."},
-  {"name": "Stasis", "max": 6, "school": "Temporal", "group": 0, "description": "Immobilize an enemy piece for one turn."},
-  {"name": "Awakening", "max": 2, "school": "Temporal", "group": 0, "description": "Reduce all friendly summoning countdowns by one."},
-  {"name": "Time Warp", "max": 2, "school": "Temporal", "group": 0, "description": "Increase all enemy summoning countdowns by one."},
-  {"name": "Eternal Prison", "max": 1, "school": "Temporal", "group": 0, "description": "Immobilize an enemy piece for three turns."},
-  {"name": "Overclock", "max": 1, "school": "Temporal", "group": 0, "description": "Move a non-king twice; at most one capture."},
-  {"name": "Time Collapse", "max": 2, "school": "Temporal", "group": 0, "description": "Activate all summoning pieces."},
-  {"name": "Blink", "max": 6, "school": "Spatial", "group": 1, "description": "Teleport a friendly piece to an adjacent empty square."},
-  {"name": "Transposition", "max": 4, "school": "Spatial", "group": 1, "description": "Exchange two friendly non-king pieces."},
-  {"name": "Recall", "max": 4, "school": "Spatial", "group": 1, "description": "Return a friendly piece to its starting square."},
-  {"name": "Portal", "max": 3, "school": "Spatial", "group": 1, "description": "Connect two squares for three turns."},
-  {"name": "Gravity Well", "max": 2, "school": "Spatial", "group": 1, "description": "Pull one non-king into an adjacent empty square."},
-  {"name": "Banishment", "max": 2, "school": "Spatial", "group": 1, "description": "Banish an enemy piece for two turns."},
-  {"name": "Dimensional Rift", "max": 1, "school": "Spatial", "group": 1, "description": "Block a 2 × 2 area for two turns."},
-  {"name": "Raise Dead", "max": 5, "school": "Necromancy", "group": 2, "description": "Resurrect a pawn."},
-  {"name": "Vengeful Spirit", "max": 4, "school": "Necromancy", "group": 2, "description": "Secretly mark a piece; immobilize its captor for two turns."},
-  {"name": "Resurrection", "max": 3, "school": "Necromancy", "group": 2, "description": "Restore a captured knight, bishop or rook."},
-  {"name": "Soul Exchange", "max": 3, "school": "Necromancy", "group": 2, "description": "Exchange a friendly piece for a captured piece of equal or lesser value."},
-  {"name": "Possession", "max": 2, "school": "Necromancy", "group": 2, "description": "Temporarily control an enemy pawn."},
-  {"name": "Undead Legion", "max": 1, "school": "Necromancy", "group": 2, "description": "Restore up to three pawns."},
-  {"name": "Phoenix Rising", "max": 1, "school": "Necromancy", "group": 2, "description": "Secretly resurrect your next captured non-king piece."},
-  {"name": "Frostbite", "max": 5, "school": "Elemental", "group": 3, "description": "Freeze an enemy pawn for two turns."},
-  {"name": "Lightning Strike", "max": 4, "school": "Elemental", "group": 3, "description": "Dispel and immobilize an enemy piece for one turn."},
-  {"name": "Gust", "max": 4, "school": "Elemental", "group": 3, "description": "Push a non-king one square."},
-  {"name": "Firewall", "max": 3, "school": "Elemental", "group": 3, "description": "Block three horizontal empty squares for two turns."},
-  {"name": "Chain Lightning", "max": 3, "school": "Elemental", "group": 3, "description": "Dispel a target and adjacent enemies."},
-  {"name": "Earthquake", "max": 2, "school": "Elemental", "group": 3, "description": "Freeze non-kings in a 3×3 area for one turn."},
-  {"name": "Blizzard", "max": 2, "school": "Elemental", "group": 3, "description": "Freeze enemy pawns for one turn."},
-  {"name": "Meteor", "max": 1, "school": "Elemental", "group": 3, "description": "Destroy an enemy pawn, bypassing protection."},
-  {"name": "Mirror Image", "max": 4, "school": "Illusion", "group": 4, "description": "Create a temporary blocking illusion."},
-  {"name": "Phantom", "max": 4, "school": "Illusion", "group": 4, "description": "Secretly allow a sliding piece to pass one obstruction."},
-  {"name": "Mimic", "max": 3, "school": "Illusion", "group": 4, "description": "Secretly borrow another friendly piece’s movement for one move."},
-  {"name": "Polymorph", "max": 2, "school": "Illusion", "group": 4, "description": "Transform an enemy non-king into a pawn for one turn."},
-  {"name": "Ascension", "max": 2, "school": "Illusion", "group": 4, "description": "Transform a friendly pawn into a knight."},
-  {"name": "Mind Control", "max": 1, "school": "Illusion", "group": 4, "description": "Force an enemy non-king to make a legal non-capturing move."},
-  {"name": "Sanctuary", "max": 6, "school": "Protective", "group": 5, "description": "Protect an active friendly piece for one turn."},
-  {"name": "Purify", "max": 6, "school": "Protective", "group": 5, "description": "Remove harmful friendly enchantments."},
-  {"name": "Ward", "max": 5, "school": "Protective", "group": 5, "description": "Secretly protect against the next hostile targeted spell."},
-  {"name": "Fortify", "max": 4, "school": "Protective", "group": 5, "description": "Secretly protect against destruction for two turns."},
-  {"name": "Guardian", "max": 3, "school": "Protective", "group": 5, "description": "Protect a piece and adjacent friendly pawns for one turn."},
-  {"name": "Divine Shield", "max": 2, "school": "Protective", "group": 5, "description": "Protect a non-king against capture and hostile spells for one turn."},
-  {"name": "Holy Ground", "max": 1, "school": "Protective", "group": 5, "description": "Grant wards to friendly non-kings in a 3 × 3 area."},
-  {"name": "Dispel", "max": 6, "school": "Arcane", "group": 6, "description": "Remove enemy summoning protection."},
-  {"name": "Counterspell", "max": 6, "school": "Arcane", "group": 6, "description": "Cancel a spell; reactive casting allowed."},
-  {"name": "Arcane Insight", "max": 5, "school": "Arcane", "group": 6, "description": "Draw two cards."},
-  {"name": "Spell Recall", "max": 4, "school": "Arcane", "group": 6, "description": "Recover a nonlegendary discarded spell."},
-  {"name": "Remove Enchantment", "max": 4, "school": "Arcane", "group": 6, "description": "Remove a temporary enchantment."},
-  {"name": "Spell Theft", "max": 3, "school": "Arcane", "group": 6, "description": "Steal a random opposing card."},
-  {"name": "Silence", "max": 2, "school": "Arcane", "group": 6, "description": "Prevent opposing normal spells next turn."},
-  {"name": "Echo", "max": 2, "school": "Arcane", "group": 6, "description": "Copy the last resolved nonlegendary normal spell."},
-  {"name": "Black Hole", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy non-kings in a 3×3 area; locked until personal turn six."},
-  {"name": "Chaos Storm", "max": 1, "school": "Chaos", "group": 7, "description": "Randomly rearrange non-kings subject to king safety."},
-  {"name": "Army of the Fallen", "max": 1, "school": "Chaos", "group": 7, "description": "Restore captured pawns to empty starting squares."},
-  {"name": "Apocalypse", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy non-kings on central four squares; locked until turn six."},
-  {"name": "Temporal Reversal", "max": 1, "school": "Chaos", "group": 7, "description": "Reverse the opponent’s last eligible chess move only."},
-  {"name":"The Mist","max":2,"school":"Illusion","group":7,"description":"For five minutes, mist conceals enemy pieces except on squares threatened by your pieces. Two copies allowed outside the standard legendary limit."}
+  {"name": "Haste", "max": 8, "school": "Temporal", "group": 0, "description": "Clear a friendly piece’s wait and ordinary waiting protection. Slow and Vengeful Spirit block Haste until the piece awakens."},
+  {"name": "Slow", "max": 6, "school": "Temporal", "group": 0, "description": "Add two to an enemy’s count, up to four. It resists Haste until active. Your opponent may Haste another piece now or forfeit the offer. With no eligible target, they keep Haste in hand."},
+  {"name": "Stasis", "max": 6, "school": "Temporal", "group": 0, "description": "Freeze an active enemy for its next turn. It still threatens squares and can be captured."},
+  {"name": "Awakening", "max": 2, "school": "Temporal", "group": 0, "description": "Reduce every friendly wait by one. Pieces reaching zero wake immediately. Freezes remain."},
+  {"name": "Time Warp", "max": 2, "school": "Temporal", "group": 0, "description": "Add one to each waiting enemy that has already moved, up to four. Active pieces stay active."},
+  {"name": "Eternal Prison", "max": 1, "school": "Temporal", "group": 0, "description": "Freeze an active enemy for three of its turns. It can still give check."},
+  {"name": "Overclock", "max": 1, "school": "Temporal", "group": 0, "description": "Move the same non-king once or twice. Capture at most once. Finish with zero wait even if you skip the second move."},
+  {"name": "Time Collapse", "max": 2, "school": "Temporal", "group": 0, "description": "Clear waiting counts for both armies, including Slow and Vengeful Spirit. Freezes remain."},
+  {"name": "Blink", "max": 6, "school": "Spatial", "group": 1, "description": "Teleport a friendly non-king one square in any direction. It begins a normal wait."},
+  {"name": "Transposition", "max": 4, "school": "Spatial", "group": 1, "description": "Swap two friendly non-kings. Both begin a normal wait."},
+  {"name": "Recall", "max": 4, "school": "Spatial", "group": 1, "description": "Return a friendly non-king to its empty starting square. It begins a normal wait."},
+  {"name": "Portal", "max": 3, "school": "Spatial", "group": 1, "description": "Link two empty squares for six turn starts. Either side’s non-king travels through if the exit is empty and safe. A pawn exiting on a back row must promote."},
+  {"name": "Gravity Well", "max": 2, "school": "Spatial", "group": 1, "description": "Starting on your third turn, move a non-king one square in any direction. It begins a normal wait."},
+  {"name": "Banishment", "max": 2, "school": "Spatial", "group": 1, "description": "Banish an enemy non-king for four turn starts. It returns near its old square. At the piece limit, its owner can wait or give it up."},
+  {"name": "Dimensional Rift", "max": 1, "school": "Spatial", "group": 1, "description": "Block four empty squares in a 2 × 2 area for four turn starts."},
+  {"name": "Raise Dead", "max": 5, "school": "Necromancy", "group": 2, "description": "Bring back one captured pawn on your pawn row with a normal wait."},
+  {"name": "Vengeful Spirit", "max": 4, "school": "Necromancy", "group": 2, "description": "Secretly mark a friendly piece. Its non-king captor waits at four and resists Haste. The captor’s side may immediately move another non-king, including a capture or promotion. Skipping loses the move."},
+  {"name": "Resurrection", "max": 3, "school": "Necromancy", "group": 2, "description": "Return the most recently captured eligible knight, bishop or rook to a free home square. Normal wait and piece limits apply."},
+  {"name": "Soul Exchange", "max": 3, "school": "Necromancy", "group": 2, "description": "Trade a friendly non-king for any captured friendly piece on the same square. It returns with a count of two. Piece limits apply. An unsuccessful trade costs no piece."},
+  {"name": "Possession", "max": 2, "school": "Necromancy", "group": 2, "description": "Control a previously moved enemy pawn for two turn starts. Its current wait still applies."},
+  {"name": "Undead Legion", "max": 1, "school": "Necromancy", "group": 2, "description": "Return up to three captured pawns to your pawn row. Each begins a normal wait."},
+  {"name": "Phoenix Rising", "max": 1, "school": "Necromancy", "group": 2, "description": "Secretly bring back your next lost non-king on an available square with a normal wait."},
+  {"name": "Frostbite", "max": 5, "school": "Elemental", "group": 3, "description": "Freeze an active enemy pawn for two of its turns. It can still give check."},
+  {"name": "Lightning Strike", "max": 4, "school": "Elemental", "group": 3, "description": "Remove a waiting enemy’s ordinary protection and freeze it for one turn. Its wait continues."},
+  {"name": "Gust", "max": 4, "school": "Elemental", "group": 3, "description": "Push a non-king one square in any direction. It begins a normal wait."},
+  {"name": "Firewall", "max": 3, "school": "Elemental", "group": 3, "description": "Block three empty squares in a horizontal line for four turn starts."},
+  {"name": "Chain Lightning", "max": 3, "school": "Elemental", "group": 3, "description": "Strip ordinary waiting protection from enemy non-kings in a 3 × 3 area. Their waits continue."},
+  {"name": "Earthquake", "max": 2, "school": "Elemental", "group": 3, "description": "Freeze both sides’ non-kings in a 3 × 3 area for one turn. Waiting counts are separate."},
+  {"name": "Blizzard", "max": 2, "school": "Elemental", "group": 3, "description": "Freeze enemy pawns for one turn. They still threaten diagonally."},
+  {"name": "Meteor", "max": 1, "school": "Elemental", "group": 3, "description": "Destroy an enemy pawn, even while waiting. Ward, Fortify or Divine Shield can stop it."},
+  {"name": "Mirror Image", "max": 4, "school": "Illusion", "group": 4, "description": "Block one empty square with an illusion for four turn starts."},
+  {"name": "Phantom", "max": 4, "school": "Illusion", "group": 4, "description": "Secretly let a friendly bishop, rook or queen pass through one intervening piece on its next move."},
+  {"name": "Mimic", "max": 3, "school": "Illusion", "group": 4, "description": "Secretly borrow another friendly non-king’s movement for one move. A pawn can promote on either back row."},
+  {"name": "Polymorph", "max": 2, "school": "Illusion", "group": 4, "description": "Turn an enemy non-king into a pawn for two turn starts. It then regains its original form if still present."},
+  {"name": "Ascension", "max": 2, "school": "Illusion", "group": 4, "description": "Turn a friendly pawn into a knight if you have fewer than three knights."},
+  {"name": "Mind Control", "max": 1, "school": "Illusion", "group": 4, "description": "Move an active enemy non-king to an empty square it can reach. It starts a normal wait."},
+  {"name": "Sanctuary", "max": 6, "school": "Protective", "group": 5, "description": "Protect a friendly non-king with no countdown from capture until your next turn."},
+  {"name": "Purify", "max": 6, "school": "Protective", "group": 5, "description": "Clear a friendly non-king’s freeze, exposure and temporary change of side or form. Its wait remains."},
+  {"name": "Ward", "max": 5, "school": "Protective", "group": 5, "description": "Secretly block the next hostile targeted spell or wardable area hit on a friendly non-king. Does not stop captures."},
+  {"name": "Fortify", "max": 4, "school": "Protective", "group": 5, "description": "Secretly protect a friendly non-king against Meteor, Black Hole and Apocalypse for two owner turns. Captures still work."},
+  {"name": "Guardian", "max": 3, "school": "Protective", "group": 5, "description": "Protect a friendly non-king and adjacent friendly pawns from capture until your next turn."},
+  {"name": "Divine Shield", "max": 2, "school": "Protective", "group": 5, "description": "Block captures and hostile spells while waiting and through the first active turn. On an active piece, protection lasts until your next turn. Chaos Storm clears it."},
+  {"name": "Holy Ground", "max": 1, "school": "Protective", "group": 5, "description": "Give each friendly non-king in a 3 × 3 area a ward against one hostile spell hit."},
+  {"name": "Dispel", "max": 6, "school": "Arcane", "group": 6, "description": "Remove a waiting enemy’s ordinary capture protection without ending its wait."},
+  {"name": "Counterspell", "max": 6, "school": "Arcane", "group": 6, "description": "Cancel a spell or another Counterspell. An even number of counters restores the original spell."},
+  {"name": "Arcane Insight", "max": 5, "school": "Arcane", "group": 6, "description": "Draw up to two cards from your deck. The end-of-turn hand limit still applies."},
+  {"name": "Spell Recall", "max": 4, "school": "Arcane", "group": 6, "description": "Return the oldest eligible nonlegendary discard to your hand. Spell Recall cannot recover itself."},
+  {"name": "Remove Enchantment", "max": 4, "school": "Arcane", "group": 6, "description": "Clear a non-king’s freeze, protection, exposure, temporary form and hidden piece effects. Waiting continues."},
+  {"name": "Spell Theft", "max": 3, "school": "Arcane", "group": 6, "description": "Take one random card from your opponent’s hand. It counts toward your hand limit unless exempt."},
+  {"name": "Silence", "max": 2, "school": "Arcane", "group": 6, "description": "Block the opponent’s normal spell on their next turn. Counterspell remains available."},
+  {"name": "Echo", "max": 2, "school": "Arcane", "group": 6, "description": "Repeat the last eligible resolved spell with new targets. Its restrictions still apply."},
+  {"name": "Black Hole", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy both sides’ non-kings in a 3 × 3 area. Fortify, enemy wards and enemy Divine Shields can prevent losses."},
+  {"name": "Chaos Storm", "max": 1, "school": "Chaos", "group": 7, "description": "Shuffle both armies, including kings. Clear enchantments, freezes and waits. Banished pieces stay off the board. Everyone is active. Back-row pawns stay pawns. Reshuffle if your king would be in check."},
+  {"name": "Army of the Fallen", "max": 1, "school": "Chaos", "group": 7, "description": "Return up to eight captured pawns to free squares on your pawn row with a normal wait."},
+  {"name": "Apocalypse", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy non-kings on d4, e4, d5 and e5. Fortify, enemy wards and enemy Divine Shields can prevent losses."},
+  {"name": "Temporal Reversal", "max": 1, "school": "Chaos", "group": 7, "description": "Undo the last eligible enemy non-king move, including its capture. Spells and cards are not rewound."},
+  {"name": "The Mist", "max": 2, "school": "Illusion", "group": 7, "description": "For five minutes, both players see their own pieces and the squares they threaten. Other enemy pieces are hidden. Recasting restarts the timer."}
 ];
 const castingByName={
-  "Haste": "Select a friendly summoning piece.",
-  "Slow": "Select an enemy summoning piece.",
+  "Haste": "Choose a waiting friendly non-king without Haste immunity.",
+  "Slow": "Choose an enemy non-king below four, even if active. Stored Haste counts toward the hand limit.",
   "Stasis": "Select an active enemy non-king.",
-  "Awakening": "Cast without a target.",
-  "Time Warp": "Cast without a target.",
-  "Eternal Prison": "Select an enemy non-king.",
-  "Overclock": "Cast before moving. Move the same eligible non-king twice; at most one capture.",
-  "Time Collapse": "Cast without a target.",
-  "Blink": "Select a friendly non-king and an adjacent empty square.",
-  "Transposition": "Select two friendly non-kings.",
+  "Awakening": "Cast while at least one friendly piece is waiting.",
+  "Time Warp": "Requires a moved, waiting enemy below four without Divine Shield.",
+  "Eternal Prison": "Choose an active enemy non-king.",
+  "Overclock": "Cast before moving. Take the second move immediately or skip it.",
+  "Time Collapse": "Requires at least one waiting piece on either side.",
+  "Blink": "Select a friendly non-king and an adjacent empty square. Back-row entry requires an available promotion.",
+  "Transposition": "Select two friendly non-kings. Back-row entry requires an available promotion.",
   "Recall": "Select a friendly non-king, then its empty starting square.",
   "Portal": "Select two empty squares.",
-  "Gravity Well": "Select a non-king, then an adjacent empty square.",
-  "Banishment": "Select an enemy non-king; it returns to the nearest legal empty square after two turns.",
+  "Gravity Well": "Select a non-king, then an adjacent empty square. Back-row entry requires an available promotion.",
+  "Banishment": "Select an enemy non-king. Pending returns follow banishment order.",
   "Dimensional Rift": "Choose the top-left square of an empty 2 × 2 block.",
   "Raise Dead": "Requires a captured pawn and an empty pawn home rank square. Automatic placement.",
-  "Vengeful Spirit": "Secretly select a friendly non-king; reveals when captured.",
+  "Vengeful Spirit": "Mark a friendly non-king. Bonus moves follow normal waits and can trigger another Spirit.",
   "Resurrection": "Requires a captured knight, bishop or rook and a free home square. Automatic placement.",
-  "Soul Exchange": "Select a friendly non-king. An eligible captured piece returns automatically.",
-  "Possession": "Select an enemy pawn.",
+  "Soul Exchange": "Select the sacrifice, preview its square and choose a captured piece. Pawns need a square off the back rows.",
+  "Possession": "Choose an enemy pawn that has moved and is not already transformed.",
   "Undead Legion": "Automatic placement on empty pawn home rank squares.",
-  "Phoenix Rising": "Cast without a target; reveals on the next eligible capture.",
-  "Frostbite": "Select an enemy pawn.",
+  "Phoenix Rising": "Cast without a target. A pawn needs an empty square off the back rows.",
+  "Frostbite": "Choose an active enemy pawn.",
   "Lightning Strike": "Select an enemy summoning non-king.",
-  "Gust": "Select a non-king and a legal adjacent empty destination.",
+  "Gust": "Select a non-king and a legal adjacent empty destination. Back-row entry requires an available promotion.",
   "Firewall": "Choose the leftmost of three horizontal empty squares.",
   "Chain Lightning": "Select the center of a 3 × 3 area containing enemy non-kings.",
   "Earthquake": "Select the center of a 3×3 area.",
   "Blizzard": "Cast without a target.",
   "Meteor": "Select an enemy pawn.",
   "Mirror Image": "Select one empty square for a temporary blocker.",
-  "Phantom": "Secretly select a friendly sliding piece before moving.",
+  "Phantom": "Select a friendly bishop, rook or queen.",
   "Mimic": "Secretly select a friendly non-king and the friendly piece whose movement it borrows.",
   "Polymorph": "Select an enemy non-king.",
   "Ascension": "Select a friendly pawn. It becomes a knight.",
-  "Mind Control": "Select an enemy non-king and a legal non-capturing destination.",
+  "Mind Control": "Choose an unfrozen enemy non-king with zero wait, then a reachable empty square. Back-row entry requires an available promotion.",
   "Sanctuary": "Select an active friendly non-king.",
   "Purify": "Select a friendly piece with a harmful enchantment.",
   "Ward": "Secretly select a friendly non-king; reveals when blocking a spell.",
   "Fortify": "Secretly select a friendly non-king; reveals when preventing destruction.",
   "Guardian": "Select a friendly non-king.",
-  "Divine Shield": "Select a friendly non-king.",
+  "Divine Shield": "Choose a friendly non-king. Both protections expire together.",
   "Holy Ground": "Select a friendly non-king at the center of the area.",
-  "Dispel": "Select a protected enemy summoning piece.",
+  "Dispel": "Choose a waiting enemy non-king. Separate capture shields still apply.",
   "Counterspell": "When offered a reaction to a spell, choose Counterspell. Chains are allowed; this does not use your normal spell allowance.",
-  "Arcane Insight": "Cast without a target.",
+  "Arcane Insight": "Requires at least one card in your deck.",
   "Spell Recall": "No target. Recover the first eligible nonlegendary discard.",
   "Remove Enchantment": "Select a friendly or enemy non-king.",
-  "Spell Theft": "Cast without a target.",
+  "Spell Theft": "Requires a card in the opposing hand.",
   "Silence": "Cast without a target.",
   "Echo": "Use the copied spell’s targets. Cannot copy Echo, legends or draw, theft and discard recovery.",
   "Black Hole": "From personal turn six, select the center of a 3×3 area. Exempt from hand limit while locked.",
-  "Chaos Storm": "Cast without a target.",
-  "Army of the Fallen": "Cast without a target; eligible pawns return to empty starting squares.",
+  "Chaos Storm": "No target. Your opponent may end up in check or checkmate.",
+  "Army of the Fallen": "Requires captured pawns and space on your pawn row.",
   "Apocalypse": "From personal turn six, cast without a target. Exempt from hand limit while locked.",
-  "Temporal Reversal": "Select the spell to reverse the opponent’s last eligible chess move; spells and cards are not undone."
+  "Temporal Reversal": "The starting square must be empty and the original piece must still be at its destination.",
+  "The Mist": "No target. Two copies are allowed separately from the two other legendary slots."
 };
-castingByName["The Mist"]="Cast without a target. Affects both players; recasting refreshes the five-minute timer.";
 const castSteps=cards.map(c=>castingByName[c.name]);
 
 // Pure deterministic deck completion; injected random source makes tests repeatable.
@@ -180,10 +180,20 @@ function check(b,s){let k=b.indexOf(s===1?'K':'k');return b.some((p,i)=>side(p)=
 function move(st,s,m){let z=clone(st),[i,j,p]=m,k=z.b[i];z.b[i]='.';z.b[j]=p||k;let shield=z.h[i];z.c[i]=z.f[i]=z.h[i]=0;z.c[j]=k.toLowerCase()==='k'?0:3;z.f[j]=0;z.h[j]=shield||0;if(k.toLowerCase()==='k'){z.r[s===1?0:2]=z.r[s===1?1:3]=false;if(Math.abs(j-i)===2){let a=j>i?i+3:i-4,t=j>i?i+1:i-1;z.b[t]=z.b[a];z.b[a]='.';z.c[t]=3;z.h[t]=z.h[a];z.c[a]=z.f[a]=z.h[a]=0}}for(let [a,n] of [[63,0],[56,1],[7,2],[0,3]])if(i===a||j===a)z.r[n]=false;return z}
 function legal(st,s){let out=[];st.b.forEach((p,i)=>{if(side(p)!==s||st.c[i]||st.f[i])return;for(let j of targets(st.b,i)){if(st.c[j]>0||st.h[j]||st.b[j].toLowerCase()==='k')continue;for(let pr of p.toLowerCase()==='p'&&[0,7].includes(j>>3)?(s===1?'QRBN':'qrbn'):['']){let m=[i,j,pr];if(!check(move(st,s,m).b,s))out.push(m)}}if(p.toLowerCase()==='k'&&i===(s===1?60:4)&&!check(st.b,s)){for(let [d,n,a] of [[1,s===1?0:2,i+3],[-1,s===1?1:3,i-4]]){if(!st.r[n]||st.c[a]||st.f[a]||st.b[a]!== (s===1?'R':'r'))continue;let ok=true;for(let k=Math.min(i,a)+1;k<Math.max(i,a);k++)if(st.b[k]!=='.')ok=false;let b=st.b.slice();b[i]='.';b[i+d]=p;let m=[i,i+2*d,''];if(ok&&!check(b,s)&&!check(move(st,s,m).b,s))out.push(m)}}});return out}
 function opts(st,s,card){if(card==='Awakening')return st.b.some((p,i)=>side(p)===s&&st.c[i])?[-1]:[];return st.b.flatMap((p,i)=>{let own=side(p)===s;if(p==='.'||p.toLowerCase()==='k')return [];return (card==='Haste'&&own&&st.c[i]||card==='Dispel'&&!own&&st.c[i]>0||card==='Stasis'&&!own&&!st.c[i]&&!st.f[i]||card==='Sanctuary'&&own&&!st.c[i]&&!st.h[i])?[i]:[]})}
-function effect(st,s,card,i){let z=clone(st);if(card==='Haste')z.c[i]=0;if(card==='Dispel')z.c[i]=-z.c[i];if(card==='Stasis')z.f[i]=1;if(card==='Sanctuary')z.h[i]=1;if(card==='Awakening')z.b.forEach((p,j)=>{if(side(p)===s&&z.c[j])z.c[j]-=Math.sign(z.c[j])});return z}
+function effect(st,s,card,i){let z=clone(st);if(card==='Haste')z.c[i]=0;if(card==='Dispel')z.c[i]=-z.c[i];if(card==='Stasis')z.f[i]=1;if(card==='Sanctuary')z.h[i]=1;if(card==='Awakening')z.b.forEach((p,j)=>{if(side(p)===s&&z.c[j]){if(Math.abs(z.c[j])===3)z.shortWait=j;z.c[j]-=Math.sign(z.c[j])}});return z}
 let st,s,deck,hand,discard,used,moved,selected,cardSel,busy,done,turn,seen,ai,humanSide=1,aiLevel=5,epoch=0;function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
- const fullDesc=["Immediately activate one friendly summoning piece, removing its countdown and protection. It may move this turn if you have not moved yet.","Remove an enemy summoning piece’s protection for the rest of its summoning period. It remains unable to move, but can be captured.","Prevent an active enemy non-king piece from moving on its next turn. It remains vulnerable to capture and still threatens the king.","Cancel an opposing spell, including another Counterspell. May be played as a reaction on either turn without using your normal spell allowance.","Reduce all friendly summoning countdowns by one turn. Any piece reaching zero activates immediately.","Protect one active friendly non-king piece from capture until the beginning of your next turn."];
+ const fullDesc=[
+ 'Clear one friendly wait and its capture protection. If you still have a move, the awakened piece can move now.',
+ 'Remove an enemy’s waiting protection until its countdown ends. The piece still waits and still threatens squares.',
+ 'Freeze an active enemy non-king for its next turn. It can still give check and Stasis grants no capture protection.',
+ 'Cancel a spell or another Counterspell. An even number of counters restores the spell. Reactions do not spend your normal spell.',
+ 'Reduce every friendly wait by one. Pieces reaching zero wake immediately and lose their waiting protection.',
+ 'Protect a friendly non-king with no countdown from capture until your next turn. It can still move.'
+];
+function arcaneReason(k){
+ return ['No friendly piece is waiting.','No enemy has summoning protection.','No active enemy non-king can be frozen.','Use when prompted.','No friendly countdown to reduce.','No unshielded active friendly non-king.'][k]
+}
 function arcaneDetails(k){
  const cast=['Select a friendly summoning non-king.','Select a protected enemy summoning piece.',
  'Select an active, unfrozen enemy non-king.','Accept a reaction prompt. Chains are allowed.',
@@ -193,10 +203,14 @@ function arcaneDetails(k){
 }
 
 
- function escapeOptions(){return [...new Set(hand[s])].flatMap(c=>opts(st,s,c).filter(i=>legal(effect(st,s,c,i),s).length).map(i=>[c,i]))}
+ function helpfulSpells(){
+ const baseline=new Set(legal(st,s).map(m=>m.join('/')));
+ return [...new Set(hand[s])].filter(k=>opts(st,s,k).some(i=>legal(effect(st,s,k,i),s).some(m=>!baseline.has(m.join('/')))))
+}
+function escapeOptions(){return [...new Set(hand[s])].flatMap(c=>opts(st,s,c).filter(i=>legal(effect(st,s,c,i),s).length).map(i=>[c,i]))}
 
 
- function begin(){revealed=ai;for(let i of Object.keys(instantMarks))if(side(st.b[i])===s)delete instantMarks[i];used=moved=false;selected=-1;cardSel=null;st.b.forEach((p,i)=>{if(side(p)===s){if(st.c[i])st.c[i]-=Math.sign(st.c[i]);st.h[i]=0}});if(deck[s].length)hand[s].push(deck[s].pop());let key=JSON.stringify([st,s,hand[1].slice().sort(),hand[-1].slice().sort(),deck]);seen[key]=(seen[key]||0)+1;if(st.b.filter(p=>p!=='.').length===2)return finish('Draw — only kings remain');if(seen[key]>=3)return finish('Draw — threefold repetition');if(check(st.b,s)&&!legal(st,s).length&&!escapeOptions().length)return finish(who(-s)+' wins by checkmate');render();status();checkpointArcane(true);if(ai&&s!==humanSide)computer()}
+ function begin(){if(st.shortWait!=null&&side(st.b[st.shortWait])===s)delete st.shortWait;revealed=ai;for(let i of Object.keys(instantMarks))if(side(st.b[i])===s)delete instantMarks[i];used=moved=false;selected=-1;cardSel=null;st.b.forEach((p,i)=>{if(side(p)===s){if(st.c[i])st.c[i]-=Math.sign(st.c[i]);st.h[i]=0}});if(deck[s].length)hand[s].push(deck[s].pop());let key=JSON.stringify([st,s,hand[1].slice().sort(),hand[-1].slice().sort(),deck]);seen[key]=(seen[key]||0)+1;if(st.b.filter(p=>p!=='.').length===2)return finish('Draw — only kings remain');if(seen[key]>=3)return finish('Draw — threefold repetition');if(check(st.b,s)&&!legal(st,s).length&&!escapeOptions().length)return finish(who(-s)+' wins by checkmate');render();status();checkpointArcane(true);if(ai&&s!==humanSide)computer()}
 function reset(){globalThis.SCWizards?.reset();LastSpell.reset();reactionSide=0;epoch++;instantMarks={};revealed=false;ai=$('mode').value!=='local';humanSide=$('mode').value==='aiWhite'?-1:1;aiLevel=Number($('difficulty').value);st={b:[...'rnbqkbnrpppppppp'+'.'.repeat(32)+'PPPPPPPPRNBQKBNR'],c:Array(64).fill(0),f:Array(64).fill(0),h:Array(64).fill(0),r:[true,true,true,true]};s=1;deck={};hand={};discard={};for(let x of [1,-1]){deck[x]=shuffle(names.flatMap((n,i)=>Array([8,6,6,3,1,1][i]).fill(n)));hand[x]=deck[x].splice(0,3);discard[x]=[]}busy=done=false;turn=1;seen={};$('log').replaceChildren();begin()}
 
 
@@ -213,9 +227,10 @@ function reset(){globalThis.SCWizards?.reset();LastSpell.reset();reactionSide=0;
  return {
  snapshot:()=>({st,s,deck,hand,discard,used,moved,done,turn,seen,result}),
  active:()=>s===1?0:1, hand:x=>hand[key(x)], deck:x=>deck[key(x)].length,discard:x=>discard[key(x)],
- board:()=>st.b.map((p,i)=>p==='.'?null:{p,c:Math.min(2,Math.abs(st.c[i])),f:st.f[i],h:st.h[i],dispel:st.c[i]<0}),
+ board:()=>st.b.map((p,i)=>p==='.'?null:{p,c:st.shortWait===i&&Math.abs(st.c[i])===2?1:Math.min(2,Math.abs(st.c[i])),f:st.f[i],h:st.h[i],dispel:st.c[i]<0}),
  moves:()=>moved?[]:legal(st,s),move:m=>{st=move(st,s,m);moved=true},
- checked:()=>check(st.b,s),used:()=>used,info:k=>arcaneDetails(names.indexOf(k)),
+ checked:()=>check(st.b,s),helpfulSpells,reason:k=>opts(st,s,k).length?'':arcaneReason(names.indexOf(k)),
+ awakeningTargets:()=>st.b.flatMap((p,i)=>side(p)===s&&st.c[i]?[i]:[]),used:()=>used,info:k=>arcaneDetails(names.indexOf(k)),
  result:()=>result, limit:5, locked:()=>false,
  arity:k=>k==='Awakening'?0:1,targets:k=>opts(st,s,k).filter(i=>i>=0),
  trial:(k,t)=>opts(st,s,k).includes(t[0]??-1)?effect(st,s,k,t[0]):null,
@@ -261,11 +276,93 @@ const validDeck=d=>Object.values(d).reduce((a,b)=>a+b,0)===40&&Object.entries(d)
 const clone=x=>JSON.parse(JSON.stringify(x)), near=(i,j)=>Math.max(Math.abs(i%8-j%8),Math.abs((i>>3)-(j>>3)))<=1;
 const glyph={p:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚'}, val={p:1,n:3,b:3,r:5,q:9,k:100};
 function pc(k,s,i){return {k,s,i,c:0,f:0,h:0,w:0,fort:0,v:0,uid:Math.random().toString(36),moved:false}}
+const caps={q:2,r:3,b:3,n:3,k:1},pieceNames={q:'Queen',r:'Rook',b:'Bishop',n:'Knight',p:'Pawn'};
+const back=i=>i<8||i>=56;
+// Count the original form of temporary transformations as a reserved slot.
+function roomFor(b,s,k,except=null){
+ return !caps[k]||b.filter(p=>p&&p!==except&&((p.s===s&&p.k===k)||(p.temp?.s===s&&p.temp.k===k))).length<caps[k]
+}
+function promotions(b,p){return [...'qrbn'].filter(k=>roomFor(b,p.s,k,p))}
+function validArmy(b){
+ return [0,1].every(x=>Object.entries(caps).every(([k,n])=>b.filter(p=>p?.s===x&&p.k===k).length<=n))
+}
+function wait(p,c,immune=false){
+ p.c=c;delete p.fresh;delete p.shortWait;p.extended=c>2;
+ if(immune&&c)p.slowImmune=true;else delete p.slowImmune;
+ if(!c){delete p.dispel;if(p.divine==='waiting')p.divine='awake'}
+}
+function normalWait(p){
+ if(p.slowImmune&&p.c>=3)return;
+ wait(p,3,p.slowImmune);p.fresh=true
+}
+function unmask(p){if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}}
+function storm(g){
+ const army=g.b.filter(p=>p&&!p.wall).map(p=>{
+  unmask(p);
+  return {...pc(p.k,p.s,p.i),uid:p.uid,moved:true}
+ });
+ const slots=g.b.map((p,i)=>p&&!p.wall?i:-1).filter(i=>i>=0);
+ // Reject checks on the caster. A bounded search keeps a dense board responsive.
+ for(let attempt=0;attempt<512;attempt++){
+  const b=Array(64).fill(null),order=shuffle(attempt<128?slots:Array.from({length:64},(_,i)=>i));
+  army.forEach((p,i)=>b[order[i]]=p);
+  if(check(b,g.s)||!validArmy(b))continue;
+  for(const o of g.ban){
+   unmask(o.p);const z=o.p;o.p={...pc(z.k,z.s,z.i),uid:z.uid,moved:z.moved}
+  }
+  Object.assign(g,{b,prev:null,portal:null,phoenix:[0,0],silence:[0,0],mistUntil:0,over:false});
+  return true
+ }
+ return false
+}
+function processReturns(g,tick=false){
+ const keep=[];
+ for(const o of g.ban){
+  if(tick&&o.life>0)o.life--;
+  if(o.life>0){keep.push(o);continue}
+  const p=o.p;
+  if(!roomFor(g.b,p.s,p.k)||keep.some(a=>a.life<=0&&a.p.s===p.s&&a.p.k===p.k)){
+   if(!o.awaiting)o.ask=true;keep.push(o);continue
+  }
+  const dist=i=>Math.max(Math.abs(i%8-o.i%8),Math.abs((i>>3)-(o.i>>3)));
+  const j=g.b.map((_,i)=>i).filter(i=>!g.b[i]&&(p.k!=='p'||!back(i))).sort((a,b)=>dist(a)-dist(b)||a-b).find(i=>{
+   const b=g.b.slice();b[i]=p;return !check(b,1-g.s)&&(!check(b,g.s)||tick)
+  });
+  if(j===undefined)keep.push(o);else g.b[j]=p
+ }
+ g.ban=keep
+}
+function returnQuestion(){
+ const o=G.ban.find(a=>a.ask);
+ return o?{owner:o.p.s,name:pieceNames[o.p.k],square:o.i}:null
+}
+function answerReturn(keep){
+ const o=G.ban.find(a=>a.ask);if(!o)return;
+ if(keep){o.awaiting=true;delete o.ask}else G.ban.splice(G.ban.indexOf(o),1);
+ processReturns(G)
+}
+function returnIcons(x){
+ return Object.keys(pieceNames).map(k=>{
+  const n=G.ban.filter(o=>o.life<=0&&o.p.s===x&&o.p.k===k).length;
+  return n?(x?glyph[k]:String.fromCodePoint(glyph[k].codePointAt(0)-6))+' ×'+n:''
+ }).filter(Boolean).join(' ')
+}
 function geo(b,i,attack=false){let p=b[i];if(!p||p.wall)return [];let k=p.override&&!attack?p.override:p.k,x=i%8,y=i>>3,out=[];function put(a,z){if(a<0||a>7||z<0||z>7)return false;let j=z*8+a;if(b[j]?.wall)return false;out.push(j);return !b[j]}
 if(k==='p'){let d=p.s===0?-1:1;for(let a of [-1,1]){let j=(y+d)*8+x+a;if(x+a>=0&&x+a<8&&y+d>=0&&y+d<8&&(attack||b[j]&&b[j].s!==p.s&&!b[j].wall))out.push(j)}if(!attack&&y+d>=0&&y+d<8&&!b[i+d*8]){out.push(i+d*8);if(y===(p.s===0?6:1)&&!p.moved&&!b[i+d*16])out.push(i+d*16)}return out}
 let dirs=k==='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:k==='b'?[[1,1],[-1,1],[1,-1],[-1,-1]]:k==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];for(let [a,z] of dirs){let skip=p.phantom&&!attack?1:0;for(let n=1;n<=(k==='n'||k==='k'?1:7);n++){let xx=x+a*n,yy=y+z*n;if(xx<0||xx>7||yy<0||yy>7)break;if(!put(xx,yy)){if(skip&&b[yy*8+xx]&&!b[yy*8+xx].wall){skip--;continue}break}}}return out}
 function check(b,s){let k=b.findIndex(p=>p?.k==='k'&&p.s===s);return k<0||b.some((p,i)=>p&&!p.wall&&p.s!==s&&geo(b,i,true).includes(k))}
-function legal(b,s){let out=[];b.forEach((p,i)=>{if(!p||p.wall||p.s!==s||p.c||p.f)return;for(let j of geo(b,i)){let q=b[j];if(q&&(q.s===s||q.k==='k'||q.c>0&&!q.dispel||q.h))continue;let a=b.slice();a[j]=p;a[i]=null;if(!check(a,s))out.push([i,j])}if(p.k==='k'&&!p.moved&&i===(s?4:60)&&!check(b,s)){for(let d of [-1,1]){let r=i+(d===1?3:-4),q=b[r];if(!q||q.k!=='r'||q.s!==s||q.moved||q.c||q.f)continue;let clear=true;for(let x=i+d;x!==r;x+=d)if(b[x])clear=false;if(!clear)continue;let a=b.slice();a[i]=null;a[i+d]=p;if(check(a,s))continue;a[i+d]=null;a[i+2*d]=p;a[r]=null;a[i+d]=q;if(!check(a,s))out.push([i,i+2*d])}}});return out}
+function portalExit(b,i,j,s){
+ if(b!==G?.b||!G.portal?.squares.includes(j)||b[i]?.k==='k')return null;
+ const k=G.portal.squares.find(x=>x!==j);
+ if(k===undefined||b[k]&&k!==i)return null;
+ const a=b.slice();a[i]=a[j]=null;a[k]=b[i];
+ return check(a,s)?null:k
+}
+function legal(b,s){let out=[];b.forEach((p,i)=>{if(!p||p.wall||p.s!==s||p.c||p.f)return;for(let j of geo(b,i)){let q=b[j];if(q&&(q.s===s||q.k==='k'||q.c>0&&!q.dispel||q.h))continue;let a=b.slice();a[j]=p;a[i]=null;if(!check(a,s)){
+ const exit=portalExit(b,i,j,s);
+ if(p.k==='p'&&(back(j)||exit!==null&&back(exit))){for(const k of promotions(b,p))out.push([i,j,k])}
+ else out.push([i,j])
+}}if(p.k==='k'&&!p.moved&&i===(s?4:60)&&!check(b,s)){for(let d of [-1,1]){let r=i+(d===1?3:-4),q=b[r];if(!q||q.k!=='r'||q.s!==s||q.moved||q.c||q.f)continue;let clear=true;for(let x=i+d;x!==r;x+=d)if(b[x])clear=false;if(!clear)continue;let a=b.slice();a[i]=null;a[i+d]=p;if(check(a,s))continue;a[i+d]=null;a[i+2*d]=p;a[r]=null;a[i+d]=q;if(!check(a,s))out.push([i,i+2*d])}}});return out}
 function syncMatchSettings(){
  const host=$(G?'liveSettings':'setupSettings');
  if(host?.append&&$('matchSettings').parentNode!==host)host.append($('matchSettings'));
@@ -294,60 +391,125 @@ function restoreChaos(){
  G=g;matchSetup=m;second=null;G.hidden=!G.ai;G.difficulty=VariantAI.profile(G.difficulty).level;selected=-1;spell=null;targets=[];padCard=-1;
  $('mode').value=G.ai?(G.aiSide===0?'aiWhite':'ai'):'local';$('difficulty').value=String(G.difficulty);
  LastSpell.restore?.(data.lastSpell);$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();paint();
+ if(G.slowOffer)resumeOffer();
  if(G.ai&&G.s===G.aiSide&&!G.done)aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350);
  return true;
 }
 function startMatch(a,b,ai,aiSide=1,difficulty=5){clearTimeout(aiTimer);aiTimer=null;navPending=null;$('matchNavStatus').hidden=true;matchSetup={a:clone(a),b:clone(b),ai,aiSide,difficulty};globalThis.SCWizards?.reset();LastSpell.reset();G={b:[...'rnbqkbnrpppppppp................................pppppppprnbqkbnr'].map((k,i)=>k==='.'?null:pc(k,i<16?1:0,i)),s:0,turn:[0,0],draw:[expand(a),expand(b)],hand:[[],[]],discard:[[],[]],grave:[[],[]],phoenix:[0,0],silence:[0,0],ban:[],ai,aiSide,difficulty,history:[],moved:false,used:false,hidden:true,over:false,log:'',done:false};for(let s of [0,1])for(let i=0;i<5;i++)G.hand[s].push(G.draw[s].pop());$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();begin();globalThis.SCGameSave?.consumeNew()}
 function draw(s,n){while(n--&&G.draw[s].length)G.hand[s].push(G.draw[s].pop())}
-function begin(){padCard=-1;let s=G.s;G.turn[s]++;G.moved=false;G.used=false;G.over=false;G.extra=null;selected=-1;spell=null;targets=[];G.b.forEach((p,i)=>{if(!p)return;if(p.wall){if(--p.life<=0)G.b[i]=null;return}if(p.temp&&--p.temp.life<=0){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(p.s===s){p.c=Math.max(0,p.c-1);p.h=Math.max(0,p.h-1);p.fort=Math.max(0,p.fort-1)}});if(G.portal&&--G.portal.life<=0)G.portal=null;G.ban=G.ban.filter(o=>{if(--o.life>0)return true;let j=Array.from({length:64},(_,i)=>i).filter(i=>!G.b[i]&&(o.p.k!=='p'||i>=8&&i<56)).sort((a,b)=>Math.max(Math.abs(a%8-o.i%8),Math.abs((a>>3)-(o.i>>3)))-Math.max(Math.abs(b%8-o.i%8),Math.abs((b>>3)-(o.i>>3)))||a-b)[0];if(j===undefined)return true;G.b[j]=o.p;return false});draw(s,1);G.hidden=!G.ai;G.log=(s?'Black':'White')+' turn '+G.turn[s];recordPosition();paint();checkpointChaos(true);if(check(G.b,s))parityAlert('check');if(G.ai&&s===(G.aiSide??1)){clearTimeout(aiTimer);aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350)}}
-function kill(g,i){let p=g.b[i];if(!p||p.wall||p.k==='k')return;g.grave[p.s].push(clone(p));g.b[i]=null;if(g.phoenix[p.s]){let j=g.b.findIndex((q,j)=>!q&&j!==i&&(p.k!=='p'||j>=8&&j<56));if(j>=0){g.phoenix[p.s]=0;g.grave[p.s].pop();g.b[j]={...p,c:3}}}}
-function displayedChaosCountdown(p){return Math.min(2,Math.max(0,p.c))}
-function shift(g,i,j){let p=g.b[i];g.b[i]=null;g.b[j]=p;p.moved=true;if(p.k!=='k')p.c=3;if(p.k==='p'&&(j<8||j>=56))p.k='q'}
+function begin(){padCard=-1;let s=G.s;G.turn[s]++;G.moved=false;G.used=false;G.over=false;G.extra=null;selected=-1;spell=null;targets=[];G.b.forEach((p,i)=>{if(!p)return;if(p.wall){if(--p.life<=0)G.b[i]=null;return}if(p.temp&&--p.temp.life<=0){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(p.s===s){if(p.divine==='awake'){delete p.divine;p.h=0}
+ wait(p,Math.max(0,p.c-1),p.slowImmune);if(!p.divine)p.h=Math.max(0,p.h-1);p.fort=Math.max(0,p.fort-1)}});if(G.portal&&--G.portal.life<=0)G.portal=null;processReturns(G,true);draw(s,1);G.hidden=!G.ai;G.log=(s?'Black':'White')+' turn '+G.turn[s];recordPosition();paint();checkpointChaos(true);if(check(G.b,s))parityAlert('check');if(G.ai&&s===(G.aiSide??1)){clearTimeout(aiTimer);aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350)}}
+function kill(g,i){let p=g.b[i];if(!p||p.wall||p.k==='k')return;g.grave[p.s].push(clone(p));g.b[i]=null;if(g.phoenix[p.s]){let j=g.b.findIndex((q,j)=>!q&&j!==i&&(p.k!=='p'||j>=8&&j<56));if(j>=0){g.phoenix[p.s]=0;g.grave[p.s].pop();g.b[j]={...pc(p.k,p.s,p.i),moved:true,uid:p.uid};normalWait(g.b[j])}}}
+function displayedChaosCountdown(p){if(p.shortWait)return 1;return p.fresh||p.c===3&&!p.slowImmune&&!p.extended?Math.min(2,p.c):Math.max(0,p.c)}
+function shift(g,i,j,choice){
+ let p=g.b[i],promote=p.k==='p'&&back(j);
+ if(promote){
+  const choices=promotions(g.b,p);
+  if(!choices.length||choice&&!choices.includes(choice))return false;
+  p.k=choice||choices[0];delete p.temp
+ }
+ g.b[i]=null;g.b[j]=p;p.moved=true;
+ if(p.k!=='k')normalWait(p);
+ return true
+}
 const histSquare=i=>'abcdefgh'[i%8]+(8-(i>>3));
 const histPiece=p=>!p?'empty':p.wall?'barrier':(p.s?'Black ':'White ')+({p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[p.k]||p.k);
 function histAdd(kind,text,squares,actor=G.s){G.history.push({kind,text,squares:[...new Set(squares)],actor,turn:G.turn[actor]})}
 
 
- async function move(i,j){await chaosTeleport([i,j]);if(G.b[j]){if(!Mist.active(G))globalThis.SCWizards?.react?.(1-G.s,'capture');await chaosCapture(j)}let replayBefore=clone(G.b);let origin=i,destination=j,original=clone(G.b[i]);let p=G.b[i],q=G.b[j];G.prev={i,j,p:clone(p),q:clone(q)};if(q){kill(G,j)}let castle=p.k==='k'&&Math.abs(i-j)===2;shift(G,i,j);if(castle){let d=Math.sign(j-i);shift(G,i+(d===1?3:-4),i+d);G.prev=null;}if(q?.v)p.f=2;delete p.override;delete p.phantom;if(G.portal&&G.portal.squares.includes(j)){let k=G.portal.squares.find(x=>x!==j);if(!G.b[k]&&p.k!=='k'){let a=G.b.slice();a[k]=p;a[j]=null;if(!check(a,G.s)){G.b=a;G.prev=null;j=k}}}G.moved=true;G.extra=G.over&&p.k!=='k'?{i:j,capture:!!q}:null;G.over=false;selected=-1;histAdd("move",histPiece(original)+" "+histSquare(origin)+" → "+histSquare(destination)+(q?"; captured "+histPiece(q):"")+(j!==destination?"; portal → "+histSquare(j):""),[origin,destination,j]);G.history.slice(-1)[0].replay={before:replayBefore,after:clone(G.b),origin,destination:j};paint();
+ async function move(i,j,promotion){await chaosTeleport([i,j]);if(G.b[j]){if(!Mist.active(G))globalThis.SCWizards?.react?.(1-G.s,'capture');await chaosCapture(j)}let replayBefore=clone(G.b);let origin=i,destination=j,original=clone(G.b[i]);let p=G.b[i],q=G.b[j],exit=portalExit(G.b,i,j,G.s);G.prev={i,j,p:clone(p),q:clone(q)};if(q){kill(G,j)}let castle=p.k==='k'&&Math.abs(i-j)===2;shift(G,i,j,promotion);if(castle){let d=Math.sign(j-i);shift(G,i+(d===1?3:-4),i+d);G.prev=null;}delete p.override;delete p.phantom;if(exit!==null&&!G.b[exit]){
+ if(p.k==='p'&&back(exit)){p.k=promotion||promotions(G.b,p)[0];delete p.temp}
+ G.b[exit]=p;G.b[j]=null;G.prev=null;j=exit
+}
+const boosted=G.over||G.extra?.kind==='overclock';
+ if(boosted)wait(p,0);
+ G.extra=G.over&&p.k!=='k'?{kind:'overclock',i:j,capture:!!q}:null;
+ if(q?.v){
+  histAdd('reaction','Vengeful Spirit · '+histSquare(j),[j],q.s);
+  if(p.k!=='k')wait(p,4,true);
+  G.extra={kind:'spirit',i:j};G.log='Vengeful Spirit — move another non-king now or skip.'
+ }
+ G.moved=true;G.over=false;processReturns(G);
+ if(G.extra&&!bonusMoves(G).length)G.extra=null;
+ selected=-1;histAdd("move",histPiece(original)+" "+histSquare(origin)+" → "+histSquare(destination)+(q?"; captured "+histPiece(q):"")+(j!==destination?"; portal → "+histSquare(j):""),[origin,destination,j]);G.history.slice(-1)[0].replay={before:replayBefore,after:clone(G.b),origin,destination:j};paint();
  if(j!==destination)illuminate('Portal',{points:[destination,j],links:[[destination,j]]});
  if(q?.v)illuminate('Vengeful Spirit',{points:[j]});
  if(q){const reborn=G.b.findIndex(r=>r?.uid===q.uid);if(reborn>=0)illuminate('Phoenix Rising',{points:[reborn]})}
  if(original.phantom)illuminate('Phantom',{points:[origin,j],links:[[origin,j]]});
  if(original.override)illuminate('Mimic',{points:[j]});
 }
+const gravityLocked=k=>(k==='Gravity Well'||k==='Echo'&&G.last==='Gravity Well')&&G.turn[G.s]<3;
 const locked=k=>['Black Hole','Apocalypse'].includes(k)&&G.turn[G.s]<=5;
-function effect(g,k,t,depth=0){let s=g.s,b=g.b,i=t[0],j=t[1],p=b[i],q=b[j],own=p&&!p.wall&&p.s===s&&p.k!=='k',enemy=p&&!p.wall&&p.s!==s&&p.k!=='k',empty=x=>Number.isInteger(x)&&!b[x],all=b.map((p,i)=>i).filter(i=>b[i]&&!b[i].wall&&b[i].k!=='k'),a=all.filter(i=>b[i].s===s),e=all.filter(i=>b[i].s!==s),host=(i,fn)=>{if(b[i].w){b[i].w=0;return}fn(b[i])},area=all.filter(x=>near(x,i));let revive=(kinds,n)=>{let count=0;for(let z=g.grave[s].length-1;z>=0&&count<n;z--){let p=g.grave[s][z];if(!kinds.includes(p.k))continue;let j=b.findIndex((q,j)=>!q&&(s===0?j>=48:j<16)&&(p.k!=='p'||(s===0?j<56:j>=8)));if(j<0)continue;b[j]={...pc(p.k,s,j),c:3};g.grave[s].splice(z,1);count++}return count>0};
-switch(k){case'The Mist':break;case'Haste':if(!own||!p.c)return false;p.c=0;break;case'Slow':case'Dispel':case'Stasis':case'Eternal Prison':case'Frostbite':case'Lightning Strike':if(!enemy||(['Slow','Dispel','Lightning Strike'].includes(k)?!p.c:p.c||p.f)||k==='Frostbite'&&p.k!=='p')return false;host(i,p=>{if(k==='Slow')p.c=Math.min(3,p.c+1);else if(k==='Dispel'||k==='Lightning Strike'){p.dispel=true;if(k==='Lightning Strike')p.f=1}else p.f=k==='Eternal Prison'?3:k==='Frostbite'?2:1});break;
-case'Awakening':case'Time Warp':case'Time Collapse':for(let x of k==='Awakening'?a:k==='Time Warp'?e:all){let p=b[x];p.c=k==='Time Collapse'?0:Math.max(0,Math.min(3,p.c+(k==='Time Warp'?1:-1)))}break;
-case'Overclock':if(g.moved)return false;g.over=true;break;
-case'Blink':case'Recall':case'Gust':case'Mind Control':case'Gravity Well':if(!(k==='Blink'||k==='Recall'?own:k==='Mind Control'?enemy:own||enemy)||!empty(j)||!(k==='Recall'?j===p.i:k==='Mind Control'?geo(b,i).includes(j)&&!p.c&&!p.f:near(i,j)))return false;if(enemy&&p.w)p.w=0;else shift(g,i,j);break;
-case'Transposition':if(!own||!q||q.s!==s||q.k==='k'||i===j)return false;[b[i],b[j]]=[q,p];p.c=q.c=3;break;
+function effect(g,k,t,depth=0,choice){let s=g.s,b=g.b,i=t[0],j=t[1],p=b[i],q=b[j],own=p&&!p.wall&&p.s===s&&p.k!=='k',enemy=p&&!p.wall&&p.s!==s&&p.k!=='k',empty=x=>Number.isInteger(x)&&!b[x],all=b.map((p,i)=>i).filter(i=>b[i]&&!b[i].wall&&b[i].k!=='k'),a=all.filter(i=>b[i].s===s),e=all.filter(i=>b[i].s!==s),host=(i,fn)=>{if(b[i].divine)return;if(b[i].w){b[i].w=0;return}fn(b[i])},area=all.filter(x=>near(x,i));let revive=(kinds,n)=>{let count=0;for(let z=g.grave[s].length-1;z>=0&&count<n;z--){let p=g.grave[s][z];if(!kinds.includes(p.k)||!roomFor(b,s,p.k))continue;let j=b.findIndex((q,j)=>!q&&(s===0?j>=48:j<16)&&(p.k!=='p'||(s===0?j<56:j>=8)));if(j<0)continue;b[j]={...pc(p.k,s,j),moved:true};normalWait(b[j]);g.grave[s].splice(z,1);count++}return count>0};
+switch(k){case'The Mist':break;case'Haste':if(!own||!p.c||p.slowImmune)return false;wait(p,0);break;case'Slow':case'Dispel':case'Stasis':case'Eternal Prison':case'Frostbite':case'Lightning Strike':if(!enemy||p.divine||(k==='Slow'?p.c>=4:['Dispel','Lightning Strike'].includes(k)?!p.c:p.c||p.f)||k==='Frostbite'&&p.k!=='p')return false;host(i,p=>{if(k==='Slow'){wait(p,Math.min(4,displayedChaosCountdown(p)+2),true)}else if(k==='Dispel'||k==='Lightning Strike'){p.dispel=true;if(k==='Lightning Strike')p.f=1}else p.f=k==='Eternal Prison'?3:k==='Frostbite'?2:1});break;
+case'Awakening':case'Time Warp':case'Time Collapse':{
+ let changed=false;
+ for(const x of k==='Awakening'?a:k==='Time Warp'?e:all){
+  const z=b[x];if(!z.c)continue;
+  if(k==='Time Warp'&&(!z.moved||displayedChaosCountdown(z)>=4||z.divine))continue;
+  if(k==='Awakening'&&z.fresh){wait(z,2,z.slowImmune);z.shortWait=true;changed=true;continue}
+  const delta=k==='Time Warp'?1:-1;
+  wait(z,k==='Time Collapse'?0:displayedChaosCountdown(z)+delta,z.slowImmune);changed=true
+ }
+ if(!changed)return false;break
+}
+case'Overclock':if(g.moved||!legal(b,s).some(m=>b[m[0]].k!=='k'))return false;g.over=true;break;
+case'Blink':case'Recall':case'Gust':case'Mind Control':case'Gravity Well':if(!(k==='Blink'||k==='Recall'?own:k==='Mind Control'?enemy:own||enemy)||!empty(j)||!(k==='Recall'?j===p.i:k==='Mind Control'?geo(b,i).includes(j)&&!p.c&&!p.f:near(i,j)))return false;if(k==='Gravity Well'&&g.turn[s]<3)return false;
+ if(enemy&&p.divine)return false;
+ if(enemy&&p.w)p.w=0;else if(!shift(g,i,j,choice))return false;break;
+case'Transposition':if(!own||!q||q.s!==s||q.k==='k'||i===j)return false;
+ for(const [z,destination] of [[p,j],[q,i]])if(z.k==='p'&&back(destination)&&!back(z===p?i:j)){
+  const allowed=promotions(b,z);
+  if(!allowed.length||choice&&!allowed.includes(choice))return false;
+  z.k=choice||allowed[0];delete z.temp
+ }
+ [b[i],b[j]]=[q,p];for(const z of [p,q]){normalWait(z);z.moved=true}break;
 case'Portal':if(!empty(i)||!empty(j)||i===j)return false;g.portal={squares:[i,j],life:6};break;
-case'Banishment':if(!enemy)return false;host(i,p=>{g.ban.push({i,p,life:4});b[i]=null});break;
+case'Banishment':if(!enemy||p.divine)return false;host(i,p=>{g.ban.push({i,p,life:4});b[i]=null});break;
 case'Firewall':case'Dimensional Rift':case'Mirror Image':{let xs=k==='Mirror Image'?[i]:k==='Firewall'&&i%8<=5?[i,i+1,i+2]:k==='Dimensional Rift'&&i%8<7&&i<56?[i,i+1,i+8,i+9]:[];if(!xs.length||!xs.every(empty))return false;xs.forEach(x=>b[x]={wall:true,life:4,appearance:k});break}
 case'Raise Dead':case'Resurrection':case'Undead Legion':case'Army of the Fallen':if(!revive(k==='Resurrection'?'nbr':'p',k==='Undead Legion'?3:k==='Army of the Fallen'?8:1))return false;break;
 case'Phoenix Rising':g.phoenix[s]=1;break;case'Vengeful Spirit':if(!own)return false;p.v=1;break;
-case'Soul Exchange':if(!own)return false;b[i]=null;if(!revive(Object.keys(val).filter(k=>k!=='k'&&val[k]<=val[p.k]).join(''),1))return false;break;
-case'Possession':case'Polymorph':if(!enemy||p.temp||k==='Possession'&&p.k!=='p')return false;host(i,p=>{p.temp={k:p.k,s:p.s,life:2};if(k==='Possession')p.s=s;else p.k='p'});break;
-case'Meteor':if(!enemy||p.k!=='p'||p.fort)return false;host(i,()=>kill(g,i));break;
+case'Soul Exchange':{
+ if(!own)return false;
+ const eligible=g.grave[s].filter(z=>z.k!=='k'&&roomFor(b,s,z.k,p)&&!(z.k==='p'&&back(i)));
+ const z=choice?eligible.find(z=>z.k===choice):eligible.sort((a,b)=>val[b.k]-val[a.k])[0];
+ if(!z)return false;
+ b[i]={...pc(z.k,s,i),moved:true};normalWait(b[i]);
+ g.grave[s].splice(g.grave[s].indexOf(z),1);break
+}
+case'Possession':case'Polymorph':if(!enemy||p.divine||p.temp||k==='Possession'&&(p.k!=='p'||!p.moved))return false;host(i,p=>{p.temp={k:p.k,s:p.s,life:2};if(k==='Possession')p.s=s;else p.k='p'});break;
+case'Meteor':if(!enemy||p.divine||p.k!=='p'||p.fort)return false;host(i,()=>kill(g,i));break;
 case'Chain Lightning':case'Earthquake':case'Blizzard':case'Black Hole':case'Apocalypse':{let xs=k==='Blizzard'?e.filter(x=>b[x].k==='p'):k==='Apocalypse'?all.filter(x=>[27,28,35,36].includes(x)):area.filter(x=>k!=='Chain Lightning'||b[x].s!==s);if(!xs.length)return false;for(let x of xs){let p=b[x];if(!p)continue;let f=p=>{if(k==='Black Hole'||k==='Apocalypse'){if(!p.fort)kill(g,x)}else if(k==='Chain Lightning')p.dispel=true;else p.f=Math.max(p.f,1)};if(p.s!==s)host(x,f);else f(p)}break}
-case'Phantom':case'Mimic':case'Ascension':if(!own)return false;if(k==='Phantom'){if(!'brq'.includes(p.k))return false;p.phantom=true}else if(k==='Mimic'){if(!q||q.s!==s||q.k==='k'||i===j)return false;p.override=q.k}else{if(p.k!=='p')return false;p.k='n'}break;
-case'Sanctuary':case'Purify':case'Ward':case'Fortify':case'Guardian':case'Divine Shield':case'Holy Ground':case'Remove Enchantment':if(!(own||k==='Remove Enchantment'&&enemy))return false;if(k==='Sanctuary'&&p.c)return false;for(let x of ['Guardian','Holy Ground'].includes(k)?a.filter(x=>near(i,x)&&(k==='Holy Ground'||x===i||b[x].k==='p')):[i]){let p=b[x];if(k==='Purify'||k==='Remove Enchantment'){p.f=0;p.dispel=false;if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(k==='Remove Enchantment'){p.h=p.w=p.fort=p.v=0;delete p.override;delete p.phantom}}else{if(['Sanctuary','Guardian','Divine Shield'].includes(k))p.h=1;if(['Ward','Divine Shield','Holy Ground'].includes(k))p.w=1;if(k==='Fortify')p.fort=2}}break;
-case'Silence':g.silence[1-s]=1;break;case'Chaos Storm':{let ps=shuffle(all.map(x=>b[x]));all.forEach((x,n)=>{b[x]=ps[n];b[x].c=3});break}
-case'Temporal Reversal':{let v=g.prev;if(!v||b[v.i]||!b[v.j]||b[v.j].uid!==v.p.uid||b[v.j].s===s||v.p.k==='k'||b[v.j].k!==v.p.k)return false;let n=v.q?g.grave[s].findIndex(p=>p.uid===v.q.uid):-1;if(v.q&&n<0)return false;b[v.i]=b[v.j];b[v.i].c=v.p.c;b[v.j]=v.q;if(n>=0)g.grave[s].splice(n,1);g.prev=null;break}
+case'Phantom':case'Mimic':case'Ascension':if(!own)return false;if(k==='Phantom'){if(!'brq'.includes(p.k))return false;p.phantom=true}else if(k==='Mimic'){if(!q||q.s!==s||q.k==='k'||i===j)return false;p.override=q.k}else{if(p.k!=='p'||!roomFor(b,s,'n',p))return false;p.k='n';delete p.temp}break;
+case'Sanctuary':case'Purify':case'Ward':case'Fortify':case'Guardian':case'Divine Shield':case'Holy Ground':case'Remove Enchantment':if(!(own||k==='Remove Enchantment'&&enemy))return false;if(k==='Sanctuary'&&p.c||enemy&&p.divine)return false;for(let x of ['Guardian','Holy Ground'].includes(k)?a.filter(x=>near(i,x)&&(k==='Holy Ground'||x===i||b[x].k==='p')):[i]){let p=b[x];if(k==='Purify'||k==='Remove Enchantment'){p.f=0;p.dispel=false;if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(k==='Remove Enchantment'){p.h=p.w=p.fort=p.v=0;delete p.divine;delete p.override;delete p.phantom}}else{if(['Sanctuary','Guardian','Divine Shield'].includes(k))p.h=1;if(k==='Divine Shield')p.divine=p.c?'waiting':'awake';if(['Ward','Holy Ground'].includes(k))p.w=1;if(k==='Fortify')p.fort=2}}break;
+case'Silence':g.silence[1-s]=1;break;case'Chaos Storm':return storm(g);
+case'Temporal Reversal':{let v=g.prev;if(!v||b[v.i]||!b[v.j]||b[v.j].uid!==v.p.uid||b[v.j].s===s||v.p.k==='k'||b[v.j].k!==v.p.k)return false;let n=v.q?g.grave[s].findIndex(p=>p.uid===v.q.uid):-1;if(v.q&&n<0)return false;b[v.i]=b[v.j];wait(b[v.i],v.p.c,v.p.slowImmune);b[v.j]=v.q;if(n>=0)g.grave[s].splice(n,1);g.prev=null;break}
 case'Arcane Insight':if(!g.draw[s].length)return false;for(let n=0;n<2&&g.draw[s].length;n++)g.hand[s].push(g.draw[s].pop());break;
 case'Spell Recall':{let n=g.discard[s].findIndex(k=>k!=='Spell Recall'&&cards.find(c=>c.name===k)?.group!==7);if(n<0)return false;g.hand[s].push(g.discard[s].splice(n,1)[0]);break}
 case'Spell Theft':if(!g.hand[1-s].length)return false;g.hand[s].push(g.hand[1-s].splice(Math.floor(Math.random()*g.hand[1-s].length),1)[0]);break;
-case'Echo':if(depth||!g.last||cards.find(c=>c.name===g.last)?.group===7||['Echo','Spell Recall','Spell Theft','Arcane Insight'].includes(g.last))return false;return effect(g,g.last,t,1);
+case'Echo':if(depth||!g.last||cards.find(c=>c.name===g.last)?.group===7||['Echo','Spell Recall','Spell Theft','Arcane Insight'].includes(g.last))return false;return effect(g,g.last,t,1,choice);
 default:return false}return true}
 const zero=new Set(['The Mist','Awakening','Time Warp','Time Collapse','Overclock','Raise Dead','Resurrection','Undead Legion','Army of the Fallen','Phoenix Rising','Blizzard','Apocalypse','Silence','Chaos Storm','Temporal Reversal','Arcane Insight','Spell Recall','Spell Theft']);const two=new Set(['Blink','Recall','Gust','Mind Control','Gravity Well','Transposition','Portal','Mimic']);function arity(k){if(k==='Echo')k=G.last;return zero.has(k)?0:two.has(k)?2:1}
-function trial(k,t,preview=false){if(Mist.active(G)&&t.some(i=>Mist.hidden(G,i,G.s)))return null;let g=clone(preview?{...G,history:[],reps:{}}:G);if(!effect(g,k,t)||check(g.b,g.s))return null;return g}
+function spellChoice(k,t){
+ if(k==='Echo')k=G.last;
+ const [i,j]=t,p=G.b[i];
+ const soul=k==='Soul Exchange';
+ const swap=k==='Transposition'&&((p?.k==='p'&&back(j)&&!back(i))||(G.b[j]?.k==='p'&&back(i)&&!back(j)));
+ if(!soul&&!swap&&(!['Blink','Gust','Recall','Mind Control','Gravity Well'].includes(k)||p?.k!=='p'||!back(j)))return null;
+ const keys=soul?[...new Set(G.grave[G.s].map(z=>z.k))]:[...'qrbn'];
+ return {soul,square:soul||swap&&G.b[j]?.k==='p'&&back(i)?i:j,keys,options:keys.filter(key=>trial(k,t,true,key))}
+}
+function trial(k,t,preview=false,choice){if(Mist.active(G)&&t.some(i=>Mist.hidden(G,i,G.s)))return null;let g=clone(preview?{...G,history:[],reps:{}}:G);if(!effect(g,k,t,0,choice)||!validArmy(g.b)||check(g.b,g.s))return null;return g}
 
 
- function end(){if(G.done)return;if(!G.moved&&legal(G.b,G.s).length){G.log='Make a chess move first.';paint();return}if(check(G.b,G.s)&&escapeExists()){G.log='A spell can still escape check. Cast it before ending the turn.';paint();return}if(check(G.b,G.s)){parityAlert('mate');G.log='Checkmate — '+(G.s?'White':'Black')+' wins';G.done=true;paint();checkpointChaos(true);return}if(G.extra){G.log='Complete the Overclock move or cancel it.';paint();return}if(!G.moved)histAdd('pass','No legal chess move — pass',[]);let s=G.s;let count=()=>G.hand[s].filter(k=>!(['Black Hole','Apocalypse'].includes(k)&&G.turn[s]<=5)).length;if(count()>8){G.log='Discard '+(count()-8)+' card(s) before ending turn.';paint();showDiscard();return}G.b.forEach(p=>{if(p?.s===s&&!p.wall){p.f=Math.max(0,p.f-1);if(!p.c)p.dispel=false}});G.silence[s]=0;G.s=1-s;begin()}
+ function end(){if(G.done)return;if(!G.moved&&legal(G.b,G.s).length){G.log='Make a chess move first.';paint();return}if(check(G.b,G.s)&&escapeExists()){G.log='A spell can still escape check. Cast it before ending the turn.';paint();return}if(check(G.b,G.s)){parityAlert('mate');G.log='Checkmate — '+(G.s?'White':'Black')+' wins';G.done=true;paint();checkpointChaos(true);return}if(G.extra){G.log='Take the bonus move now or skip it.';paint();return}if(!G.moved)histAdd('pass','No legal chess move — pass',[]);let s=G.s;let count=()=>G.hand[s].filter(k=>!(['Black Hole','Apocalypse'].includes(k)&&G.turn[s]<=5)).length;if(count()>8){G.log='Discard '+(count()-8)+' card(s) before ending turn.';paint();showDiscard();return}G.b.forEach(p=>{if(p?.s===s&&!p.wall){p.f=Math.max(0,p.f-1);if(!p.c)p.dispel=false}});G.silence[s]=0;G.s=1-s;begin()}
 
 
- function selectableMoves(g){if(g.done||g.hidden||(g.ai&&g.s===(g.aiSide??1))|| (g.moved&&!g.extra))return [];return legal(g.b,g.s).filter(m=>!g.extra||(m[0]===g.extra.i&&(!g.extra.capture||!g.b[m[1]])))}
+ function bonusMoves(g){
+ return legal(g.b,g.s).filter(([i,j])=>g.extra?.kind==='spirit'?i!==g.extra.i&&g.b[i].k!=='k':
+ g.extra?i===g.extra.i&&(!g.extra.capture||!g.b[j]):!g.over||g.b[i].k!=='k')
+}
+function selectableMoves(g){if(g.done||g.hidden||(g.ai&&g.s===(g.aiSide??1))||(g.moved&&!g.extra))return [];return bonusMoves(g)}
 function spellSquares(k,chosen){
  if(!k||!arity(k))return [];
  const out=[],two=arity(k)===2&&!chosen.length;
@@ -373,22 +535,26 @@ function recordPosition(){G.reps=G.reps??{};let key=JSON.stringify([G.s,G.b.map(
  snapshot:()=>G,
  active:()=>G.s, hand:x=>G.hand[x], deck:x=>G.draw[x].length,discard:x=>G.discard[x],
  board:x=>G.b.map((p,i)=>Mist.hidden(G,i,x)?{fog:true}:!p?null:p.wall?{wall:true}:{
- p:p.s?p.k:p.k.toUpperCase(),c:displayedChaosCountdown(p),h:p.h,f:p.f,dispel:p.dispel,
+ p:p.s?p.k:p.k.toUpperCase(),c:displayedChaosCountdown(p),h:p.h,f:p.f,dispel:p.dispel,slowImmune:!!p.slowImmune,
  ward:p.s===x&&!!p.w,portal:G.portal?.squares.includes(i)}),
- mist:()=>Mist.active(G),moves:()=>selectableMoves({...G,hidden:false}),move:async m=>{await move(...m);G.history=[]},
+ mist:()=>Mist.active(G),beforeMove:k=>G.moved&&k==='Overclock',
+ hasteTargets:x=>G.b.map((p,i)=>p&&p.s===x&&p.k!=='k'&&p.c>0&&!p.slowImmune&&!Mist.hidden(G,i,x)?i:-1).filter(i=>i>=0),
+ useGrantedHaste(x,i){let p=G.b[i];if(!p||p.s!==x||p.k==='k'||!p.c||p.slowImmune||Mist.hidden(G,i,x))throw Error('That piece cannot receive Haste.');wait(p,0);G.discard[x].push('Haste')},
+ addGrantedHaste:x=>G.hand[x].push('Haste'),
+ moves:()=>selectableMoves({...G,hidden:false}),move:async m=>{await move(...m);G.history=[]},
  checked:()=>check(G.b,G.s),used:()=>G.used||!!G.silence[G.s],
  info:k=>({...cards.find(c=>c.name===k),cast:castingByName[k],timing:k==='Counterspell'?'Reaction on either turn.':k==='Overclock'?'Before moving.':'Once per turn, before or after moving.'}),
  result:()=>G.done?G.log:!G.ban.length&&G.b.every(p=>!p||p.wall||p.k==='k')?'Draw — only kings remain.':'',
- limit:8,locked,arity,targets:spellSquares,trial,secret:k=>hidden.has(k==='Echo'?G.last:k),
+ limit:8,locked,gravityLocked,returnQuestion,answerReturn,returnIcons,spellChoice,arity,targets:spellSquares,trial,secret:k=>hidden.has(k==='Echo'?G.last:k),
  apply(k,g,canceled){
   const s=G.s,n=Number(canceled);
   if(!canceled){
    let h=G.hand,d=G.discard;let old=G;G=g;G.hand=h;G.discard=d;if(k==='Arcane Insight'){G.draw[s]=old.draw[s];draw(s,2)}if(k==='Spell Recall'){let i=d[s].findIndex(x=>x!=='Spell Recall'&&cards.find(c=>c.name===x)?.group!==7);if(i>=0)h[s].push(d[s].splice(i,1)[0])}if(k==='Spell Theft'&&h[1-s].length)h[s].push(h[1-s].splice(Math.floor(Math.random()*h[1-s].length),1)[0]);
-if(k==="The Mist")G.mistUntil=Date.now()+Mist.duration;G.last=k;}
+if(k==="The Mist")G.mistUntil=Date.now()+Mist.duration;G.last=k;processReturns(G);}
 
   G.used=true
  },
- extra:()=>!!G.extra,skip:()=>{G.extra=null},canEnd:()=>!G.extra&&(G.moved||!legal(G.b,G.s).length)&&(!check(G.b,G.s)||!escapeExists()),end
+ extra:()=>G.extra?.kind||!!G.extra,skip:()=>{G.extra=null},canEnd:()=>!G.extra&&(G.moved||!legal(G.b,G.s).length)&&(!check(G.b,G.s)||!escapeExists()),end
  }
  }
 module.exports={arcane,chaos,themes:DeckComposer.themes};

@@ -101,8 +101,8 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seat&&!st
 }});
 function ask(title,text,items){
  display('question',title);display('explain',text);el('buttons').replaceChildren();
- for(const [label,action] of items){
-  const b=document.createElement('button');b.textContent=label;
+ for(const [label,action,disabled] of items){
+  const b=document.createElement('button');b.textContent=label;b.disabled=!!disabled;
   b.onclick=()=>{prompt.close();action?.()};el('buttons').append(b)
  }
  if(!prompt.open)prompt.showModal()
@@ -126,6 +126,7 @@ function receive(data){
    SCWizards.move(evt.who,...dest);
    if(evt.capture)SCWizards.react(1-evt.who,'capture')
   }else if(evt.spell&&!evt.canceled){
+   if(mode==='arcane'&&evt.spell==='Awakening'&&evt.targets.length)drawAwakening(el('liveboard'),evt.targets,i=>el('sq'+i));
    const item=cards.find(c=>c.name===evt.spell);
    SCWizards.cast(evt.who,dest.length?dest:[el('liveboard')],Grimoire.scenes[evt.spell].color,item?.school)
   }
@@ -136,7 +137,17 @@ function receive(data){
  }else if(state.checked)SCWizards.react(state.active,'check');
  if(state.pending?.respond){
   const p=state.pending;
-  ask('Counter '+p.spell+'?',p.targets.length?'Target '+p.targets.map(square).join(', '):'You can play Counterspell now.',
+  if(p.kind==='return'){
+   ask('Return '+p.spell+'?', 'You have reached the limit for this piece. Wait for an opening or give it up permanently.',[['Await return',()=>send('awaitReturn')],['Decline permanently',()=>send('declineReturn')]])
+  }else if(p.kind==='slow-haste'){
+   const names={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen'};
+   const choices=p.targets.map(i=>{
+    const piece=state.board[i]?.p?.toLowerCase()||'piece';
+    return ['Use Haste on '+names[piece]+' at '+square(i),()=>send('haste',{target:i})]
+   });
+   choices.push(['Decline — lose the Haste offer',()=>send('pass')]);
+   ask('Slow — Haste compensation','Choose a different waiting piece to activate now. The slowed piece cannot receive this Haste. If you decline, the offer disappears.',choices)
+  }else ask('Counter '+p.spell+'?',p.targets.length?'Target '+p.targets.map(square).join(', '):'You can play Counterspell now.',
    [['Counterspell',()=>send('counter')],['Pass',()=>send('pass')]])
  }
 }
@@ -144,6 +155,10 @@ async function send(type,args={}){
  if(busy||!connected)return;busy=true;
  try{
   const data=await action({type,...args});
+  if(data.menu){
+   const {soul,keys,options,square:destination}=data.menu;
+   return ask(soul?'Soul Exchange':'Pawn promotion',soul?'Sacrifice the piece on '+square(args.targets[0])+' and return your choice there with a count of two.':'Choose the new piece on '+square(destination)+'.',[...keys.map(k=>[pieceNames[k],()=>send('cast',{...args,choice:k}),!options.includes(k)]),['Cancel',()=>{clear();paint()}]])
+  }
   if(type==='targets'){
    allowed=data.targets;
    if(!allowed.length){clear();fail(Error('No legal targets for this spell.'))}
@@ -154,17 +169,19 @@ async function send(type,args={}){
  }finally{busy=false}
 }
 function square(i){return 'abcdefgh'[i%8]+(8-(i>>3))}
+const pieceNames={q:'Queen',r:'Rook',n:'Knight',b:'Bishop',p:'Pawn'};
 function tap(i){
  if(busy||state.side!==state.active||state.pending||state.result)return;
  PlayingHand.hide();
  if(spell>=0){
-  if(!allowed.includes(i))return;
+  if(!state.hand[spell].arity||!allowed.includes(i))return;
   chosen.push(i);
   return send(chosen.length===state.hand[spell].arity?'cast':'targets',{index:spell,targets:chosen})
  }
  const moves=state.moves.filter(m=>m[0]===sel&&m[1]===i);
  if(moves.length){
   const play=m=>send('move',{from:m[0],to:m[1],promote:m[2]});
+  if(mode==='chaos'&&moves[0][2])return ask('Pawn promotion','Choose an available piece.',[...'qrbn'].map(k=>{const m=moves.find(m=>m[2]===k);return [pieceNames[k],()=>play(m),!m]}));
   if(moves.length===1)return play(moves[0]);
   return ask('Promote pawn','Choose a piece.',moves.map(m=>[({q:'Queen',r:'Rook',b:'Bishop',n:'Knight'})[m[2].toLowerCase()],()=>play(m)]))
  }
@@ -175,15 +192,16 @@ function select(i){
  const count=state.hand[i].arity;
  if(spell===i&&!count)return send('cast',{index:i,targets:[]});
  clear();spell=i;
+ if(!count&&mode==='arcane'&&state.hand[i].info.name==='Awakening')allowed=state.board.flatMap((p,i)=>p?.c&&((p.p===p.p.toUpperCase())===(state.side===0))?[i]:[]);
  if(count)return send('targets',{index:i,targets:[]});
  paint();PlayingHand.selected()
 }
 function paint(){
  const s=state,x=s.side,our=x===s.active&&!s.pending&&!s.result;
- const label=i=>who(i)+(i===x?' (you)':players[i]?' · '+players[i]:'')+' · Deck '+s.counts[i].deck+' · Discard '+s.counts[i].discard+' · Hand '+s.counts[i].hand;
+ const label=i=>who(i)+(i===x?' (you)':players[i]?' · '+players[i]:'')+' · Deck '+s.counts[i].deck+' · Discard '+s.counts[i].discard+' · Hand '+s.counts[i].hand+(s.waiting?.[i]?' · Awaiting '+s.waiting[i]:'');
  display('topLabel',label(1-x));display('bottomLabel',label(x));
  if(s.last)LastSpell.restore([[1-x,s.last]]);
- LastSpell.show(1-x,k=>({...cards.find(c=>c.name===k),cast:castingByName[k],timing:k==='Counterspell'?'Reaction on either turn.':'Before or after moving.'}));
+ LastSpell.show(1-x,k=>s.lastInfo||({...cards.find(c=>c.name===k),cast:castingByName[k],timing:k==='Counterspell'?'Reaction on either turn.':'Before or after moving.'}));
  const board=el('liveboard');board.replaceChildren();
  for(let j=0;j<64;j++){
   const i=x?63-j:j,p=s.board[i],b=document.createElement('button');b.id='sq'+i;
@@ -193,12 +211,14 @@ function paint(){
   if(p?.wall)b.textContent='▥';
   if(p?.p){
    b.innerHTML=PieceArt.render(p.p);
+   b.title=[square(i),p.c?'Waiting '+p.c+(p.dispel?' · Exposed':' · Protected from capture'):'',p.f?'Frozen':'',p.h?'Shielded':'',p.slowImmune?'Immune to Haste':''].filter(Boolean).join(' · ');
+   b.setAttribute('aria-label',p.p+' '+b.title);
    if(p.c){
     const badge=document.createElement('span');badge.className='count';badge.textContent=p.c;
     b.classList.add('waiting');b.style.setProperty('--aura',p.c===2?'#b375fb':'#75bfff');
     badge.style.setProperty('--r',p.c===2?'#b375fb':'#75bfff');b.append(badge)
    }
-   const mark=document.createElement('em');mark.textContent=(p.f?'❄':'')+(p.h||p.ward?'⬡':'')+(p.dispel?'✧':'')+(p.portal?'◉':'');b.append(mark)
+   const mark=document.createElement('em');mark.textContent=(p.f?'❄':'')+(p.h||p.ward?'⬡':'')+(p.slowImmune?'⊘':'')+(p.dispel?'✧':'')+(p.portal?'◉':'');if(p.slowImmune)mark.title='Slow — immune to Haste until active';b.append(mark)
   }
   if(i===sel||chosen.includes(i)||s.pending?.targets.includes(i))b.classList.add('chosen');
   if(allowed.includes(i))b.classList.add('spellTarget');
@@ -215,8 +235,8 @@ function paint(){
  HandFan.refresh(hand);SCWizards.orient(x);
  el('end').disabled=!s.canEnd;el('resign').disabled=!!s.result;
  display('cancelspell',s.extra&&spell<0&&sel<0?'Skip extra move':'Cancel');
- const turn=s.pending?'Waiting for Counterspell response…':(our?'Your turn':who(s.active)+' to play')+(s.checked?' · Check':'');
- display('notice',s.result||(spell>=0?(s.hand[spell].arity?'Choose a highlighted target':'Tap again to cast'):turn+' · '+s.log));
+ const turn=s.pending?(s.pending.kind==='return'?'Waiting for return decision…':s.pending.kind==='slow-haste'?'Waiting for Haste decision…':'Waiting for Counterspell response…'):(our?'Your turn':who(s.active)+' to play')+(s.checked?' · Check':'')+(s.help?.length?' · Escape options: '+s.help.join(', '):'');
+ display('notice',s.result||(spell>=0?(s.hand[spell].arity?'Choose a highlighted target':'Tap again to cast'):turn+' · '+(s.extra==='spirit'?'Vengeful Spirit · Move another non-king or skip.':s.extra?'Overclock · Move again or skip.':s.log)));
 }
 el('cancelspell').onclick=()=>{
  if(!state||busy)return;
