@@ -18,7 +18,7 @@ async function connect(code,token,seat){
  const ws=new WebSocket(url.replace('http','ws')+'/live',['sc-v1',ticket],{origin:url});
  peers.push(ws);
  const pending=[],inbox=[];
- ws.on('message',b=>{const d=JSON.parse(b);if(pending.length)pending.shift()(d);else inbox.push(d)});
+ ws.on('message',b=>{const d=JSON.parse(b);if("presence" in d)return;if(pending.length)pending.shift()(d);else inbox.push(d)});
  let id=0;
  ws.take=()=>inbox.length?Promise.resolve(inbox.shift()):new Promise((ok,fail)=>{
   const timer=setTimeout(()=>fail(Error('Missing socket update')),4500);
@@ -55,7 +55,9 @@ async function run(){
  assert((await api({type:'hello'},fresh.token)).games.some(g=>g.code===code));
  const resumed=await connect(code,fresh.token);
  assert.deepEqual((await resumed.take()).state,move.state);
- assert.equal((await resumed.act({type:'end',rev:2})).state.active,1);
+ assert.equal((await resumed.act({type:'end',rev:2})).status,409);
+ const partner=await connect(code,b);await partner.take();
+ assert.equal((await resumed.act({type:'end',rev:2})).state.active,1);partner.close();
  resumed.close();
  console.log('PASS private invitation, hidden hands, socket push, stale and illegal moves, account resume'+(app?' after SQLite restart':''));
  const queue=(token,mode)=>api({type:'queue',mode},token);

@@ -4,8 +4,8 @@
   const rotation=global.SCEnvironmentRotation;
   const config=global.SummoningChessEnvironmentConfig;
   if(!rotation||!config)return;
-  const id=rotation.current(location.search);
-  const entry=config.entries.find(e=>e.id===id);
+  let id=rotation.current(location.search);
+  let entry=config.entries.find(e=>e.id===id);
   const layer=document.createElement('div');
   layer.id='sc-environment';layer.setAttribute('aria-hidden','true');
   layer.dataset.environment=id;
@@ -51,7 +51,11 @@
   }
   refresh();
   global.SCGameEnvironment=Object.freeze({
-    id, setQuality, getStats:()=>renderer?.getStats()||{environment:id,orientation:layer.dataset.orientation,quality:'static'},
+    get id(){return id},rotate(index){
+      id=Number.isInteger(index)?rotation.ids[index%rotation.ids.length]:rotation.next();
+      entry=config.entries.find(e=>e.id===id);layer.dataset.environment=id;fallback();refresh();
+      renderer?.setEnvironment(id).catch(fail)
+    }, setQuality, getStats:()=>renderer?.getStats()||{environment:id,orientation:layer.dataset.orientation,quality:'static'},
     // Call only from established, public gameplay effects. Never throws into rules.
     pulse(kind,target){
       try{

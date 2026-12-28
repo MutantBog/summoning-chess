@@ -39,13 +39,13 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 .counterElectric{position:absolute;inset:-48% -2% -35%;width:104%;height:183%;overflow:visible;pointer-events:none;z-index:1;animation:counterElectricLife 1.2s both}.counterElectric path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.counterElectric .arcGlow{stroke:#a855ff;stroke-width:5;filter:blur(3px)}.counterElectric .arcCore{stroke:#f4ddff;stroke-width:1.4;filter:drop-shadow(0 0 3px #b477ff)}@keyframes counterElectricLife{0%{opacity:0;transform:scale(.25)}15%{opacity:1;transform:scale(1.02)}65%{opacity:.95}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.counterTitle *{animation:none!important}.counterElectric,.counterShard,.counterFlash{display:none}}
 </style>
-<link rel="stylesheet" href="assets/wizards/duel.css?v=079"><meta name="game-version" content="0.10.0">
+<link rel="stylesheet" href="assets/wizards/duel.css?v=079"><meta name="game-version" content="0.11.0">
 <link rel="stylesheet" href="assets/environments/game-environment.css">
 <link rel="stylesheet" href="assets/cards/card-animations.css">
 <link rel="stylesheet" href="assets/cards/card-presentation.css?v=0710">
 <link rel="stylesheet" href="assets/interface/card-preview.css?v=080">
 <link rel="stylesheet" href="assets/interface/match-ui.css">
-<script src="assets/cards/shared-art.js"></script>
+<link rel="stylesheet" href="assets/interface/cinema.css"><script src="assets/interface/cinema.js"></script><script src="assets/cards/shared-art.js"></script>
 <script src="assets/cards/temporal.js"></script>
 <script src="assets/cards/spatial.js"></script>
 <script src="assets/cards/necromancy.js"></script>
@@ -59,7 +59,7 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 <script src="assets/effects/spell-effects.js?v=078"></script>
 <script src="assets/audio/spell-sounds.js"></script>
 <script src="assets/interface/last-spell.js?v=080"></script><script src="assets/interface/variant-ai.js?v=077"></script><script src="assets/interface/game-save.js?v=077"></script>
-<link rel="stylesheet" href="assets/interface/deck-builder.css"><link rel="stylesheet" href="assets/interface/chaos-refinement.css"><div id="workshop"><aside id="deckProgress" hidden role="status" aria-live="polite"><strong id="deckProgressCount">0/40 cards</strong><small id="deckProgressRemaining">40 cards needed</small><progress id="deckProgressBar" max="40" value="0" aria-label="Deck completion"></progress><button id="startgame" hidden>Start Game</button></aside><h1>✦ Arcane Chaos</h1><p>Deck workshop · Chaos v0.5.22</p><a href="index.html?menu=1" data-main-menu>Main menu</a><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button></div><div class="desk"><div class="panel"><strong>Match setup</strong> <button id="workshopRules" type="button">Rules</button><p id="setupnote">Choose a match mode and complete a deck.</p><div id="setupSettings"><div id="matchSettings" class="match-settings"><label><span class="setupLabel">Play as</span><select id="mode" aria-label="Play as"><option value="ai">Play as White — Black AI</option><option value="local">Two players — pass and play</option><option value="aiWhite">Play as Black — White AI</option></select></label><label for="difficulty">AI level <select id="difficulty" aria-label="AI difficulty"><option value="1">1 — Beginner</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10 — Expert</option></select></label></div></div><p>40 cards · Up to 2 standard legendary cards plus 2 The Mist. Choose a school and build a themed deck, or pick spells below.</p></div><div class="deck-studio"><label for="newDeckKind">New Deck</label><select id="newDeckKind" aria-label="New deck type"><option value="">Choose deck type…</option><option value="custom">Custom</option><option value="prebuilt">Pre-built</option></select><div id="themePicker" hidden><label for="theme">Deck theme</label><select id="theme" aria-label="Deck theme"></select><button id="prebuilt">Choose theme</button></div><div id="customTools"><button id="auto">Balanced random 40</button><button id="fill">Fill remaining cards</button></div><div id="draftBox" class="deck-case" tabindex="0"><div id="draftArt" class="deck-cover"></div><div class="deck-case-actions"><input id="name" aria-label="Deck name" placeholder="Deck name" maxlength="60"><textarea id="description" aria-label="Deck description" placeholder="Optional description" maxlength="400"></textarea><button id="save">Save deck</button></div></div><p id="msg" role="status"></p></div></div>
+<link rel="stylesheet" href="assets/interface/deck-builder.css"><link rel="stylesheet" href="assets/interface/chaos-refinement.css"><div id="workshop"><aside id="deckProgress" hidden role="status" aria-live="polite"><strong id="deckProgressCount">0/40 cards</strong><small id="deckProgressRemaining">40 cards needed</small><progress id="deckProgressBar" max="40" value="0" aria-label="Deck completion"></progress><button id="startgame" hidden>Start Game</button></aside><h1>✦ Arcane Chaos</h1><p>Deck workshop · Chaos v0.5.23</p><a href="index.html?menu=1" data-main-menu>Main menu</a><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button></div><div class="desk"><div class="panel"><strong>Match setup</strong> <button id="workshopRules" type="button">Rules</button><p id="setupnote">Choose a match mode and complete a deck.</p><div id="setupSettings"><div id="matchSettings" class="match-settings"><label><span class="setupLabel">Play as</span><select id="mode" aria-label="Play as"><option value="ai">Play as White — Black AI</option><option value="local">Two players — pass and play</option><option value="aiWhite">Play as Black — White AI</option></select></label><label for="difficulty">AI level <select id="difficulty" aria-label="AI difficulty"><option value="1">1 — Beginner</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10 — Expert</option></select></label></div></div><p>40 cards · Up to 2 standard legendary cards plus 2 The Mist. Choose a school and build a themed deck, or pick spells below.</p></div><div class="deck-studio"><label for="newDeckKind">New Deck</label><select id="newDeckKind" aria-label="New deck type"><option value="">Choose deck type…</option><option value="custom">Custom</option><option value="prebuilt">Pre-built</option></select><div id="themePicker" hidden><label for="theme">Deck theme</label><select id="theme" aria-label="Deck theme"></select><button id="prebuilt">Choose theme</button></div><div id="customTools"><button id="auto">Balanced random 40</button><button id="fill">Fill remaining cards</button></div><div id="draftBox" class="deck-case" tabindex="0"><div id="draftArt" class="deck-cover"></div><div class="deck-case-actions"><input id="name" aria-label="Deck name" placeholder="Deck name" maxlength="60"><textarea id="description" aria-label="Deck description" placeholder="Optional description" maxlength="400"></textarea><button id="save">Save deck</button></div></div><p id="msg" role="status"></p></div></div>
 <details class="panel"><summary>Deck list · <span id="count"></span></summary><div id="deck"></div></details>
 <details class="panel" id="library" open><summary>Saved decks · up to 5</summary><div id="saved"></div></details><details class="panel" id="demonstration"><summary>Spell demonstrations</summary><div id="board" class="board"></div><p id="preview" aria-live="polite">Choose Preview on a card.</p></details>
 <h2>Spell collection</h2><div class="filters">
@@ -67,7 +67,7 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 <select id="filter" aria-label="School"></select>
 <select id="category" aria-label="Collection view"><option value="all">All spells</option><option value="deck">In deck</option><option value="available">Can add</option><option value="legend">Legendary</option></select>
 <button id="resetFilters">Reset filters</button></div>
-<p><span id="results" role="status"></span> · Hold or choose Info for casting rules.</p><div id="cards" class="grid"></div></div><section id="match" hidden><h1>Summoning Chess</h1><div class="label">Chaos v0.5.22</div><div id="liveSettings"></div><div class="bar"><button id="paritySound" aria-label="Toggle sound">🔊</button><button id="parityRules">Rules</button><button id="parityUpdates">See updates</button><button id="parityController">Controller options</button><button id="restartMatch">Restart</button><button id="exitmatch">Return to Decks</button><a href="index.html?menu=1" data-main-menu>Main menu</a></div><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button><button type="button" data-wizards aria-pressed="true">Wizards: On</button></div><p id="matchNavStatus" role="status" hidden></p><div id="topLabel" class="label"></div><div id="top" class="hand"></div><div id="mistClock" hidden></div><div id="liveboard" class="board"></div><button id="viewLastTurn" type="button">View Last Turn</button><dialog id="turnHistory"><strong id="historyTitle">Last turn</strong><div id="lastActions"></div><img id="lastReplay" alt="Looping replay of the opponent’s last chess move" hidden style="width:min(100%,320px);display:block;margin:8px auto;border:1px solid #82704e"><p id="replayStatus" aria-live="polite"></p><button id="restartReplay" hidden>Replay again</button><details><summary>Full move and spell history</summary><div id="historyList"></div></details><label><input type="checkbox" id="historyMarks" checked> Highlight last move and spell squares</label><p><button id="closeLastTurn">Close</button></p></dialog><div id="hand" class="hand"></div><div id="bottomLabel" class="label"></div><div id="turnlabel" class="status"></div><div id="glog" class="label" role="status"></div><small id="saveStatus" role="status" hidden></small><div class="bar"><button id="reveal" class="revealHint">Tap to reveal hand ←</button><button id="endturn">End turn</button><button id="cancelspell">Cancel selection</button></div></section><dialog id="chaosGuide" class="guide" aria-labelledby="chaosGuideTitle"><header><h2 id="chaosGuideTitle">How to play Chaos</h2></header><div id="chaosBody" tabindex="0">
+<p><span id="results" role="status"></span> · Hold or choose Info for casting rules.</p><div id="cards" class="grid"></div></div><section id="match" hidden><h1>Summoning Chess</h1><div class="label">Chaos v0.5.23</div><div id="liveSettings"></div><div class="bar"><button id="paritySound" aria-label="Toggle sound">🔊</button><button id="parityRules">Rules</button><button id="parityUpdates">See updates</button><button id="parityController">Controller options</button><button id="restartMatch">Restart</button><button id="exitmatch">Return to Decks</button><a href="index.html?menu=1" data-main-menu>Main menu</a></div><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button><button type="button" data-wizards aria-pressed="true">Wizards: On</button></div><p id="matchNavStatus" role="status" hidden></p><div id="topLabel" class="label"></div><div id="top" class="hand"></div><div id="mistClock" hidden></div><div id="liveboard" class="board"></div><button id="viewLastTurn" type="button">View Last Turn</button><dialog id="turnHistory"><strong id="historyTitle">Last turn</strong><div id="lastActions"></div><img id="lastReplay" alt="Looping replay of the opponent’s last chess move" hidden style="width:min(100%,320px);display:block;margin:8px auto;border:1px solid #82704e"><p id="replayStatus" aria-live="polite"></p><button id="restartReplay" hidden>Replay again</button><details><summary>Full move and spell history</summary><div id="historyList"></div></details><label><input type="checkbox" id="historyMarks" checked> Highlight last move and spell squares</label><p><button id="closeLastTurn">Close</button></p></dialog><div id="hand" class="hand"></div><div id="bottomLabel" class="label"></div><div id="turnlabel" class="status"></div><div id="glog" class="label" role="status"></div><small id="saveStatus" role="status" hidden></small><div class="bar"><button id="reveal" class="revealHint">Tap to reveal hand ←</button><button id="endturn">End turn</button><button id="cancelspell">Cancel selection</button></div></section><dialog id="chaosGuide" class="guide" aria-labelledby="chaosGuideTitle"><header><h2 id="chaosGuideTitle">How to play Chaos</h2></header><div id="chaosBody" tabindex="0">
 <p><strong>White moves first.</strong> Put the other king in check. If your opponent can’t escape with a move or a spell, it’s <strong>checkmate</strong> and you win.</p>
 <h3>On your turn</h3>
 <ol><li>You draw one card automatically if you have any left in your deck.</li>
@@ -75,11 +75,11 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 <li>You may cast <strong>one spell</strong> before or after that move. You can also skip the spell.</li>
 <li>Select <strong>End turn</strong>. Keep up to <strong>eight cards</strong> in your hand.</li></ol>
 <h3>Why a piece has a number</h3>
-<p>After a piece moves or captures, it waits for two of your turns. While it waits, it can’t move and is normally safe from capture. The king never waits.</p>
-<p class="example">Move a pawn. On your next turn it shows <strong>2</strong>. On the turn after that it shows <strong>1</strong>. When the number disappears, you can move it again.</p>
+<p>After a piece moves or captures, its countdown starts at two. While it waits, it can’t move and is normally safe from capture. The king never waits.</p>
+<p class="example">Move a pawn. It shows <strong>2</strong> immediately. Your next turn starts at <strong>1</strong>. On your following turn it becomes active. When the number disappears, you can move it again.</p>
 <p>Waiting pieces still block paths and can put a king in check. Spells can shorten the wait or remove protection. Hold a piece to see what’s affecting it.</p>
 <h3>Promotion and piece limits</h3>
-<p>Move a pawn to either back row to promote, even with magic. Each color may have two queens and three each of rooks, bishops and knights. Choose a type with space left. If every type is full, you cannot enter the back row. Chaos Storm places pawns without promoting them.</p>
+<p>Move a pawn to either back row to promote, even with magic. Each color may have two queens and three each of rooks, bishops and knights. Choose a type with space left. If every type is full, you cannot enter the back row. Chaos Storm promotes home-row pawns, queens first. Excess pawns stay put when all limits are full.</p>
 <p>If a banished piece is blocked by a limit, choose to wait or give it up permanently. Waiting pieces return in banishment order as slots open. Both players see their icons.</p>
 <h3>Timing and bonus moves</h3>
 <p>Magic can raise a count to four. Counts drop at the start of the owner’s turn. Blue means 1, purple 2, amber 3 and crimson 4. Slow and Vengeful Spirit block Haste until the count clears. A snowflake means frozen. A shield blocks capture.</p>
@@ -118,7 +118,7 @@ $('newDeckKind').onchange=()=>{const kind=$('newDeckKind').value;if(!kind)return
 $('prebuilt').onclick=()=>{deck=DeckComposer.prebuilt(cards,$('theme').value);$('name').value=$('theme').value+' grimoire';$('customTools').hidden=false;render()};
 $('auto').onclick=()=>{deck=DeckComposer.fill(cards);$('theme').value='Balanced';render()};
 $('fill').onclick=()=>{deck=DeckComposer.fill(cards,deck);render()};
-$('name').oninput=()=>drawDeckCover($('draftArt'),deck,$('name').value.trim()||'Unsaved deck');$('save').onclick=()=>{if(!legacyArchiveReady){$('msg').textContent='Legacy deck archive could not be saved. Free browser storage before editing saved decks.';return}if(!DeckComposer.validate(cards,deck,true)||!$('name').value.trim()){$('msg').textContent='Enter a name and exactly 40 legal cards.';return}if(!saved.some(x=>x.id===id)&&saved.length>=5){$('msg').textContent='Five decks saved. Delete a saved deck to make space.';return}let d={id:id||Date.now(),name:$('name').value.trim(),description:$('description').value,theme:DeckComposer.profile(cards,deck).primary,deck:{...deck}};let next=[d,...saved.filter(x=>x.id!==d.id)];try{localStorage.setItem(key,JSON.stringify(next));saved=next;id=d.id;$('msg').textContent='Saved on this browser.';render()}catch{$('msg').textContent='Browser storage unavailable; deck not saved.'}};render();
+$('name').oninput=()=>drawDeckCover($('draftArt'),deck,$('name').value.trim()||'Unsaved deck');$('save').onclick=()=>{if(!legacyArchiveReady){$('msg').textContent='Legacy deck archive could not be saved. Free browser storage before editing saved decks.';return}if(!DeckComposer.validate(cards,deck,true)||!$('name').value.trim()){$('msg').textContent='Enter a name and exactly 40 legal cards.';return}if(!saved.some(x=>x.id===id)&&saved.length>=5){$('msg').textContent='Five decks saved. Delete a saved deck to make space.';return}let d={id:id||Date.now(),name:$('name').value.trim(),description:$('description').value,theme:DeckComposer.profile(cards,deck).primary,deck:{...deck}};let next=[d,...saved.filter(x=>x.id!==d.id)];try{localStorage.setItem(key,JSON.stringify(next));saved=next;id=d.id;if(location.search.includes('multiplayer=1')){sessionStorage.setItem('sc.selected',String(id));location.href='online.html?deck=1'+location.hash;return}$('msg').textContent='Saved on this browser.';render()}catch{$('msg').textContent='Browser storage unavailable; deck not saved.'}};render();
 let G=null, second=null, selected=-1, spell=null, targets=[], matchSetup=null, aiTimer=null, aiRunning=false, navPending=null;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const expand=d=>shuffle(Object.entries(d).flatMap(([k,n])=>Array(n).fill(k)));
@@ -143,7 +143,7 @@ function wait(p,c,immune=false){
 }
 function normalWait(p){
  if(p.slowImmune&&p.c>=3)return;
- wait(p,3,p.slowImmune);p.fresh=true
+ wait(p,2,p.slowImmune)
 }
 function unmask(p){if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}}
 function storm(g){
@@ -156,7 +156,14 @@ function storm(g){
  for(let attempt=0;attempt<512;attempt++){
   const b=Array(64).fill(null),order=shuffle(attempt<128?slots:Array.from({length:64},(_,i)=>i));
   army.forEach((p,i)=>b[order[i]]=p);
-  if(check(b,g.s)||!validArmy(b))continue;
+  // Swap misplaced pawns out before checking the final position.
+  for(let i of [...Array(8).keys(),...Array.from({length:8},(_,i)=>56+i)]){
+   if(b[i]?.k!=='p'||b[i].s===(i<8?1:0))continue;
+   const j=order.find(j=>!back(j)&&b[j]?.k!=='p');
+   if(j!=null)[b[i],b[j]]=[b[j],b[i]]
+  }
+  if(b.some((p,i)=>p?.k==='p'&&back(i)&&p.s!==(i<8?1:0))||check(b,g.s)||!validArmy(b))continue;
+  g.stormChoice=true;
   for(const o of g.ban){
    unmask(o.p);const z=o.p;o.p={...pc(z.k,z.s,z.i),uid:z.uid,moved:z.moved}
   }
@@ -164,6 +171,54 @@ function storm(g){
   return true
  }
  return false
+}
+function decision(){
+ if(G.stormChoice){
+  for(const side of [G.s,1-G.s]){
+   const pawns=G.b.flatMap((p,i)=>p?.k==='p'&&p.s===side&&back(i)?[i]:[]);
+   if(!pawns.length)continue;
+   const types=promotions(G.b,G.b[pawns[0]]);
+   if(types.length)return {kind:'storm',respond:side,targets:pawns,types:types.includes('q')?['q']:types}
+  }
+  delete G.stormChoice
+ }
+ if(G.step){
+  const {at,side}=G.step,unit=G.b[at],targets=[];
+  if(unit)for(let i=0;i<64;i++){
+   if(G.b[i]||!near(at,i)||unit.k==='p'&&back(i)&&!promotions(G.b,unit).length)continue;
+   const b=G.b.slice();b[i]=unit;b[at]=null;
+   if(!check(b,side)&&!check(b,G.s))targets.push(i)
+  }
+  if(targets.length)return {kind:'step',respond:side,targets,at,types:unit.k==='p'?promotions(G.b,unit):[]};
+  delete G.step
+ }
+ return null
+}
+function chooseDecision(i,k){
+ const d=decision();
+ if(!d||!d.targets.includes(i)&&!(i===-1&&d.kind==='step'))throw Error('Invalid choice');
+ if(d.kind==='storm'){
+  if(!d.types.includes(k))throw Error('Invalid promotion');
+  G.b[i].k=k;
+  if(check(G.b,G.s)&&!storm(G))throw Error('Cannot shuffle safely')
+ }else{
+  if(i!==-1){
+   const p=G.b[d.at];
+   if(back(i)&&p.k==='p'){if(!d.types.includes(k))throw Error('Choose a promotion');p.k=k}
+   G.b[i]=p;G.b[d.at]=null;G.prev=null;
+   if(G.extra?.i===d.at)G.extra.i=i
+  }
+  delete G.step
+ }
+}
+function decisionOptions(d){
+ const out=[];
+ for(const i of d.targets){
+  const types=d.kind==='storm'||back(i)&&d.types.length?d.types:[''];
+  for(const k of types)out.push({i,k,label:histSquare(i)+(k?' → '+({q:'Queen',r:'Rook',n:'Knight',b:'Bishop'})[k]:'')})
+ }
+ if(d.kind==='step')out.push({i:-1,label:'Stay here'});
+ return out
 }
 function processReturns(g,tick=false){
  const keep=[];
@@ -202,14 +257,15 @@ if(k==='p'){let d=p.s===0?-1:1;for(let a of [-1,1]){let j=(y+d)*8+x+a;if(x+a>=0&
 let dirs=k==='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:k==='b'?[[1,1],[-1,1],[1,-1],[-1,-1]]:k==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];for(let [a,z] of dirs){let skip=p.phantom&&!attack?1:0;for(let n=1;n<=(k==='n'||k==='k'?1:7);n++){let xx=x+a*n,yy=y+z*n;if(xx<0||xx>7||yy<0||yy>7)break;if(!put(xx,yy)){if(skip&&b[yy*8+xx]&&!b[yy*8+xx].wall){skip--;continue}break}}}return out}
 function check(b,s){let k=b.findIndex(p=>p?.k==='k'&&p.s===s);return k<0||b.some((p,i)=>p&&!p.wall&&p.s!==s&&geo(b,i,true).includes(k))}
 function portalExit(b,i,j,s){
- if(b!==G?.b||!G.portal?.squares.includes(j)||b[i]?.k==='k')return null;
+ if(b!==G?.b||!G.portal?.squares.includes(j))return null;
  const k=G.portal.squares.find(x=>x!==j);
  if(k===undefined||b[k]&&k!==i)return null;
  const a=b.slice();a[i]=a[j]=null;a[k]=b[i];
  return check(a,s)?null:k
 }
-function legal(b,s){let out=[];b.forEach((p,i)=>{if(!p||p.wall||p.s!==s||p.c||p.f)return;for(let j of geo(b,i)){let q=b[j];if(q&&(q.s===s||q.k==='k'||q.c>0&&!q.dispel||q.h))continue;let a=b.slice();a[j]=p;a[i]=null;if(!check(a,s)){
+function legal(b,s){let out=[];b.forEach((p,i)=>{if(!p||p.wall||p.s!==s||p.c||p.f)return;for(let j of geo(b,i)){let q=b[j];if(q&&(q.s===s||q.k==='k'||p.k==='k'&&q.exposed&&q.rebirth||q.c>0&&!q.dispel||q.h))continue;let a=b.slice();if(!q?.rebirth||p.k==='k')a[j]=p;a[i]=null;if(!check(a,s)){
  const exit=portalExit(b,i,j,s);
+ if(b===G?.b&&G.portal?.squares.includes(j)&&exit===null&&G.portal.squares.some(x=>x!==j&&(!b[x]||x===i)))continue;
  if(p.k==='p'&&(back(j)||exit!==null&&back(exit))){for(const k of promotions(b,p))out.push([i,j,k])}
  else out.push([i,j])
 }}if(p.k==='k'&&!p.moved&&i===(s?4:60)&&!check(b,s)){for(let d of [-1,1]){let r=i+(d===1?3:-4),q=b[r];if(!q||q.k!=='r'||q.s!==s||q.moved||q.c||q.f)continue;let clear=true;for(let x=i+d;x!==r;x+=d)if(b[x])clear=false;if(!clear)continue;let a=b.slice();a[i]=null;a[i+d]=p;if(check(a,s))continue;a[i+d]=null;a[i+2*d]=p;a[r]=null;a[i+d]=q;if(!check(a,s))out.push([i,i+2*d])}}});return out}
@@ -238,14 +294,14 @@ function checkpointChaos(force=false){
 function restoreChaos(){
  const data=globalThis.SCGameSave?.requested('chaos')?.state,g=data?.game,m=data?.setup;
  if(!g||!m||!validDeck(m.a)||!validDeck(m.b)||!Array.isArray(g.b)||g.b.length!==64||![0,1].includes(g.s)||![0,1].includes(g.aiSide)||!Array.isArray(g.turn)||g.turn.length!==2||!['hand','draw','discard'].every(k=>Array.isArray(g[k])&&g[k].length===2&&g[k].every(a=>Array.isArray(a)&&a.every(x=>cards.some(c=>c.name===x))))||!Array.isArray(g.history)||g.done)return false;
- G=g;matchSetup=m;second=null;G.hidden=!G.ai;G.difficulty=VariantAI.profile(G.difficulty).level;selected=-1;spell=null;targets=[];padCard=-1;
+ Cinema.reset('chaos',true);G=g;matchSetup=m;second=null;G.hidden=!G.ai;G.difficulty=VariantAI.profile(G.difficulty).level;selected=-1;spell=null;targets=[];padCard=-1;
  $('mode').value=G.ai?(G.aiSide===0?'aiWhite':'ai'):'local';$('difficulty').value=String(G.difficulty);
  LastSpell.restore?.(data.lastSpell);$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();paint();
- if(G.slowOffer)resumeOffer();
+ if(decision())finishChoices();if(G.slowOffer)resumeOffer();
  if(G.ai&&G.s===G.aiSide&&!G.done)aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350);
  return true;
 }
-function startMatch(a,b,ai,aiSide=1,difficulty=5){clearTimeout(aiTimer);aiTimer=null;navPending=null;$('matchNavStatus').hidden=true;matchSetup={a:clone(a),b:clone(b),ai,aiSide,difficulty};globalThis.SCWizards?.reset();LastSpell.reset();G={b:[...'rnbqkbnrpppppppp................................pppppppprnbqkbnr'].map((k,i)=>k==='.'?null:pc(k,i<16?1:0,i)),s:0,turn:[0,0],draw:[expand(a),expand(b)],hand:[[],[]],discard:[[],[]],grave:[[],[]],phoenix:[0,0],silence:[0,0],ban:[],ai,aiSide,difficulty,history:[],moved:false,used:false,hidden:true,over:false,log:'',done:false};for(let s of [0,1])for(let i=0;i<5;i++)G.hand[s].push(G.draw[s].pop());$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();begin();globalThis.SCGameSave?.consumeNew()}
+function startMatch(a,b,ai,aiSide=1,difficulty=5){clearTimeout(aiTimer);aiTimer=null;navPending=null;$('matchNavStatus').hidden=true;matchSetup={a:clone(a),b:clone(b),ai,aiSide,difficulty};globalThis.Cinema?.reset('chaos');globalThis.SCWizards?.reset();LastSpell.reset();G={b:[...'rnbqkbnrpppppppp................................pppppppprnbqkbnr'].map((k,i)=>k==='.'?null:pc(k,i<16?1:0,i)),s:0,turn:[0,0],draw:[expand(a),expand(b)],hand:[[],[]],discard:[[],[]],grave:[[],[]],phoenix:[0,0],silence:[0,0],ban:[],ai,aiSide,difficulty,history:[],moved:false,used:false,hidden:true,over:false,log:'',done:false};for(let s of [0,1])for(let i=0;i<5;i++)G.hand[s].push(G.draw[s].pop());$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();begin();globalThis.SCGameSave?.consumeNew()}
 function draw(s,n){while(n--&&G.draw[s].length)G.hand[s].push(G.draw[s].pop())}
 function begin(){padCard=-1;let s=G.s;G.turn[s]++;G.moved=false;G.used=false;G.over=false;G.extra=null;selected=-1;spell=null;targets=[];G.b.forEach((p,i)=>{if(!p)return;if(p.wall){if(--p.life<=0)G.b[i]=null;return}if(p.temp&&--p.temp.life<=0){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(p.s===s){if(p.divine==='awake'){delete p.divine;p.h=0}
  wait(p,Math.max(0,p.c-1),p.slowImmune);if(!p.divine)p.h=Math.max(0,p.h-1);p.fort=Math.max(0,p.fort-1)}});if(G.portal&&--G.portal.life<=0)G.portal=null;processReturns(G,true);draw(s,1);G.hidden=!G.ai;G.log=(s?'Black':'White')+' turn '+G.turn[s];recordPosition();paint();checkpointChaos(true);if(check(G.b,s))parityAlert('check');if(G.ai&&s===(G.aiSide??1)){clearTimeout(aiTimer);aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350)}}
@@ -269,9 +325,15 @@ function histDiff(before,after){let changes=[];for(let i=0;i<64;i++){let a=befor
 function lastEntries(){let actor=G.ai?(G.aiSide??1):1-G.s,last=(G.history||[]).filter(a=>a.actor===actor&&a.turn>0),turn=last.slice(-1)[0]?.turn;return {actor,turn,entries:last.filter(a=>a.turn===turn)}}
 function historyPaint(){if(Mist.active(G))return;let {actor,turn,entries}=lastEntries(),all=G.history||[];$('historyTitle').textContent=(actor?'Black':'White')+' — last recorded turn'+(turn?' '+turn:'');let panel=$('lastActions');panel.replaceChildren();for(let a of entries)el('p',a.text,panel);if(!entries.length)el('p','No actions recorded yet.',panel);let list=$('historyList');list.replaceChildren();for(let a of all.slice().reverse())el('p',(a.actor?'Black':'White')+' '+a.turn+' · '+a.text,list);if($('historyMarks').checked){for(let kind of ['move','spell']){let a=entries.filter(a=>a.kind===kind).slice(-1)[0];for(let i of a?.squares||[])$('liveboard').querySelector('[data-square="'+i+'"]')?.classList.add(kind==='move'?'lastMove':'lastSpell')}}}
 $('historyMarks').onchange=()=>{if(G)paint()};
-async function move(i,j,promotion){await chaosTeleport([i,j]);if(G.b[j]){if(!Mist.active(G))globalThis.SCWizards?.react?.(1-G.s,'capture');await chaosCapture(j)}let replayBefore=clone(G.b);let origin=i,destination=j,original=clone(G.b[i]);let p=G.b[i],q=G.b[j],exit=portalExit(G.b,i,j,G.s);G.prev={i,j,p:clone(p),q:clone(q)};if(q){kill(G,j)}let castle=p.k==='k'&&Math.abs(i-j)===2;shift(G,i,j,promotion);if(castle){let d=Math.sign(j-i);shift(G,i+(d===1?3:-4),i+d);G.prev=null;}delete p.override;delete p.phantom;if(exit!==null&&!G.b[exit]){
+async function move(i,j,promotion){await chaosTeleport([i,j]);if(G.b[j]){if(!Mist.active(G))globalThis.SCWizards?.react?.(1-G.s,'capture');await chaosCapture(j)}let replayBefore=clone(G.b);let origin=i,destination=j,original=clone(G.b[i]);let p=G.b[i],q=G.b[j],exit=portalExit(G.b,i,j,G.s);G.prev={i,j,p:clone(p),q:clone(q)};if(q?.rebirth){
+  if(p.k==='k'){q.exposed=true;G.log='Phoenix Rising revealed. Choose another move.';selected=-1;globalThis.Cinema?.toast(G.log,3000);paint();return}
+  delete q.rebirth;delete q.exposed;G.prev=null;
+  G.grave[p.s].push(clone(p));G.b[i]=null;G.moved=true;G.extra=null;G.over=false;selected=-1;
+  histAdd('move','Phoenix Rising destroyed the attacker on '+histSquare(j),[i,j]);
+  if(globalThis.Cinema){Cinema.record({kind:'phoenix',spell:'Phoenix Rising',targets:[i,j],who:G.s,board:chaosFrame()});paint();await Cinema.phoenix(j)}processReturns(G);return
+ }if(q){kill(G,j)}let castle=p.k==='k'&&Math.abs(i-j)===2;shift(G,i,j,promotion);if(castle){let d=Math.sign(j-i);shift(G,i+(d===1?3:-4),i+d);G.prev=null;}delete p.override;delete p.phantom;if(exit!==null&&!G.b[exit]){
  if(p.k==='p'&&back(exit)){p.k=promotion||promotions(G.b,p)[0];delete p.temp}
- G.b[exit]=p;G.b[j]=null;G.prev=null;j=exit
+ G.b[exit]=p;G.b[j]=null;G.prev=null;j=exit;wait(p,0);G.step={side:p.s,at:j}
 }
 const boosted=G.over||G.extra?.kind==='overclock';
  if(boosted)wait(p,0);
@@ -283,7 +345,8 @@ const boosted=G.over||G.extra?.kind==='overclock';
  }
  G.moved=true;G.over=false;processReturns(G);
  if(G.extra&&!bonusMoves(G).length)G.extra=null;
- selected=-1;histAdd("move",histPiece(original)+" "+histSquare(origin)+" → "+histSquare(destination)+(q?"; captured "+histPiece(q):"")+(j!==destination?"; portal → "+histSquare(j):""),[origin,destination,j]);G.history.slice(-1)[0].replay={before:replayBefore,after:clone(G.b),origin,destination:j};paint();
+ if(globalThis.Cinema&&!Mist.active(G))Cinema.record({kind:'move',targets:[origin,j],capture:!!q,who:G.s,board:chaosFrame()});
+ selected=-1;histAdd("move" ,histPiece(original)+" "+histSquare(origin)+" → "+histSquare(destination)+(q?"; captured "+histPiece(q):"")+(j!==destination?"; portal → "+histSquare(j):""),[origin,destination,j]);G.history.slice(-1)[0].replay={before:replayBefore,after:clone(G.b),origin,destination:j};paint();
  if(j!==destination)illuminate('Portal',{points:[destination,j],links:[[destination,j]]});
  if(q?.v)illuminate('Vengeful Spirit',{points:[j]});
  if(q){const reborn=G.b.findIndex(r=>r?.uid===q.uid);if(reborn>=0)illuminate('Phoenix Rising',{points:[reborn]})}
@@ -320,7 +383,7 @@ case'Portal':if(!empty(i)||!empty(j)||i===j)return false;g.portal={squares:[i,j]
 case'Banishment':if(!enemy||p.divine)return false;host(i,p=>{g.ban.push({i,p,life:4});b[i]=null});break;
 case'Firewall':case'Dimensional Rift':case'Mirror Image':{let xs=k==='Mirror Image'?[i]:k==='Firewall'&&i%8<=5?[i,i+1,i+2]:k==='Dimensional Rift'&&i%8<7&&i<56?[i,i+1,i+8,i+9]:[];if(!xs.length||!xs.every(empty))return false;xs.forEach(x=>b[x]={wall:true,life:4,appearance:k});break}
 case'Raise Dead':case'Resurrection':case'Undead Legion':case'Army of the Fallen':if(!revive(k==='Resurrection'?'nbr':'p',k==='Undead Legion'?3:k==='Army of the Fallen'?8:1))return false;break;
-case'Phoenix Rising':g.phoenix[s]=1;break;case'Vengeful Spirit':if(!own)return false;p.v=1;break;
+case'Phoenix Rising':if(!own||p.rebirth)return false;p.rebirth=true;break;case'Vengeful Spirit':if(!own)return false;p.v=1;break;
 case'Soul Exchange':{
  if(!own)return false;
  const eligible=g.grave[s].filter(z=>z.k!=='k'&&roomFor(b,s,z.k,p)&&!(z.k==='p'&&back(i)));
@@ -330,10 +393,14 @@ case'Soul Exchange':{
  g.grave[s].splice(g.grave[s].indexOf(z),1);break
 }
 case'Possession':case'Polymorph':if(!enemy||p.divine||p.temp||k==='Possession'&&(p.k!=='p'||!p.moved))return false;host(i,p=>{p.temp={k:p.k,s:p.s,life:2};if(k==='Possession')p.s=s;else p.k='p'});break;
-case'Meteor':if(!enemy||p.divine||p.k!=='p'||p.fort)return false;host(i,()=>kill(g,i));break;
+case'Meteor':
+ if(!Number.isInteger(i)||i%8===0||i%8===7||['k','q'].includes(p?.k))return false;
+ for(const x of [i-1,i,i+1]){
+  const z=b[x];if(z&&!z.wall&&!z.fort&&!['k','q'].includes(z.k))host(x,()=>kill(g,x))
+ }break;
 case'Chain Lightning':case'Earthquake':case'Blizzard':case'Black Hole':case'Apocalypse':{let xs=k==='Blizzard'?e.filter(x=>b[x].k==='p'):k==='Apocalypse'?all.filter(x=>[27,28,35,36].includes(x)):area.filter(x=>k!=='Chain Lightning'||b[x].s!==s);if(!xs.length)return false;for(let x of xs){let p=b[x];if(!p)continue;let f=p=>{if(k==='Black Hole'||k==='Apocalypse'){if(!p.fort)kill(g,x)}else if(k==='Chain Lightning')p.dispel=true;else p.f=Math.max(p.f,1)};if(p.s!==s)host(x,f);else f(p)}break}
 case'Phantom':case'Mimic':case'Ascension':if(!own)return false;if(k==='Phantom'){if(!'brq'.includes(p.k))return false;p.phantom=true}else if(k==='Mimic'){if(!q||q.s!==s||q.k==='k'||i===j)return false;p.override=q.k}else{if(p.k!=='p'||!roomFor(b,s,'n',p))return false;p.k='n';delete p.temp}break;
-case'Sanctuary':case'Purify':case'Ward':case'Fortify':case'Guardian':case'Divine Shield':case'Holy Ground':case'Remove Enchantment':if(!(own||k==='Remove Enchantment'&&enemy))return false;if(k==='Sanctuary'&&p.c||enemy&&p.divine)return false;for(let x of ['Guardian','Holy Ground'].includes(k)?a.filter(x=>near(i,x)&&(k==='Holy Ground'||x===i||b[x].k==='p')):[i]){let p=b[x];if(k==='Purify'||k==='Remove Enchantment'){p.f=0;p.dispel=false;if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(k==='Remove Enchantment'){p.h=p.w=p.fort=p.v=0;delete p.divine;delete p.override;delete p.phantom}}else{if(['Sanctuary','Guardian','Divine Shield'].includes(k))p.h=1;if(k==='Divine Shield')p.divine=p.c?'waiting':'awake';if(['Ward','Holy Ground'].includes(k))p.w=1;if(k==='Fortify')p.fort=2}}break;
+case'Sanctuary':case'Purify':case'Ward':case'Fortify':case'Guardian':case'Divine Shield':case'Holy Ground':case'Remove Enchantment':if(!(own||k==='Remove Enchantment'&&enemy))return false;if(k==='Sanctuary'&&p.c||enemy&&p.divine)return false;for(let x of ['Guardian','Holy Ground'].includes(k)?a.filter(x=>near(i,x)&&(k==='Holy Ground'||x===i||b[x].k==='p')):[i]){let p=b[x];if(k==='Purify'||k==='Remove Enchantment'){p.f=0;p.dispel=false;if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(k==='Remove Enchantment'){p.h=p.w=p.fort=p.v=0;delete p.divine;delete p.rebirth;delete p.exposed;delete p.override;delete p.phantom}}else{if(['Sanctuary','Guardian','Divine Shield'].includes(k))p.h=1;if(k==='Divine Shield')p.divine=p.c?'waiting':'awake';if(['Ward','Holy Ground'].includes(k))p.w=1;if(k==='Fortify')p.fort=2}}break;
 case'Silence':g.silence[1-s]=1;break;case'Chaos Storm':return storm(g);
 case'Temporal Reversal':{let v=g.prev;if(!v||b[v.i]||!b[v.j]||b[v.j].uid!==v.p.uid||b[v.j].s===s||v.p.k==='k'||b[v.j].k!==v.p.k)return false;let n=v.q?g.grave[s].findIndex(p=>p.uid===v.q.uid):-1;if(v.q&&n<0)return false;b[v.i]=b[v.j];wait(b[v.i],v.p.c,v.p.slowImmune);b[v.j]=v.q;if(n>=0)g.grave[s].splice(n,1);g.prev=null;break}
 case'Arcane Insight':if(!g.draw[s].length)return false;for(let n=0;n<2&&g.draw[s].length;n++)g.hand[s].push(g.draw[s].pop());break;
@@ -341,17 +408,27 @@ case'Spell Recall':{let n=g.discard[s].findIndex(k=>k!=='Spell Recall'&&cards.fi
 case'Spell Theft':if(!g.hand[1-s].length)return false;g.hand[s].push(g.hand[1-s].splice(Math.floor(Math.random()*g.hand[1-s].length),1)[0]);break;
 case'Echo':if(depth||!g.last||cards.find(c=>c.name===g.last)?.group===7||['Echo','Spell Recall','Spell Theft','Arcane Insight'].includes(g.last))return false;return effect(g,g.last,t,1,choice);
 default:return false}return true}
-const zero=new Set(['The Mist','Awakening','Time Warp','Time Collapse','Overclock','Raise Dead','Resurrection','Undead Legion','Army of the Fallen','Phoenix Rising','Blizzard','Apocalypse','Silence','Chaos Storm','Temporal Reversal','Arcane Insight','Spell Recall','Spell Theft']);const two=new Set(['Blink','Recall','Gust','Mind Control','Gravity Well','Transposition','Portal','Mimic']);function arity(k){if(k==='Echo')k=G.last;return zero.has(k)?0:two.has(k)?2:1}
+const zero=new Set(['The Mist','Awakening','Time Warp','Time Collapse','Overclock','Raise Dead','Resurrection','Undead Legion','Army of the Fallen','Blizzard','Apocalypse','Silence','Chaos Storm','Temporal Reversal','Arcane Insight','Spell Recall','Spell Theft']);const two=new Set(['Blink','Recall','Gust','Mind Control','Gravity Well','Transposition','Portal','Mimic']);function arity(k){if(k==='Echo')k=G.last;return zero.has(k)?0:two.has(k)?2:1}
 function spellChoice(k,t){
  if(k==='Echo')k=G.last;
  const [i,j]=t,p=G.b[i];
  const soul=k==='Soul Exchange';
  const swap=k==='Transposition'&&((p?.k==='p'&&back(j)&&!back(i))||(G.b[j]?.k==='p'&&back(i)&&!back(j)));
- if(!soul&&!swap&&(!['Blink','Gust','Recall','Mind Control','Gravity Well'].includes(k)||p?.k!=='p'||!back(j)))return null;
+ const via=p?.k==='p'&&G.portal?.squares.includes(j)?G.portal.squares.find(x=>x!==j&&!G.b[x]&&back(x)):undefined;
+ if(!soul&&!swap&&(!['Blink','Gust','Recall','Mind Control','Gravity Well'].includes(k)||p?.k!=='p'||(!back(j)&&via==null)))return null;
  const keys=soul?[...new Set(G.grave[G.s].map(z=>z.k))]:[...'qrbn'];
- return {soul,square:soul||swap&&G.b[j]?.k==='p'&&back(i)?i:j,keys,options:keys.filter(key=>trial(k,t,true,key))}
+ return {soul,square:soul||swap&&G.b[j]?.k==='p'&&back(i)?i:(via??j),keys,options:keys.filter(key=>trial(k,t,true,key))}
 }
-function trial(k,t,preview=false,choice){if(Mist.active(G)&&t.some(i=>Mist.hidden(G,i,G.s)))return null;let g=clone(preview?{...G,history:[],reps:{}}:G);if(!effect(g,k,t,0,choice)||!validArmy(g.b)||check(g.b,g.s))return null;return g}
+function trial(k,t,preview=false,choice){if(Mist.active(G)&&t.some(i=>Mist.hidden(G,i,G.s)))return null;let g=clone(preview?{...G,history:[],reps:{}}:G);if(!effect(g,k,t,0,choice))return null;
+ if(g.portal&&k!=='Portal')for(const at of g.portal.squares){
+  const p=g.b[at],exit=g.portal.squares.find(x=>x!==at);
+  if(!p||p.wall||g.b[exit]||p.uid===G.b[at]?.uid||!G.b.some(z=>z?.uid===p.uid))continue;
+  if(p.k==='p'&&back(exit)){const options=promotions(g.b,p);if(!options.length||choice&&!options.includes(choice))return null;p.k=choice||options[0]}
+  g.b[exit]=p;g.b[at]=null;wait(p,0);g.prev=null;g.step={at:exit,side:p.s};
+  if(check(g.b,p.s))return null;
+  break
+ }
+ if(!validArmy(g.b)||check(g.b,g.s))return null;return g}
 function spellTone(k){
  if(!paritySound)return;
  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume().then(()=>{if(paritySound)SpellAudio.play(ctx,k)}).catch(error=>console.warn('Spell audio resume unavailable',error));else SpellAudio.play(ctx,k)}catch(error){console.warn('Spell audio unavailable',k,error)}
@@ -377,6 +454,14 @@ async function counterPrompt(actor,pending,t){const points=SpellFX.hidden.has(pe
 function choosePiece(title,explain,keys,options){
  return gameChoice(title,explain,[...keys.map(k=>[pieceNames[k]+(options.includes(k)?'':' · unavailable'),k,!options.includes(k)]),['Cancel',null]])
 }
+async function finishChoices(){
+ for(let d;(d=decision());){
+  paint();const opts=decisionOptions(d),bot=G.ai&&d.respond===G.aiSide;
+  const option=bot?opts[0]:await gameChoice((d.respond?'Black':'White')+(d.kind==='storm'?' · Chaos Storm':' · Portal'),d.kind==='storm'?'Choose a pawn and its promotion. Queens first.':'Optional free step to an empty square.',opts.map(o=>[o.label,o]));
+  if(!option)continue;
+  chooseDecision(option.i,option.k);paint();checkpointChaos()
+ }
+}
 async function cast(k,t){
  const menu=spellChoice(k,t);
  let choice;
@@ -385,7 +470,12 @@ async function cast(k,t){
    'Sacrifice '+histPiece(G.b[t[0]])+' at '+histSquare(t[0])+'. Your chosen piece returns here with a count of two.':'Choose a piece for '+histSquare(menu.square)+'.',menu.keys,menu.options);
   if(!choice){targets=[];paint();return false}
  }
- let before=clone(G.b),resolved=k==='Echo'?G.last:k,previous=G.prev;let g=trial(k,t,false,choice);if(!g){G.log='Invalid spell target or king would be in check.';targets=[];paint();return false}await fxArrow(SpellFX.hidden.has(resolved)?resolved:k,t);let s=G.s;G.hand[s].splice(G.hand[s].indexOf(k),1);G.discard[s].push(k);let n=0,x=1-s;while(G.hand[x].includes('Counterspell')){let yes=G.ai&&x===(G.aiSide??1)?Math.random()<VariantAI.profile(G.difficulty).patience:await counterPrompt(x,n?'Counterspell':resolved,t);if(!yes)break;G.hand[x].splice(G.hand[x].indexOf('Counterspell'),1);G.discard[x].push('Counterspell');n++;x=1-x;
+ let before=clone(G.b),resolved=k==='Echo'?G.last:k,previous=G.prev;let g=trial(k,t,false,choice);if(!g){G.log='Invalid spell target or king would be in check.';targets=[];paint();return false}const secret=SpellFX.hidden.has(resolved),pts=secret||Mist.active(G)?[]:resolved==='Meteor'?[t[0]-1,t[0],t[0]+1]:[...new Set([...t,...histDiff(before,g.b).map(d=>d.i)])];
+ const action={kind:'cast',spell:secret?null:k,who:G.s,targets:pts,board:chaosFrame()};
+ Cinema.record(action);await Cinema.show(action.spell,pts,G.s);
+ if(!secret)await fxArrow(k,t);let s=G.s;G.hand[s].splice(G.hand[s].indexOf(k),1);G.discard[s].push(k);let n=0,x=1-s;while(G.hand[x].includes('Counterspell')){let yes=G.ai&&x===(G.aiSide??1)?Math.random()<VariantAI.profile(G.difficulty).patience:await counterPrompt(x,n?'Counterspell':resolved,t);if(!yes)break;G.hand[x].splice(G.hand[x].indexOf('Counterspell'),1);G.discard[x].push('Counterspell');n++;x=1-x;
+ const against=n>1?'Counterspell':action.spell||'Concealed spell';
+ Cinema.record({...action,who:1-x,spell:'Counterspell',against});await Cinema.show('Counterspell',pts,1-x,null,against);
  await counterVisual(1-x,SpellFX.hidden.has(resolved)||!t.length||Mist.hidden(G,t[0],G.ai?1-(G.aiSide??1):G.s)?-1:t[0],n);
 }if(!(n%2)){// preserve counter consumption while applying board and card effects
 let h=G.hand,d=G.discard;let old=G;G=g;G.hand=h;G.discard=d;if(k==='Arcane Insight'){G.draw[s]=old.draw[s];draw(s,2)}if(k==='Spell Recall'){let i=d[s].findIndex(x=>x!=='Spell Recall'&&cards.find(c=>c.name===x)?.group!==7);if(i>=0)h[s].push(d[s].splice(i,1)[0])}if(k==='Spell Theft'&&h[1-s].length)h[s].push(h[1-s].splice(Math.floor(Math.random()*h[1-s].length),1)[0]);
@@ -393,8 +483,11 @@ if(k==="The Mist")G.mistUntil=Date.now()+Mist.duration;G.last=k;processReturns(G
  LastSpell.settle(s,1-s,concealed?null:k,n);
  histAdd('spell',concealed?'Concealed spell'+(n%2?' — countered':' — cast'):k+(n%2?' — countered':' — resolved')+(squares.length?' · '+squares.map(histSquare).join(', '):'')+(diff.length?' · '+diff.map(d=>d.desc).join('; '):''),concealed?[]:squares,s);if(n)histAdd('reaction',n+' Counterspell reaction'+(n===1?'':'s')+' — '+(n%2?'spell canceled':'spell resolved'),[],1-s);G.used=true;G.log=(n?n+' counter(s) · ':'')+(n%2?'Spell countered':concealed?'Concealed spell cast':k+' cast');
  if(!(n%2)&&resolved==='Slow'&&!before[t[0]]?.w&&!before[t[0]]?.divine&&G.b[t[0]]?.slowImmune)G.slowOffer={owner:1-s,index:t[0]};
+ Cinema.record({...action,kind:'resolve',board:chaosFrame(),canceled:!!(n%2)});
  spell=null;targets=[];paint();checkpointChaos();
  if(!(n%2)){
+   if(resolved==='Meteor')Cinema.meteor(pts.slice(0,3));
+   if(secret)return true;
    if(resolved==="The Mist"){Mist.sound();return true;}const plan=SpellFX.plan(resolved,t,before,G.b,s,previous);
    if(k==='Echo'&&!concealed)illuminate('Echo',{});
    if(plan.blocked.length)illuminate('Ward',{points:plan.blocked});
@@ -405,7 +498,7 @@ if(k==="The Mist")G.mistUntil=Date.now()+Mist.duration;G.last=k;processReturns(G
    }
    if(['Meteor','Black Hole','Apocalypse'].includes(resolved))revealCapture(before,G.b);
  }
- if(G.slowOffer)await resumeOffer();
+ await finishChoices();if(G.slowOffer)await resumeOffer();
  return true}
 
 async function resumeOffer(){
@@ -421,14 +514,14 @@ async function resolveSlowHaste(owner,slowedIndex){
  if(G.ai&&owner===(G.aiSide??1)){
    target=candidates.slice().sort((a,b)=>val[G.b[b].k]-val[G.b[a].k])[0];
  }else{
-   const choices=candidates.map(i=>['Use Haste on '+label(i),i]);choices.push(['Decline — lose the Haste offer',-1]);
+   const choices=candidates.map(i=>['Use Haste on '+label(i),i]);choices.push(['Keep Haste',-1]);
    const wasRevealed=G.hidden;G.hidden=true;paint();
-   target=await gameChoice((owner?'Black':'White')+' · Free Haste','Slow added waiting turns to '+label(slowedIndex)+'. You may immediately activate a different waiting piece. This granted Haste cannot be saved.',choices,'Haste',candidates);
+   target=await gameChoice((owner?'Black':'White')+' · Free Haste','Slow added waiting turns to '+label(slowedIndex)+'. You may immediately activate a different waiting piece. Or keep Haste in your hand for later. The slowed piece is immune.',choices,'Haste',candidates);
    if(!G.ai&&!wasRevealed)await gameChoice('Pass back to '+(G.s?'Black':'White'),'Continue the casting player’s turn.',[['Continue',true]]);
    G.hidden=wasRevealed;
  }
  delete G.slowOffer;
- if(!Number.isInteger(target)||target<0){histAdd('reaction',(owner?'Black':'White')+' declined granted Haste',[],owner);G.log='Granted Haste declined.';paint();checkpointChaos();return}
+ if(!Number.isInteger(target)||target<0){G.hand[owner].push('Haste');histAdd('reaction',(owner?'Black':'White')+' kept Haste',[],owner);G.log='Haste added to hand.';paint();checkpointChaos();return}
  const p=G.b[target];if(!p||p.s!==owner||!p.c||p.slowImmune){G.log='Granted Haste target is no longer eligible.';paint();return}
  wait(p,0);G.discard[owner].push('Haste');histAdd('reaction',(owner?'Black':'White')+' used granted Haste on '+label(target),[target],owner);G.log='Granted Haste activated '+label(target)+'.';paint();checkpointChaos();
 }
@@ -497,7 +590,8 @@ async function resolveReturns(){
   paint()
  }finally{decidingReturn=false}
 }
-function paint(){
+function chaosFrame(){return G.b.map(p=>Mist.active(G)?'?':!p?'.':p.wall?'#':(p.s?p.k:p.k.toUpperCase())+displayedChaosCountdown(p))}
+function paint(){queueMicrotask(()=>{if(G)Cinema.update({view:G.ai?1-G.aiSide:G.s,active:G.s,turn:G.turn[0]+G.turn[1],checked:check(G.b,G.s),board:chaosFrame(),counts:G.draw.map(z=>z.length),done:G.done})});
  if(!G.slowOffer&&returnQuestion()&&!decidingReturn&&!G.done)queueMicrotask(resolveReturns);
  $('cancelspell').textContent=G.extra&&selected<0?'Skip bonus move':'Cancel selection';
  
@@ -505,14 +599,17 @@ function paint(){
  LastSpell.show(G.ai?(G.aiSide??1):1-G.s,name=>{const i=cards.findIndex(c=>c.name===name);return details(cards[i],i)});
  let s=G.s,ai=G.ai&&s===(G.aiSide??1); $('turnlabel').textContent=(s?'Black':'White')+(ai?' AI · Level '+(G.difficulty??5):'')+' · Turn '+G.turn[s]+(check(G.b,s)?' · CHECK':'');$('glog').textContent=G.extra?(G.extra.kind==='spirit'?'Vengeful Spirit · Move a different non-king now or skip.':'Overclock · Move the same piece again or skip.'):Mist.active(G)&&G.ai&&G.s===(G.aiSide??1)?(s?'Black':'White')+' AI turn — mist active':G.log;$('liveboard').replaceChildren();let order=Array.from({length:64},(_,i)=>(G.ai?1-(G.aiSide??1):s)===1?63-i:i);let ms=selectableMoves(G),allowed=spellSquares(spell,targets);for(let i of order){let p=Mist.active(G)&&((!G.ai&&G.hidden)||Mist.hidden(G,i,G.ai?1-(G.aiSide??1):s))?null:G.b[i],e=el('button','',$('liveboard'));e.dataset.square=i;if(p&&!p.wall){bindPieceHold(e,i);e.setAttribute('aria-label',histPiece(p)+' '+histSquare(i)+'; hold to inspect')}e.className='sq '+((i%8+(i>>3))%2?'dark':'');let j=order.indexOf(i);if(j%8===0||j>=56){let coord=el('span',(j%8===0?8-(i>>3):'')+(j>=56?' '+'abcdefgh'[i%8]:''),e);coord.className='coord'}if(p){if(p.wall){let mark=el('span',({'Firewall':'♨','Dimensional Rift':'◈','Mirror Image':'▧'})[p.appearance]||'▧',e);mark.style.color=Grimoire.scenes[p.appearance]?.color||'#fff';e.title=(p.appearance||'Blocker')+' · '+p.life+' half-turns'}else{let q=el('span','',e);q.className='piece';q.innerHTML=pieceArt(p.s?p.k.toLowerCase():p.k.toUpperCase());if(p.k==='k'&&check(G.b,p.s))e.classList.add('check');if(p.c||p.f||p.h||p.slowImmune){let z=el('span','',e);z.className='rune';z.style.setProperty('--r',p.f?'#8cd4ed':p.h?'#75bca4':p.dispel?'#d38bdf':p.c>=2?'#9958e5':'#328dcc');if(p.dispel)z.style.borderStyle='dashed';let count=el('span',p.c?displayedChaosCountdown(p):p.f?'❄':p.h?'S':displayedChaosCountdown(p),z);count.className='count';if(p.slowImmune)count.title='Slow — immune to Haste until active'}}}if(!Mist.hidden(G,i,G.ai?1-(G.aiSide??1):s)&&G.portal?.squares.includes(i))e.classList.add('gateSquare');
 if(p?.c&&(p.f||p.h)){const mark=el('span',(p.f?'❄':'')+(p.h?'⬡':''),e);mark.className='statusGlyph'}if(p?.temp){const status=el('span',p.temp.s!==p.s?'◉':'◇',e);status.className='temporaryMagic';status.title=p.temp.s!==p.s?'Possession':'Polymorph'}
-if(allowed.includes(i))e.classList.add('spellTarget');if(i===selected||targets.includes(i))e.classList.add('chosen');if(!spell&&ms.some(m=>m[0]===selected&&m[1]===i)){e.classList.add('legal');e.setAttribute('aria-label',histSquare(i)+' — legal '+(p?'capture':'move'));}e.onclick=async()=>{if(fxBusy||ai||G.hidden||G.done)return;fxBusy=true;try{if(spell){if(!allowed.includes(i))return;targets.push(i);if(targets.length>=arity(spell))await cast(spell,targets);else paint();return}if((!G.moved||G.extra)&&ms.some(m=>m[0]===selected&&m[1]===i)){
+if(allowed.includes(i))e.classList.add('spellTarget');if(i===selected||targets.includes(i))e.classList.add('chosen');if(!spell&&ms.some(m=>m[0]===selected&&m[1]===i)){e.classList.add('legal');e.setAttribute('aria-label',histSquare(i)+' — legal '+(p?'capture':'move'));}if(spell==='Meteor'&&allowed.includes(i)){
+ e.onpointerenter=e.onfocus=e.onpointerdown=()=>Cinema.preview(i);e.onpointerleave=e.onblur=()=>Cinema.preview()
+}
+e.onclick=async()=>{if(fxBusy||ai||G.hidden||G.done)return;if(!spell&&p?.s===s&&p.k!=='k'&&check(G.b,s))Cinema.toast(Cinema.warning,4200);fxBusy=true;try{if(spell){if(!allowed.includes(i))return;targets.push(i);if(targets.length>=arity(spell))await cast(spell,targets);else paint();return}if((!G.moved||G.extra)&&ms.some(m=>m[0]===selected&&m[1]===i)){
  const moves=ms.filter(m=>m[0]===selected&&m[1]===i);
  let promotion;
  if(moves[0][2]){
   promotion=await choosePiece('Pawn promotion','Choose a piece for this pawn.',[...'qrbn'],moves.map(m=>m[2]));
   if(!promotion)return
  }
- await move(selected,i,promotion);
+ await move(selected,i,promotion);await finishChoices();
  paint();checkpointChaos()}else{selected=selected===i?-1:(p&&!p.wall&&p.s===s&&ms.some(m=>m[0]===i)?i:-1);paint()}}finally{fxBusy=false;}}} Mist.paint(G,order);historyPaint();$('hand').replaceChildren();$('top').replaceChildren();let view=G.ai?1-(G.aiSide??1):s;for(let side of [0,1]){let bottom=side===view,zone=$(bottom?'hand':'top');$(bottom?'bottomLabel':'topLabel').textContent=(side?'Black':'White')+' · Deck '+G.draw[side].length+' · Discard '+G.discard[side].length+' · Hand '+G.hand[side].length+(returnIcons(side)?' · Awaiting '+returnIcons(side):'');if(!bottom||G.hidden){G.hand[side].forEach(()=>{let back=el('div','✧',zone);back.className='back';if(bottom&&!G.done){back.onclick=()=>{G.hidden=false;paint()}}})}}$('reveal').hidden=!G.hidden||ai;$('endturn').disabled=ai||G.hidden||G.done;$('cancelspell').hidden=!spell&&selected<0&&!G.extra;if(!G.hidden&&!G.done)G.hand[view].forEach((k,n)=>{let i=cards.findIndex(c=>c.name===k),c=cards[i],e=el('div','',$('hand'));e.className='card'+(spell===k&&spellIndex===n?' sel':'');e.style.setProperty('--c',colors[c.group]);CardLens.bind(e,details(c,i));let name=el('span',k,e);name.className='cardname';let image=el('div','',e);image.style.cssText='display:contents';image.innerHTML=art(c,i);let type=el('span',c.school,e);type.className='cardtype';const why=ai?'Opponent’s turn':k==='Counterspell'?'Reaction only':G.used?'Spell already used':G.silence[s]?'Silenced':G.extra?'Finish the bonus move first':gravityLocked(k)?'Unlocks on your third turn':locked(k)?'Unlocks on turn six':k==='Overclock'&&G.moved?'Before moving only':'';
 PlayingHand.bind(e,details(c,i),arity(k),why,()=>chooseHandSpell(n,k))});HandFan.refresh($('hand'));if(G.done)$('endturn').disabled=true;if(G.b.filter(p=>p&&!p.wall).every(p=>p.k==='k')&&!G.ban.length){G.done=true;$('glog').textContent='Draw — only kings remain.';$('endturn').disabled=true;checkpointChaos(true)}}
 function chaosEvaluate(b,actor,viewer=actor){
@@ -534,7 +631,7 @@ function chaosSpellPreview(k,t,actor){
  // hidden ward/fortify/vengeance/phoenix effects are removed from strategic previews.
  const g=clone({...G,history:[],reps:{}});
  const o=1-actor,visible=Mist.active(G)?Mist.visible(G,actor):null;g.hand[o]=g.hand[o].map(()=>'?');g.draw=g.draw.map(a=>a.map(()=>'?'));g.phoenix[o]=0;
- for(let i=0;i<64;i++){let p=g.b[i];if(!p||p.wall)continue;if(visible&&!visible.has(i)){g.b[i]=null;continue}if(p.s===o){p.w=p.fort=p.v=0;delete p.phantom;delete p.override}}
+ for(let i=0;i<64;i++){let p=g.b[i];if(!p||p.wall)continue;if(visible&&!visible.has(i)){g.b[i]=null;continue}if(p.s===o){p.w=p.fort=p.v=0;if(!p.exposed)delete p.rebirth;delete p.phantom;delete p.override}}
  if(!effect(g,k,t))return null;
  return g;
 }
@@ -582,10 +679,10 @@ async function aiTurn(){
   }
   if(G.done)return;
   ms=bonusMoves(G);
-  if(!G.moved&&ms.length){let m=VariantAI.choose(chaosStrategy,G.b,actor,ms,G.difficulty);await move(...m)}
+  while(!G.moved&&ms.length){let m=VariantAI.choose(chaosStrategy,G.b,actor,ms,G.difficulty);await move(...m);await finishChoices();ms=bonusMoves(G)}
   while(G.extra){
    const more=bonusMoves(G);if(!more.length){G.extra=null;break}
-   await move(...VariantAI.choose(chaosStrategy,G.b,actor,more,G.difficulty))
+   await move(...VariantAI.choose(chaosStrategy,G.b,actor,more,G.difficulty));await finishChoices()
   }
   while(G.hand[actor].filter(k=>!locked(k)).length>8){let i=G.hand[actor].findIndex(k=>!locked(k)&&k!=='Counterspell');if(i<0)i=G.hand[actor].findIndex(k=>!locked(k));G.discard[actor].push(G.hand[actor].splice(i,1)[0])}
   // If a legal escape remains, use it rather than leaving the AI stranded.
@@ -725,7 +822,7 @@ $('parityRules').onclick=$('workshopRules').onclick=()=>{
  $('chaosGuide').showModal();$('chaosBody').scrollTop=0;
 };
 $('chaosGuideClose').onclick=()=>$('chaosGuide').close();
-$('parityUpdates').onclick=()=>parityInfo('Chaos v0.5.22 · Release 0.10.0','Choose promotions on either back row. New army limits, waiting returns, four-count magic, revised spells and updated previews. Open Display for board size, contrast and focus mode.');
+$('parityUpdates').onclick=()=>parityInfo('Chaos v0.5.23 · Release 0.11.0','Replay turns in Match History. New card animations, turn alerts, faster countdowns, and revised Slow, Meteor, Phoenix Rising, Chaos Storm and Portal rules and updated previews. Open Display for board size, contrast and focus mode.');
 $('parityController').onclick=()=>{parityInfo('Controller options','D-pad or stick: navigate board. A/Cross: select. B/Circle: cancel. X/Square: inspect piece. Y/Triangle: inspect card. LB/RB: select card. Menu: end turn.');let b=$('parityBody');btn('Vibration: '+(vibration?'on':'off'),b,()=>{vibration=vibration?0:1;$('parityDialog').close();$('parityController').click()})};
 function padTick(){let p=Array.from(navigator.getGamepads?.()||[]).find(Boolean);if(p&&$('reactionDialog').open){let a=p.buttons.map(b=>b.pressed),bs=Array.from($('reactionChoices').querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(a[14]&&!padPrev[14])bs[(i+bs.length-1)%bs.length]?.focus();if(a[15]&&!padPrev[15])bs[(i+1)%bs.length]?.focus();if(a[0]&&!padPrev[0])(bs.includes(document.activeElement)?document.activeElement:bs[0])?.click();if(a[1]&&!padPrev[1])bs.slice(-1)[0]?.click();padPrev=a;requestAnimationFrame(padTick);return;}if(p&&G&&!fxBusy&&!G.done&&!document.querySelector('dialog[open]')&&!(G.ai&&G.s===(G.aiSide??1))){let a=p.buttons.map(b=>b.pressed);a[12]=a[12]||p.axes[1]<-.6;a[13]=a[13]||p.axes[1]>.6;a[14]=a[14]||p.axes[0]<-.6;a[15]=a[15]||p.axes[0]>.6;let hit=i=>a[i]&&!padPrev[i],d=(G.ai?1-(G.aiSide??1):G.s)===1?-1:1;if(hit(12))padCursor=Math.max(0,Math.min(63,padCursor-8*d));if(hit(13))padCursor=Math.max(0,Math.min(63,padCursor+8*d));if(hit(14))padCursor=Math.max(0,Math.min(63,padCursor-d));if(hit(15))padCursor=Math.max(0,Math.min(63,padCursor+d));let e=$('liveboard').querySelector('[data-square="'+padCursor+'"]');document.querySelectorAll('.padFocus').forEach(q=>q.classList.remove('padFocus'));e?.classList.add('padFocus');let cs=[...$('hand').querySelectorAll('.card')];if(cs.length&&(hit(4)||hit(5))){padCard=(padCard+(hit(5)?1:-1)+cs.length)%cs.length;cs[padCard]?.classList.add('padFocus');CardLens.show(cs[padCard])}if(cs[padCard])cs[padCard].classList.add('padFocus');if(hit(0)){if(G.hidden)$('reveal').click();else if(padCard>=0){cs[padCard]?.click();if(!spell||arity(spell)){PlayingHand.hide();padCard=-1}}else e?.click()}if(hit(1)){CardLens.hide();$('cancelspell').click();padCard=-1}if(hit(2))inspectPiece(padCursor);if(hit(3)&&!G.hidden&&cs[padCard]){let k=G.hand[G.s][padCard],i=cards.findIndex(c=>c.name===k);if(i>=0)inspect(cards[i],i)}if(hit(9))$('endturn').click();padPrev=a}else padPrev=[];requestAnimationFrame(padTick)}requestAnimationFrame(padTick);
 

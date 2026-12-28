@@ -2,8 +2,15 @@
 'use strict';
 const el=id=>document.getElementById(id),display=(id,t)=>el(id).textContent=t,who=x=>x?'Black':'White';
 const prompt=el('prompt');
+if(location.hash.startsWith('#decks=')){
+ try{
+  const incoming=JSON.parse(decodeURIComponent(location.hash.slice(7))).slice(0,5);
+  if(incoming.every(d=>typeof d.name==='string'&&d.deck&&typeof d.deck==='object'))sessionStorage.setItem('sc.imports',JSON.stringify(incoming))
+ }catch{}
+ history.replaceState(null,'',location.pathname)
+}
 let code=location.hash.slice(1).toUpperCase(),seat='',rev=-1,state,mode,lastEvent=0;
-let busy=false,sel=-1,spell=-1,chosen=[],allowed=[],errorTimer;
+let paired=false,presenting=false,queue=Promise.resolve(),busy=false,sel=-1,spell=-1,chosen=[],allowed=[],errorTimer;
 const fail=err=>{
  display('error',err.message);el('error').hidden=false;clearTimeout(errorTimer);
  errorTimer=setTimeout(()=>el('error').hidden=true,4500)
@@ -75,6 +82,11 @@ async function openGame(){
   link.onmessage=e=>{
    if(ws!==link)return;
    const data=JSON.parse(e.data);
+   if('presence' in data){
+    paired=data.presence;
+    if(state&&!state.result)status(paired?'':'Paused · Waiting for your opponent to reconnect. ');
+    return
+   }
    const job=pending.get(data.id);
    if(job){
     clearTimeout(job.timer);pending.delete(data.id);
@@ -110,6 +122,10 @@ function ask(title,text,items){
 prompt.oncancel=e=>{if(state?.pending?.respond)e.preventDefault()};
 function clear(){PlayingHand.hide();sel=spell=-1;chosen=[];allowed=[]}
 function receive(data){
+ queue=queue.then(()=>applyView(data)).catch(e=>{console.error(e);fail(e);presenting=false});
+ return queue
+}
+async function applyView(data){
  if(data.unchanged||data.rev<=rev)return;
  const first=!state;
  rev=data.rev;mode=data.mode;state=data.state;
@@ -117,27 +133,31 @@ function receive(data){
  if(!state)return waiting();
  el('again').hidden=!state.result;el('end').hidden=!!state.result;el('cancelspell').hidden=!!state.result;
  el('lobby').hidden=true;el('match').hidden=false;
- clear();prompt.close();paint();
+ clear();prompt.close();
+ if(first){if(SCGameEnvironment.id!==SCEnvironmentRotation.ids[data.scene])SCGameEnvironment.rotate(data.scene??0);paint();if(sockets&&!paired)status('Paused · Waiting for your opponent to reconnect. ')}
+ presenting=true;
+ if(data.barrier&&!data.barrier.done&&first)lastEvent=data.barrier.from;
  for(const evt of state.events){
   if(evt.id<=lastEvent)continue;
-  lastEvent=evt.id;if(first)continue;
-  const dest=evt.targets.map(i=>el('sq'+i));
-  if(evt.kind==='move'){
-   SCWizards.move(evt.who,...dest);
-   if(evt.capture)SCWizards.react(1-evt.who,'capture')
-  }else if(evt.spell&&!evt.canceled){
-   if(mode==='arcane'&&evt.spell==='Awakening'&&evt.targets.length)drawAwakening(el('liveboard'),evt.targets,i=>el('sq'+i));
-   const item=cards.find(c=>c.name===evt.spell);
-   SCWizards.cast(evt.who,dest.length?dest:[el('liveboard')],Grimoire.scenes[evt.spell].color,item?.school)
-  }
+  lastEvent=evt.id;
+  if(first&&(!data.barrier||data.barrier.done||evt.id<=data.barrier.from))continue;
+  try{await Cinema.play(evt)}catch(err){console.warn('Presentation',err)}
  }
+ paint();
+ if(data.barrier){
+  if(!data.barrier.done)action({type:'ready'}).then(receive).catch(()=>reopen());
+  return
+ }
+ presenting=false;
  if(state.result.includes('wins')){
   const w=state.result.startsWith('White')?0:1;
   SCWizards.react(w,'victory');SCWizards.react(1-w,'defeat')
  }else if(state.checked)SCWizards.react(state.active,'check');
  if(state.pending?.respond){
   const p=state.pending;
-  if(p.kind==='return'){
+  if(p.options){
+   ask(p.kind==='step'?'Portal · Free step':'Chaos Storm · Promotion',p.kind==='step'?'Choose an empty adjacent square or stay here.':'Choose a pawn and piece. Queens first.',p.options.map(o=>[o.label,()=>send('decision',{target:o.i,promote:o.k})]))
+  }else if(p.kind==='return'){
    ask('Return '+p.spell+'?', 'You have reached the limit for this piece. Wait for an opening or give it up permanently.',[['Await return',()=>send('awaitReturn')],['Decline permanently',()=>send('declineReturn')]])
   }else if(p.kind==='slow-haste'){
    const names={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen'};
@@ -145,14 +165,16 @@ function receive(data){
     const piece=state.board[i]?.p?.toLowerCase()||'piece';
     return ['Use Haste on '+names[piece]+' at '+square(i),()=>send('haste',{target:i})]
    });
-   choices.push(['Decline — lose the Haste offer',()=>send('pass')]);
-   ask('Slow — Haste compensation','Choose a different waiting piece to activate now. The slowed piece cannot receive this Haste. If you decline, the offer disappears.',choices)
+   choices.push(['Keep Haste',()=>send('pass')]);
+   ask('Slow — Haste compensation','Choose a different waiting piece to activate now. The slowed piece cannot receive this Haste. Or keep Haste in your hand for later.',choices)
   }else ask('Counter '+p.spell+'?',p.targets.length?'Target '+p.targets.map(square).join(', '):'You can play Counterspell now.',
    [['Counterspell',()=>send('counter')],['Pass',()=>send('pass')]])
  }
 }
 async function send(type,args={}){
- if(busy||!connected)return;busy=true;
+ if(busy||presenting||!connected)return;
+ if(sockets&&!paired&&type!=='resign')return fail(Error('Paused until your opponent reconnects.'));
+ busy=true;
  try{
   const data=await action({type,...args});
   if(data.menu){
@@ -171,13 +193,14 @@ async function send(type,args={}){
 function square(i){return 'abcdefgh'[i%8]+(8-(i>>3))}
 const pieceNames={q:'Queen',r:'Rook',n:'Knight',b:'Bishop',p:'Pawn'};
 function tap(i){
- if(busy||state.side!==state.active||state.pending||state.result)return;
+ if(presenting||busy||state.side!==state.active||state.pending||state.result)return;
  PlayingHand.hide();
  if(spell>=0){
   if(!state.hand[spell].arity||!allowed.includes(i))return;
   chosen.push(i);
   return send(chosen.length===state.hand[spell].arity?'cast':'targets',{index:spell,targets:chosen})
  }
+ if(state.checked&&state.board[i]?.p&&state.board[i].p.toLowerCase()!=='k'&&((state.board[i].p===state.board[i].p.toUpperCase())===(state.side===0)))Cinema.toast(Cinema.warning,4200);
  const moves=state.moves.filter(m=>m[0]===sel&&m[1]===i);
  if(moves.length){
   const play=m=>send('move',{from:m[0],to:m[1],promote:m[2]});
@@ -188,7 +211,7 @@ function tap(i){
  sel=state.moves.some(m=>m[0]===i)&&i!==sel?i:-1;paint()
 }
 function select(i){
- if(busy)return;
+ if(busy||presenting)return;
  const count=state.hand[i].arity;
  if(spell===i&&!count)return send('cast',{index:i,targets:[]});
  clear();spell=i;
@@ -223,6 +246,10 @@ function paint(){
   if(i===sel||chosen.includes(i)||s.pending?.targets.includes(i))b.classList.add('chosen');
   if(allowed.includes(i))b.classList.add('spellTarget');
   if(sel!==-1&&s.moves.some(m=>m[0]===sel&&m[1]===i))b.classList.add('legal');
+  if(s.gates?.includes(i))b.classList.add('gateSquare');
+  if(allowed.includes(i)&&s.hand[spell]?.info.name==='Meteor'){
+   b.onpointerenter=b.onpointerdown=b.onfocus=()=>Cinema.preview(i);b.onpointerleave=b.onblur=()=>Cinema.preview()
+  }
   b.onclick=()=>tap(i);board.append(b)
  }
  const hand=el('hand');hand.replaceChildren();
@@ -232,10 +259,11 @@ function paint(){
   b.textContent=info.name;b.insertAdjacentHTML('beforeend',Grimoire.art(info.name));hand.append(b);
   PlayingHand.bind(b,info,arity,our?why:'Wait for your turn.',()=>select(i))
  });
- HandFan.refresh(hand);SCWizards.orient(x);
+ HandFan.refresh(hand);
+ Cinema.update({active:s.active,turn:s.turn,view:x,board:s.board.map(p=>p?.fog?'?':p?.p?p.p+p.c:'.'),events:s.events,counts:s.counts.map(c=>c.deck),checked:s.checked,done:s.result,draw:s.events.findLast(e=>e.kind==='draw')?.draw});SCWizards.orient(x);
  el('end').disabled=!s.canEnd;el('resign').disabled=!!s.result;
  display('cancelspell',s.extra&&spell<0&&sel<0?'Skip extra move':'Cancel');
- const turn=s.pending?(s.pending.kind==='return'?'Waiting for return decision…':s.pending.kind==='slow-haste'?'Waiting for Haste decision…':'Waiting for Counterspell response…'):(our?'Your turn':who(s.active)+' to play')+(s.checked?' · Check':'')+(s.help?.length?' · Escape options: '+s.help.join(', '):'');
+ const turn=s.pending?(s.pending.options?'Waiting for '+(s.pending.kind==='storm'?'promotion':'Portal')+' choice…':s.pending.kind==='return'?'Waiting for return decision…':s.pending.kind==='slow-haste'?'Waiting for Haste decision…':'Waiting for Counterspell response…'):(our?'Your turn':who(s.active)+' to play')+(s.checked?' · Check':'')+(s.help?.length?' · Escape options: '+s.help.join(', '):'');
  display('notice',s.result||(spell>=0?(s.hand[spell].arity?'Choose a highlighted target':'Tap again to cast'):turn+' · '+(s.extra==='spirit'?'Vengeful Spirit · Move another non-king or skip.':s.extra?'Overclock · Move again or skip.':s.log)));
 }
 el('cancelspell').onclick=()=>{
@@ -262,7 +290,12 @@ function waiting(){
  display('welcome','Share this code or invitation link privately. White moves first.')
 }
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);display('copy','Link copied')}catch{display('welcome','Share the code below or copy your address bar.')}};
-const selection=()=>({mode:el('mode').value,theme:el('theme').value});
+el('mute').onclick=()=>display('mute',Cinema.muting()?'Sound off':'Sound on');
+const decks=JSON.parse(localStorage.getItem('summoning-chaos-decks-v1')||'[]');
+for(const [i,d] of JSON.parse(sessionStorage.getItem('sc.imports')||'[]').entries())decks.push({name:d.name,deck:d.deck,id:'import'+i});
+const selection=()=>({scene:SCEnvironmentRotation.ids.indexOf(SCGameEnvironment.id),mode:el('mode').value,theme:el('theme').value,deck:el('mode').value==='chaos'?decks.find(d=>'deck'+d.id===el('theme').value)?.deck:undefined});
+el('buildDeck').onclick=()=>{sessionStorage.setItem('sc.invite',el('code').value);el('buildDeck').href='chaos.html?multiplayer=1&new=1'+location.hash};
+
 async function enter(type){
  if(busy||seat)return;busy=true;
  try{
@@ -325,7 +358,17 @@ request({type:'hello'}).then(data=>{
  sockets=data.sockets;player=data.name;
  if(token&&!player){token='';localStorage.removeItem(authKey)}
  for(const theme of data.themes)el('theme').add(new Option(theme,theme));
- const games=[...data.games,...Object.values(JSON.parse(localStorage.getItem(guestKey)||'{}'))];
+ for(const d of decks){
+  const value='deck'+d.id;
+  el('theme').add(new Option(d.name,value));
+  const b=document.createElement('button');b.type='button';b.className='scBack';b.textContent=d.name;
+  b.onclick=e=>{e.preventDefault();el('theme').value=value;el('theme').dispatchEvent(new Event('change'))};el('deckCases').append(b)
+ }
+ el('theme').onchange=()=>[...el('deckCases').children].forEach((b,i)=>b.setAttribute('aria-pressed',String('deck'+decks[i].id===el('theme').value)));
+ if(location.search.includes('deck=1')){
+  el('mode').value='chaos';el('mode').onchange();el('theme').value='deck'+sessionStorage.getItem('sc.selected');code=code||sessionStorage.getItem('sc.invite')||''
+ }
+ el('theme').onchange();const games=[...data.games,...Object.values(JSON.parse(localStorage.getItem(guestKey)||'{}'))];
  const resume=games.find(g=>g.code===code);
  if(resume)return start({...resume,seat:resume.seat||'account'});
  for(const g of games){
@@ -333,7 +376,9 @@ request({type:'hello'}).then(data=>{
   b.textContent=(g.mode==='chaos'?'Chaos':'Arcane')+' · '+who(g.side)+' · '+(g.waiting?'Waiting':g.public?'Public':'Private')+' · '+g.code.slice(-5);
   b.onclick=()=>start({...g,seat:g.seat||'account'});el('savedGames').append(b)
  }
- el('saves').hidden=!games.length;el('options').hidden=false;el('code').value=code;
+ el('saves').hidden=!games.length;
+ el('savedGames').hidden=true;
+ const reconnect=el('saves').querySelector('h2'),btn=document.createElement('button');btn.textContent=reconnect.textContent;btn.onclick=()=>el('savedGames').hidden=!el('savedGames').hidden;reconnect.replaceWith(btn);el('options').hidden=false;el('code').value=code;
  display('identity',player||'Guest');display('account',player?'Sign out':'Sign in or register');
  display('welcome',player?'Your games are saved to this account.':'Guest games stay linked to this browser. Sign in first to play across devices.');
  toggle(false)

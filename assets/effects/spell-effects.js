@@ -123,7 +123,9 @@ const SpellFX = (()=>{
     layer.setAttribute('aria-hidden','true');
     layer.dataset.spell=secret?'Concealed':name;
     layer.style.cssText=`position:absolute;pointer-events:none;z-index:10001;left:${rect.left+scrollX}px;top:${rect.top+scrollY}px;width:${rect.width}px;height:${rect.height}px;overflow:clip;color:${color}`;
-    document.body.append(layer);
+    const movie=board.closest?.('.scMovie');
+    if(movie){layer.style.position='fixed';layer.style.left=rect.left+'px';layer.style.top=rect.top+'px'}
+    (movie||document.body).append(layer);
     const xy=i=>{
       const r=Number.isInteger(i)&&square(i)?.getBoundingClientRect();
       return r?[r.x-rect.x+r.width/2,r.y-rect.y+r.height/2]:[rect.width/2,rect.height/2];

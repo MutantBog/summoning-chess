@@ -26,12 +26,19 @@
   }
   function current(search) {
     const id = param(search, 'environment');
-    return valid(id) ? id : ids[0];
+    return valid(id) ? id : next(search);
   }
   function next(search) {
     const fallback = param(search, 'lastEnvironment');
     const last = read(key, valid) || memory || (valid(fallback) ? fallback : null);
-    const id = ids[(ids.indexOf(last) + 1) % ids.length];
+    let bag=[];
+    try{bag=JSON.parse(read(key+'.bag',Boolean)||'[]').filter(valid)}catch{}
+    if(!bag.length){
+      bag=ids.slice();
+      for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+    }
+    if(bag.at(-1)===last&&bag.length>1)bag.unshift(bag.pop());
+    const id=bag.pop();write(key+'.bag',JSON.stringify(bag));
     memory = id;
     write(key,id);
     return id;

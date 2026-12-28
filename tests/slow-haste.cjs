@@ -46,7 +46,7 @@ const fresh=()=>new Duel('chaos',['Balanced','Balanced']);
  {
   const d=fresh(),r=d.rules,g=r.snapshot();g.hand[0]=['Slow'];g.hand[1]=[];g.b[1].c=1;
   await d.act(0,{type:'cast',index:0,targets:[8]});
-  await d.act(1,{type:'pass'});assert.equal(d.pending,null);assert(!r.hand(1).includes('Haste'));assert.deepEqual(r.discard(1),[])
+  await d.act(1,{type:'pass'});assert.equal(d.pending,null);assert.deepEqual(r.hand(1),['Haste']);assert.deepEqual(r.discard(1),[])
  }
  {
   const d=fresh(),r=d.rules,g=r.snapshot();g.b[8].c=0;

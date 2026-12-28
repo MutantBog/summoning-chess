@@ -64,7 +64,10 @@ function server(filename=':memory:'){
     const g=await dir.consume(key);
     wss.handleUpgrade(req,socket,head,ws=>{
      for(const old of clients)if(old.grant.code===g.code&&g.side===old.grant.side)old.close(4001,'Opened on another device');
-     clients.add(ws);ws.grant=g;ws.on('close',()=>clients.delete(ws));ws.on('error',()=>ws.terminate());
+     clients.add(ws);ws.grant=g;const peers=()=>[...clients].filter(p=>p.readyState===1&&p.grant.code===g.code);
+     const paired=()=>peers().some(p=>p.grant.side!==g.side);
+     const presence=()=>{for(const p of peers())p.send(JSON.stringify({presence:new Set(peers().map(q=>q.grant.side)).size===2}))};
+     ws.on('close',()=>{clients.delete(ws);presence()});ws.on('error',()=>ws.terminate());
      let second=0,count=0;
      async function handle(text){
       let a;
@@ -73,11 +76,11 @@ function server(filename=':memory:'){
        if(second!==now){second=now;count=0}
        if(++count>12)return ws.close(1008);
        a=JSON.parse(text);
-       const result=await play(g,a,ws);
+       if(!['poll','ready','resign'].includes(a.type))check(paired(),'Paused until your opponent reconnects.',409);const result=await play(g,a,ws);
        ws.send(JSON.stringify({...result,id:a.id}))
       }catch(e){ws.send(JSON.stringify({...failure(e),id:a?.id}))}
      }
-     ws.on('message',handle);handle('{"type":"poll"}')
+     ws.on('message',handle);handle('{"type":"poll"}').then(presence)
     })
    }catch{socket.destroy()}
   });

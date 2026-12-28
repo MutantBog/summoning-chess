@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="game-version" content="0.10.0">
+<meta name="game-version" content="0.11.0">
 <meta name="theme-color" content="#0b0b16">
 <title>Summoning Chess</title>
 <link rel="preload" href="assets/menu/duel.webp" as="image">
@@ -39,6 +39,15 @@
           const multiplayerLink = document.getElementById('onlineMode');
           multiplayerLink.href = 'https://summoning-chess.mhvk7nghhy.workers.dev/online.html';
           multiplayerLink.hidden = false;
+          // Fragments stay out of HTTP requests. Only transfer deck names and card counts.
+          multiplayerLink.addEventListener('click',()=>{
+            try{
+              const decks=JSON.parse(localStorage.getItem('summoning-chaos-decks-v1')||'[]').slice(0,5).map(({name,deck})=>({name,deck}));
+              if(decks.length&&confirm('Make your saved decks available in the multiplayer lobby on this device?')){
+                multiplayerLink.hash='decks='+encodeURIComponent(JSON.stringify(decks))
+              }else multiplayerLink.hash=''
+            }catch{}
+          });
         }
       </script>
       <a class="mode resume" href="#" id="resumeGame" hidden><span class="mode-title">Resume last game<small class="resume-detail"></small></span></a>

@@ -24,33 +24,21 @@ function choose(search,id,storage='normal'){
 }
 const ids=Array.from(context().SCEnvironmentRotation.ids);
 assert.equal(ids.length,10);assert.equal(new Set(ids).size,10);
-for(let i=0;i<22;i++){
-  const mode=i%2?'chaosMode':'arcaneMode';
-  const href=choose('?menu=1',mode);
-  assert.equal(href,mode.replace('Mode','')+'.html?environment='+ids[i%10]+'&new=1');
-  const search=href.slice(href.indexOf('?'));
-  const game=context(search);
-  assert.equal(game.SCEnvironmentRotation.current(search),ids[i%10]);
-  assert.equal(context(search).SCEnvironmentRotation.current(search),ids[i%10]); // reload
+let previous,bag=new Set();
+for(let i=0;i<30;i++){
+ const mode=i%2?'chaosMode':'arcaneMode',href=choose('?menu=1',mode),search=href.slice(href.indexOf('?'));
+ const id=context(search).SCEnvironmentRotation.current(search);
+ assert(ids.includes(id));assert.notEqual(previous,id);assert(!bag.has(id));
+ bag.add(id);previous=id;
+ if(bag.size===10)bag.clear();
+ assert.equal(context(search).SCEnvironmentRotation.current(search),id)
 }
-console.log('PASS shared menu rotation: 22 alternating mode choices, two wraparounds, stable reload');
+assert.equal(context().SCEnvironmentRotation.setQuality('ultra'),true);
+assert.equal(context().SCEnvironmentRotation.quality(),'ultra');
+assert.equal(context().SCEnvironmentRotation.setQuality('unsafe'),false);
+assert(!choose('?lastEnvironment='+ids[8],'arcaneMode','none').includes(ids[8]));
+console.log('PASS 30 random backgrounds without repeats, stable links, graphics settings');
 {
-  const c=context('?environment=../../outside');
-  assert.equal(c.SCEnvironmentRotation.current(c.location.search),ids[0]);
-  const saved=state.get('summoning-chess.environment.last.v1');
-  assert.equal(c.SCEnvironmentRotation.current(''),ids[0]);
-  assert.equal(state.get('summoning-chess.environment.last.v1'),saved);
-  assert.equal(c.SCEnvironmentRotation.setQuality('ultra'),true);
-  assert.equal(context().SCEnvironmentRotation.quality(),'ultra');
-  assert.equal(c.SCEnvironmentRotation.setQuality('unsafe'),false);
-}
-console.log('PASS invalid/direct URL fallback, preserved cycle on direct link, shared graphics settings');
-{
-  session.clear();
-  assert.equal(choose('','arcaneMode','session'),'arcane.html?environment='+ids[0]+'&new=1');
-  assert.equal(choose('','chaosMode','session'),'chaos.html?environment='+ids[1]+'&new=1');
-  assert.equal(choose('?lastEnvironment='+ids[8],'arcaneMode','none'),'arcane.html?environment='+ids[9]+'&new=1');
-  assert.equal(choose('?lastEnvironment='+ids[9],'chaosMode','none'),'chaos.html?environment='+ids[0]+'&new=1');
   const c=context('?environment='+ids[5],'none'),events={},dest=[];
   c.SCGameEnvironment={id:ids[5]};
   c.location.replace=v=>dest.push(v);
@@ -58,7 +46,7 @@ console.log('PASS invalid/direct URL fallback, preserved cycle on direct link, s
   vm.runInContext(back,c);
   events.keydown({key:'Escape',defaultPrevented:false,repeat:false,preventDefault(){}});
   assert.deepEqual(dest,['index.html?menu=1&lastEnvironment='+ids[5]]);
-  assert.equal(choose(dest[0].split('?')[1],'chaosMode','none'),'chaos.html?environment='+ids[6]+'&new=1');
+  assert(!choose(dest[0].split('?')[1],'chaosMode','none').includes(ids[5]));
 }
 console.log('PASS storage restrictions, return URL fallback, cycle preserved without persistent storage');
 {
@@ -77,7 +65,7 @@ console.log('PASS intro guard');
  for(const f of ['arcane.html','chaos.html']){
    const html=read(f);
    assert(html.includes('assets/environments/game-environment.js'));
-   assert(html.includes('data-sc-graphics'));assert(html.includes('content="0.9.0"'));
+   assert(html.includes('data-sc-graphics'));assert(html.includes('content="0.11.0"'));
  }
 }
 console.log('PASS all 20 approved WebP hashes and both game entry points');

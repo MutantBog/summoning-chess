@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="game-version" content="0.10.0">
+<meta name="game-version" content="0.11.0">
 <title>Multiplayer · Summoning Chess</title>
 <link rel="stylesheet" href="assets/wizards/duel.css">
 <link rel="stylesheet" href="assets/cards/card-animations.css">
@@ -11,15 +11,15 @@
 <link rel="stylesheet" href="online/client.css">
 <body>
 <section id="lobby">
-<small>SUMMONING CHESS &nbsp; / &nbsp; v0.10.0</small>
+<small>SUMMONING CHESS &nbsp; / &nbsp; v0.11.0</small>
 <h1>Find a duel</h1>
 <p id="welcome">Connecting to the game server…</p>
 <div id="options" hidden>
 <div id="profile"><strong id="identity"></strong><button id="account">Sign in or register</button></div>
-<div id="saves" hidden><h2>Resume a game</h2><div id="savedGames"></div></div>
+<div id="saves" hidden><h2>Reconnect to Previous Match</h2><div id="savedGames"></div></div>
 <div id="setup">
 <label>Game <select id="mode"><option value="arcane">Arcane</option><option value="chaos">Chaos</option></select></label>
-<label id="choose" hidden>Your Chaos deck <select id="theme"></select></label>
+<label id="choose" hidden>Your Chaos deck <select id="theme"></select><div id="deckCases"></div><a id="buildDeck" href="chaos.html?multiplayer=1">Build a new deck</a></label>
 <div class="tabs"><button id="privateTab" aria-pressed="true">Private</button><button id="publicTab" aria-pressed="false">Public</button></div>
 <div id="private">
 <button class="gold" id="create">Create room as White</button>
@@ -49,7 +49,7 @@
 </form><div id="newKey" hidden><p>Save this key in your password manager. It is shown once. Anyone with it can sign in as you. There is no email reset.</p><code id="shownKey"></code><button id="copyKey">Copy key</button><button id="savedKey" class="gold">I saved my key</button></div></dialog>
 <div id="connection" hidden role="status"></div>
 <main id="match" hidden>
-<div id="tools"><a href="online.html">Save &amp; leave</a> <button data-wizards>Wizards</button> <button data-sc-graphics id="sync">Refresh</button> <button id="resign">Resign</button></div>
+<div id="tools"><a href="online.html">Save &amp; leave</a> <button data-wizards>Wizards</button> <button data-sc-graphics>Graphics</button><button id="sync">Refresh</button> <button id="mute">Sound on</button><button id="historyButton">Match History</button><button id="resign">Resign</button></div>
 <div id="topLabel"></div>
 <div id="liveboard"></div>
 <div id="bottomLabel"></div>
@@ -59,7 +59,7 @@
 </main>
 <div id="error" role="alert" hidden></div>
 <dialog id="prompt"><h2 id="question"></h2><p id="explain"></p><div id="buttons"></div></dialog>
-<script src="assets/cards/shared-art.js"></script>
+<link rel="stylesheet" href="assets/interface/cinema.css"><script src="assets/interface/cinema.js"></script><script src="assets/cards/shared-art.js"></script>
 <script src="assets/cards/temporal.js"></script>
 <script src="assets/cards/spatial.js"></script>
 <script src="assets/cards/necromancy.js"></script>
@@ -76,5 +76,8 @@
 <script src="assets/interface/playing-hand.js?v=080"></script><link rel="stylesheet" href="assets/interface/display.css"><script src="assets/interface/display.js"></script>
 <script src="assets/wizards/figures.js?v=080"></script>
 <script src="assets/wizards/duel.js?v=080"></script>
-<script src="assets/interface/awakening.js"></script><script src="online/client.js"></script>
+<script src="assets/interface/awakening.js"></script><link rel="stylesheet" href="assets/environments/game-environment.css">
+<script src="assets/environments/environment-config.js"></script><script src="assets/environments/rotation.js"></script><script src="assets/environments/environment-engine.js"></script><script src="assets/environments/game-environment.js"></script>
+<script src="assets/effects/spell-effects.js"></script><script src="assets/audio/spell-sounds.js"></script>
+<script src="online/client.js"></script>
 </body></html>

@@ -18,14 +18,14 @@ const ChaosDemo=(()=>{
    case 'double':prepare(36,'R');relocate(36,38);links.splice(0,1,[36,37],[37,38]);break;
    case 'swap':{const [i,j]=points;prepare(i,'N');prepare(j,'R');patch(i,'R');patch(j,'N');links.push([i,j],[j,i]);break}
    case 'shuffle':{points.forEach((i,n)=>{const j=[60,36,4,45,27,18][n];patch(j,before[i]);links.push([i,j])});break}
-   case 'vanish':case 'meteor':patch(points.slice(-1)[0],null);break;
+   case 'meteor':prepare(17,'B');prepare(19,'q');patch(17,null);patch(18,null);break;case 'vanish':patch(points.slice(-1)[0],null);break;
    case 'blackhole':case 'apocalypse':area.push(...points);points.forEach(i=>{if(before[i]&&before[i].toLowerCase()!=='k')patch(i,null)});break;
    case 'raise':points.forEach(i=>{clear(i);patch(i,name==='Resurrection'?'R':'P')});break;
    case 'transform':prepare(27,'r');patch(27,'p');break;
    case 'ascend':prepare(36,'P');patch(36,'N');break;
    case 'possess':prepare(18,'p');patch(18,'P');break;
    case 'exchange':prepare(36,'P');patch(36,'Q');break;
-   case 'phoenix':clear(52);patch(36,null);patch(52,'N');links.push([36,52]);break;
+   case 'phoenix':prepare(19,'b');patch(19,null);links.push([19,36]);break;
    case 'mirror':clear(37);break;
    case 'fire':case 'rift':case 'portal':points.forEach(clear);if(mode==='portal')links.push(points);break;
    case 'chain':points.forEach(i=>prepare(i,before[i]||'p'));points.slice(1).forEach((j,n)=>links.push([points[n],j]));break;
@@ -54,6 +54,8 @@ const ChaosDemo=(()=>{
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const commit=()=>{
    if(token!==epoch)return;restore(fixture.after);mark(1);
+   if(c.name==='Meteor')Cinema.meteor([17,18,19],i=>squares[i]);
+   if(c.name==='Phoenix Rising')Cinema.phoenix(36,i=>squares[i]);
    const prev=new Set(document.querySelectorAll('.castLight'));
    try{SpellFX.play(c.name,board,i=>squares[i],{points:fixture.points,links:fixture.links,area:fixture.area,center:fixture.center})}catch(error){console.warn('Demo animation unavailable',error)}
    for(const e of document.querySelectorAll('.castLight'))if(!prev.has(e))e.dataset.demo='true';

@@ -3,7 +3,7 @@
 // Keep inventory order: it determines school order and seeded deck expansion.
 const cards=[
   {"name": "Haste", "max": 8, "school": "Temporal", "group": 0, "description": "Clear a friendly piece’s wait and ordinary waiting protection. Slow and Vengeful Spirit block Haste until the piece awakens."},
-  {"name": "Slow", "max": 6, "school": "Temporal", "group": 0, "description": "Add two to an enemy’s count, up to four. It resists Haste until active. Your opponent may Haste another piece now or forfeit the offer. With no eligible target, they keep Haste in hand."},
+  {"name": "Slow", "max": 6, "school": "Temporal", "group": 0, "description": "Add 2 to an enemy’s wait (maximum 4). It resists Haste until active. Your opponent may Haste another eligible piece now or keep Haste in hand."},
   {"name": "Stasis", "max": 6, "school": "Temporal", "group": 0, "description": "Freeze an active enemy for its next turn. It still threatens squares and can be captured."},
   {"name": "Awakening", "max": 2, "school": "Temporal", "group": 0, "description": "Reduce every friendly wait by one. Pieces reaching zero wake immediately. Freezes remain."},
   {"name": "Time Warp", "max": 2, "school": "Temporal", "group": 0, "description": "Add one to each waiting enemy that has already moved, up to four. Active pieces stay active."},
@@ -13,7 +13,7 @@ const cards=[
   {"name": "Blink", "max": 6, "school": "Spatial", "group": 1, "description": "Teleport a friendly non-king one square in any direction. It begins a normal wait."},
   {"name": "Transposition", "max": 4, "school": "Spatial", "group": 1, "description": "Swap two friendly non-kings. Both begin a normal wait."},
   {"name": "Recall", "max": 4, "school": "Spatial", "group": 1, "description": "Return a friendly non-king to its empty starting square. It begins a normal wait."},
-  {"name": "Portal", "max": 3, "school": "Spatial", "group": 1, "description": "Link two empty squares for six turn starts. Either side’s non-king travels through if the exit is empty and safe. A pawn exiting on a back row must promote."},
+  {"name": "Portal", "max": 3, "school": "Spatial", "group": 1, "description": "Link two empty squares for three rounds. Either side exits ready and may step to an adjacent empty square for free. Entering by magic preserves an unused move."},
   {"name": "Gravity Well", "max": 2, "school": "Spatial", "group": 1, "description": "Starting on your third turn, move a non-king one square in any direction. It begins a normal wait."},
   {"name": "Banishment", "max": 2, "school": "Spatial", "group": 1, "description": "Banish an enemy non-king for four turn starts. It returns near its old square. At the piece limit, its owner can wait or give it up."},
   {"name": "Dimensional Rift", "max": 1, "school": "Spatial", "group": 1, "description": "Block four empty squares in a 2 × 2 area for four turn starts."},
@@ -23,7 +23,7 @@ const cards=[
   {"name": "Soul Exchange", "max": 3, "school": "Necromancy", "group": 2, "description": "Trade a friendly non-king for any captured friendly piece on the same square. It returns with a count of two. Piece limits apply. An unsuccessful trade costs no piece."},
   {"name": "Possession", "max": 2, "school": "Necromancy", "group": 2, "description": "Control a previously moved enemy pawn for two turn starts. Its current wait still applies."},
   {"name": "Undead Legion", "max": 1, "school": "Necromancy", "group": 2, "description": "Return up to three captured pawns to your pawn row. Each begins a normal wait."},
-  {"name": "Phoenix Rising", "max": 1, "school": "Necromancy", "group": 2, "description": "Secretly bring back your next lost non-king on an available square with a normal wait."},
+  {"name": "Phoenix Rising", "max": 1, "school": "Necromancy", "group": 2, "description": "Secretly enchant a friendly non-king until captured. It rises on its square and destroys the captor. Kings cannot capture it."},
   {"name": "Frostbite", "max": 5, "school": "Elemental", "group": 3, "description": "Freeze an active enemy pawn for two of its turns. It can still give check."},
   {"name": "Lightning Strike", "max": 4, "school": "Elemental", "group": 3, "description": "Remove a waiting enemy’s ordinary protection and freeze it for one turn. Its wait continues."},
   {"name": "Gust", "max": 4, "school": "Elemental", "group": 3, "description": "Push a non-king one square in any direction. It begins a normal wait."},
@@ -31,9 +31,9 @@ const cards=[
   {"name": "Chain Lightning", "max": 3, "school": "Elemental", "group": 3, "description": "Strip ordinary waiting protection from enemy non-kings in a 3 × 3 area. Their waits continue."},
   {"name": "Earthquake", "max": 2, "school": "Elemental", "group": 3, "description": "Freeze both sides’ non-kings in a 3 × 3 area for one turn. Waiting counts are separate."},
   {"name": "Blizzard", "max": 2, "school": "Elemental", "group": 3, "description": "Freeze enemy pawns for one turn. They still threaten diagonally."},
-  {"name": "Meteor", "max": 1, "school": "Elemental", "group": 3, "description": "Destroy an enemy pawn, even while waiting. Ward, Fortify or Divine Shield can stop it."},
+  {"name": "Meteor", "max": 1, "school": "Elemental", "group": 3, "description": "Strike three squares in a horizontal line, including friendly pieces. Kings and queens are immune. Ward, Fortify and Divine Shield protect against impact."},
   {"name": "Mirror Image", "max": 4, "school": "Illusion", "group": 4, "description": "Block one empty square with an illusion for four turn starts."},
-  {"name": "Phantom", "max": 4, "school": "Illusion", "group": 4, "description": "Secretly let a friendly bishop, rook or queen pass through one intervening piece on its next move."},
+  {"name": "Phantom", "max": 4, "school": "Illusion", "group": 4, "description": "Secretly let a friendly bishop, rook or queen pass through one piece on its next move. Lasts until that move, however many turns pass."},
   {"name": "Mimic", "max": 3, "school": "Illusion", "group": 4, "description": "Secretly borrow another friendly non-king’s movement for one move. A pawn can promote on either back row."},
   {"name": "Polymorph", "max": 2, "school": "Illusion", "group": 4, "description": "Turn an enemy non-king into a pawn for two turn starts. It then regains its original form if still present."},
   {"name": "Ascension", "max": 2, "school": "Illusion", "group": 4, "description": "Turn a friendly pawn into a knight if you have fewer than three knights."},
@@ -54,7 +54,7 @@ const cards=[
   {"name": "Silence", "max": 2, "school": "Arcane", "group": 6, "description": "Block the opponent’s normal spell on their next turn. Counterspell remains available."},
   {"name": "Echo", "max": 2, "school": "Arcane", "group": 6, "description": "Repeat the last eligible resolved spell with new targets. Its restrictions still apply."},
   {"name": "Black Hole", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy both sides’ non-kings in a 3 × 3 area. Fortify, enemy wards and enemy Divine Shields can prevent losses."},
-  {"name": "Chaos Storm", "max": 1, "school": "Chaos", "group": 7, "description": "Shuffle both armies, including kings. Clear enchantments, freezes and waits. Banished pieces stay off the board. Everyone is active. Back-row pawns stay pawns. Reshuffle if your king would be in check."},
+  {"name": "Chaos Storm", "max": 1, "school": "Chaos", "group": 7, "description": "Shuffle both armies. Clear enchantments and waits. No pawns on enemy back ranks. Choose home-rank promotions, queens first. Excess pawns stay pawns at the limits."},
   {"name": "Army of the Fallen", "max": 1, "school": "Chaos", "group": 7, "description": "Return up to eight captured pawns to free squares on your pawn row with a normal wait."},
   {"name": "Apocalypse", "max": 1, "school": "Chaos", "group": 7, "description": "Destroy non-kings on d4, e4, d5 and e5. Fortify, enemy wards and enemy Divine Shields can prevent losses."},
   {"name": "Temporal Reversal", "max": 1, "school": "Chaos", "group": 7, "description": "Undo the last eligible enemy non-king move, including its capture. Spells and cards are not rewound."},
@@ -82,7 +82,7 @@ const castingByName={
   "Soul Exchange": "Select the sacrifice, preview its square and choose a captured piece. Pawns need a square off the back rows.",
   "Possession": "Choose an enemy pawn that has moved and is not already transformed.",
   "Undead Legion": "Automatic placement on empty pawn home rank squares.",
-  "Phoenix Rising": "Cast without a target. A pawn needs an empty square off the back rows.",
+  "Phoenix Rising": "Choose a friendly non-king.",
   "Frostbite": "Choose an active enemy pawn.",
   "Lightning Strike": "Select an enemy summoning non-king.",
   "Gust": "Select a non-king and a legal adjacent empty destination. Back-row entry requires an available promotion.",
@@ -90,7 +90,7 @@ const castingByName={
   "Chain Lightning": "Select the center of a 3 × 3 area containing enemy non-kings.",
   "Earthquake": "Select the center of a 3×3 area.",
   "Blizzard": "Cast without a target.",
-  "Meteor": "Select an enemy pawn.",
+  "Meteor": "Select the middle square on files B–G. You cannot target a king or queen.",
   "Mirror Image": "Select one empty square for a temporary blocker.",
   "Phantom": "Select a friendly bishop, rook or queen.",
   "Mimic": "Secretly select a friendly non-king and the friendly piece whose movement it borrows.",
@@ -177,7 +177,7 @@ const side=p=>p==='.'?0:p===p.toUpperCase()?1:-1, sq=i=>'abcdefgh'[i%8]+(8-Math.
 
  function targets(b,i,attack=false){let p=b[i].toLowerCase(),s=side(b[i]),x=i%8,y=i>>3,out=[];const on=(a,z)=>a>=0&&a<8&&z>=0&&z<8;if(p==='p'){for(let dx of [-1,1])if(on(x+dx,y-s)){let j=(y-s)*8+x+dx;if(attack||side(b[j])===-s)out.push(j)}if(!attack&&on(x,y-s)&&b[i-8*s]==='.'){out.push(i-8*s);if(y===(s===1?6:1)&&b[i-16*s]==='.')out.push(i-16*s)}return out}let d=[[1,0],[-1,0],[0,1],[0,-1]],a=[[1,1],[1,-1],[-1,1],[-1,-1]],ds=p==='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:p==='b'?a:p==='r'?d:d.concat(a);for(let [dx,dy] of ds){let u=x+dx,v=y+dy;while(on(u,v)){let j=v*8+u;if(attack||side(b[j])!==s)out.push(j);if(b[j]!=='.'||'nk'.includes(p))break;u+=dx;v+=dy}}return out}
 function check(b,s){let k=b.indexOf(s===1?'K':'k');return b.some((p,i)=>side(p)===-s&&targets(b,i,true).includes(k))}
-function move(st,s,m){let z=clone(st),[i,j,p]=m,k=z.b[i];z.b[i]='.';z.b[j]=p||k;let shield=z.h[i];z.c[i]=z.f[i]=z.h[i]=0;z.c[j]=k.toLowerCase()==='k'?0:3;z.f[j]=0;z.h[j]=shield||0;if(k.toLowerCase()==='k'){z.r[s===1?0:2]=z.r[s===1?1:3]=false;if(Math.abs(j-i)===2){let a=j>i?i+3:i-4,t=j>i?i+1:i-1;z.b[t]=z.b[a];z.b[a]='.';z.c[t]=3;z.h[t]=z.h[a];z.c[a]=z.f[a]=z.h[a]=0}}for(let [a,n] of [[63,0],[56,1],[7,2],[0,3]])if(i===a||j===a)z.r[n]=false;return z}
+function move(st,s,m){let z=clone(st),[i,j,p]=m,k=z.b[i];z.b[i]='.';z.b[j]=p||k;let shield=z.h[i];z.c[i]=z.f[i]=z.h[i]=0;z.c[j]=k.toLowerCase()==='k'?0:2;z.f[j]=0;z.h[j]=shield||0;if(k.toLowerCase()==='k'){z.r[s===1?0:2]=z.r[s===1?1:3]=false;if(Math.abs(j-i)===2){let a=j>i?i+3:i-4,t=j>i?i+1:i-1;z.b[t]=z.b[a];z.b[a]='.';z.c[t]=2;z.h[t]=z.h[a];z.c[a]=z.f[a]=z.h[a]=0}}for(let [a,n] of [[63,0],[56,1],[7,2],[0,3]])if(i===a||j===a)z.r[n]=false;return z}
 function legal(st,s){let out=[];st.b.forEach((p,i)=>{if(side(p)!==s||st.c[i]||st.f[i])return;for(let j of targets(st.b,i)){if(st.c[j]>0||st.h[j]||st.b[j].toLowerCase()==='k')continue;for(let pr of p.toLowerCase()==='p'&&[0,7].includes(j>>3)?(s===1?'QRBN':'qrbn'):['']){let m=[i,j,pr];if(!check(move(st,s,m).b,s))out.push(m)}}if(p.toLowerCase()==='k'&&i===(s===1?60:4)&&!check(st.b,s)){for(let [d,n,a] of [[1,s===1?0:2,i+3],[-1,s===1?1:3,i-4]]){if(!st.r[n]||st.c[a]||st.f[a]||st.b[a]!== (s===1?'R':'r'))continue;let ok=true;for(let k=Math.min(i,a)+1;k<Math.max(i,a);k++)if(st.b[k]!=='.')ok=false;let b=st.b.slice();b[i]='.';b[i+d]=p;let m=[i,i+2*d,''];if(ok&&!check(b,s)&&!check(move(st,s,m).b,s))out.push(m)}}});return out}
 function opts(st,s,card){if(card==='Awakening')return st.b.some((p,i)=>side(p)===s&&st.c[i])?[-1]:[];return st.b.flatMap((p,i)=>{let own=side(p)===s;if(p==='.'||p.toLowerCase()==='k')return [];return (card==='Haste'&&own&&st.c[i]||card==='Dispel'&&!own&&st.c[i]>0||card==='Stasis'&&!own&&!st.c[i]&&!st.f[i]||card==='Sanctuary'&&own&&!st.c[i]&&!st.h[i])?[i]:[]})}
 function effect(st,s,card,i){let z=clone(st);if(card==='Haste')z.c[i]=0;if(card==='Dispel')z.c[i]=-z.c[i];if(card==='Stasis')z.f[i]=1;if(card==='Sanctuary')z.h[i]=1;if(card==='Awakening')z.b.forEach((p,j)=>{if(side(p)===s&&z.c[j]){if(Math.abs(z.c[j])===3)z.shortWait=j;z.c[j]-=Math.sign(z.c[j])}});return z}
@@ -211,7 +211,7 @@ function escapeOptions(){return [...new Set(hand[s])].flatMap(c=>opts(st,s,c).fi
 
 
  function begin(){if(st.shortWait!=null&&side(st.b[st.shortWait])===s)delete st.shortWait;revealed=ai;for(let i of Object.keys(instantMarks))if(side(st.b[i])===s)delete instantMarks[i];used=moved=false;selected=-1;cardSel=null;st.b.forEach((p,i)=>{if(side(p)===s){if(st.c[i])st.c[i]-=Math.sign(st.c[i]);st.h[i]=0}});if(deck[s].length)hand[s].push(deck[s].pop());let key=JSON.stringify([st,s,hand[1].slice().sort(),hand[-1].slice().sort(),deck]);seen[key]=(seen[key]||0)+1;if(st.b.filter(p=>p!=='.').length===2)return finish('Draw — only kings remain');if(seen[key]>=3)return finish('Draw — threefold repetition');if(check(st.b,s)&&!legal(st,s).length&&!escapeOptions().length)return finish(who(-s)+' wins by checkmate');render();status();checkpointArcane(true);if(ai&&s!==humanSide)computer()}
-function reset(){globalThis.SCWizards?.reset();LastSpell.reset();reactionSide=0;epoch++;instantMarks={};revealed=false;ai=$('mode').value!=='local';humanSide=$('mode').value==='aiWhite'?-1:1;aiLevel=Number($('difficulty').value);st={b:[...'rnbqkbnrpppppppp'+'.'.repeat(32)+'PPPPPPPPRNBQKBNR'],c:Array(64).fill(0),f:Array(64).fill(0),h:Array(64).fill(0),r:[true,true,true,true]};s=1;deck={};hand={};discard={};for(let x of [1,-1]){deck[x]=shuffle(names.flatMap((n,i)=>Array([8,6,6,3,1,1][i]).fill(n)));hand[x]=deck[x].splice(0,3);discard[x]=[]}busy=done=false;turn=1;seen={};$('log').replaceChildren();begin()}
+function reset(){globalThis.Cinema?.reset('arcane');globalThis.SCWizards?.reset();LastSpell.reset();reactionSide=0;epoch++;instantMarks={};revealed=false;ai=$('mode').value!=='local';humanSide=$('mode').value==='aiWhite'?-1:1;aiLevel=Number($('difficulty').value);st={b:[...'rnbqkbnrpppppppp'+'.'.repeat(32)+'PPPPPPPPRNBQKBNR'],c:Array(64).fill(0),f:Array(64).fill(0),h:Array(64).fill(0),r:[true,true,true,true]};s=1;deck={};hand={};discard={};for(let x of [1,-1]){deck[x]=shuffle(names.flatMap((n,i)=>Array([8,6,6,3,1,1][i]).fill(n)));hand[x]=deck[x].splice(0,3);discard[x]=[]}busy=done=false;turn=1;seen={};$('log').replaceChildren();begin()}
 
 
  function canEndTurn(){return !busy&&!done&&privateReady()&&(moved||(!legal(st,s).length&&!check(st.b,s)&&(used||!escapeOptions().length)))}
@@ -293,7 +293,7 @@ function wait(p,c,immune=false){
 }
 function normalWait(p){
  if(p.slowImmune&&p.c>=3)return;
- wait(p,3,p.slowImmune);p.fresh=true
+ wait(p,2,p.slowImmune)
 }
 function unmask(p){if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}}
 function storm(g){
@@ -306,7 +306,14 @@ function storm(g){
  for(let attempt=0;attempt<512;attempt++){
   const b=Array(64).fill(null),order=shuffle(attempt<128?slots:Array.from({length:64},(_,i)=>i));
   army.forEach((p,i)=>b[order[i]]=p);
-  if(check(b,g.s)||!validArmy(b))continue;
+  // Swap misplaced pawns out before checking the final position.
+  for(let i of [...Array(8).keys(),...Array.from({length:8},(_,i)=>56+i)]){
+   if(b[i]?.k!=='p'||b[i].s===(i<8?1:0))continue;
+   const j=order.find(j=>!back(j)&&b[j]?.k!=='p');
+   if(j!=null)[b[i],b[j]]=[b[j],b[i]]
+  }
+  if(b.some((p,i)=>p?.k==='p'&&back(i)&&p.s!==(i<8?1:0))||check(b,g.s)||!validArmy(b))continue;
+  g.stormChoice=true;
   for(const o of g.ban){
    unmask(o.p);const z=o.p;o.p={...pc(z.k,z.s,z.i),uid:z.uid,moved:z.moved}
   }
@@ -314,6 +321,54 @@ function storm(g){
   return true
  }
  return false
+}
+function decision(){
+ if(G.stormChoice){
+  for(const side of [G.s,1-G.s]){
+   const pawns=G.b.flatMap((p,i)=>p?.k==='p'&&p.s===side&&back(i)?[i]:[]);
+   if(!pawns.length)continue;
+   const types=promotions(G.b,G.b[pawns[0]]);
+   if(types.length)return {kind:'storm',respond:side,targets:pawns,types:types.includes('q')?['q']:types}
+  }
+  delete G.stormChoice
+ }
+ if(G.step){
+  const {at,side}=G.step,unit=G.b[at],targets=[];
+  if(unit)for(let i=0;i<64;i++){
+   if(G.b[i]||!near(at,i)||unit.k==='p'&&back(i)&&!promotions(G.b,unit).length)continue;
+   const b=G.b.slice();b[i]=unit;b[at]=null;
+   if(!check(b,side)&&!check(b,G.s))targets.push(i)
+  }
+  if(targets.length)return {kind:'step',respond:side,targets,at,types:unit.k==='p'?promotions(G.b,unit):[]};
+  delete G.step
+ }
+ return null
+}
+function chooseDecision(i,k){
+ const d=decision();
+ if(!d||!d.targets.includes(i)&&!(i===-1&&d.kind==='step'))throw Error('Invalid choice');
+ if(d.kind==='storm'){
+  if(!d.types.includes(k))throw Error('Invalid promotion');
+  G.b[i].k=k;
+  if(check(G.b,G.s)&&!storm(G))throw Error('Cannot shuffle safely')
+ }else{
+  if(i!==-1){
+   const p=G.b[d.at];
+   if(back(i)&&p.k==='p'){if(!d.types.includes(k))throw Error('Choose a promotion');p.k=k}
+   G.b[i]=p;G.b[d.at]=null;G.prev=null;
+   if(G.extra?.i===d.at)G.extra.i=i
+  }
+  delete G.step
+ }
+}
+function decisionOptions(d){
+ const out=[];
+ for(const i of d.targets){
+  const types=d.kind==='storm'||back(i)&&d.types.length?d.types:[''];
+  for(const k of types)out.push({i,k,label:histSquare(i)+(k?' → '+({q:'Queen',r:'Rook',n:'Knight',b:'Bishop'})[k]:'')})
+ }
+ if(d.kind==='step')out.push({i:-1,label:'Stay here'});
+ return out
 }
 function processReturns(g,tick=false){
  const keep=[];
@@ -352,14 +407,15 @@ if(k==='p'){let d=p.s===0?-1:1;for(let a of [-1,1]){let j=(y+d)*8+x+a;if(x+a>=0&
 let dirs=k==='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:k==='b'?[[1,1],[-1,1],[1,-1],[-1,-1]]:k==='r'?[[1,0],[-1,0],[0,1],[0,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];for(let [a,z] of dirs){let skip=p.phantom&&!attack?1:0;for(let n=1;n<=(k==='n'||k==='k'?1:7);n++){let xx=x+a*n,yy=y+z*n;if(xx<0||xx>7||yy<0||yy>7)break;if(!put(xx,yy)){if(skip&&b[yy*8+xx]&&!b[yy*8+xx].wall){skip--;continue}break}}}return out}
 function check(b,s){let k=b.findIndex(p=>p?.k==='k'&&p.s===s);return k<0||b.some((p,i)=>p&&!p.wall&&p.s!==s&&geo(b,i,true).includes(k))}
 function portalExit(b,i,j,s){
- if(b!==G?.b||!G.portal?.squares.includes(j)||b[i]?.k==='k')return null;
+ if(b!==G?.b||!G.portal?.squares.includes(j))return null;
  const k=G.portal.squares.find(x=>x!==j);
  if(k===undefined||b[k]&&k!==i)return null;
  const a=b.slice();a[i]=a[j]=null;a[k]=b[i];
  return check(a,s)?null:k
 }
-function legal(b,s){let out=[];b.forEach((p,i)=>{if(!p||p.wall||p.s!==s||p.c||p.f)return;for(let j of geo(b,i)){let q=b[j];if(q&&(q.s===s||q.k==='k'||q.c>0&&!q.dispel||q.h))continue;let a=b.slice();a[j]=p;a[i]=null;if(!check(a,s)){
+function legal(b,s){let out=[];b.forEach((p,i)=>{if(!p||p.wall||p.s!==s||p.c||p.f)return;for(let j of geo(b,i)){let q=b[j];if(q&&(q.s===s||q.k==='k'||p.k==='k'&&q.exposed&&q.rebirth||q.c>0&&!q.dispel||q.h))continue;let a=b.slice();if(!q?.rebirth||p.k==='k')a[j]=p;a[i]=null;if(!check(a,s)){
  const exit=portalExit(b,i,j,s);
+ if(b===G?.b&&G.portal?.squares.includes(j)&&exit===null&&G.portal.squares.some(x=>x!==j&&(!b[x]||x===i)))continue;
  if(p.k==='p'&&(back(j)||exit!==null&&back(exit))){for(const k of promotions(b,p))out.push([i,j,k])}
  else out.push([i,j])
 }}if(p.k==='k'&&!p.moved&&i===(s?4:60)&&!check(b,s)){for(let d of [-1,1]){let r=i+(d===1?3:-4),q=b[r];if(!q||q.k!=='r'||q.s!==s||q.moved||q.c||q.f)continue;let clear=true;for(let x=i+d;x!==r;x+=d)if(b[x])clear=false;if(!clear)continue;let a=b.slice();a[i]=null;a[i+d]=p;if(check(a,s))continue;a[i+d]=null;a[i+2*d]=p;a[r]=null;a[i+d]=q;if(!check(a,s))out.push([i,i+2*d])}}});return out}
@@ -388,14 +444,14 @@ function checkpointChaos(force=false){
 function restoreChaos(){
  const data=globalThis.SCGameSave?.requested('chaos')?.state,g=data?.game,m=data?.setup;
  if(!g||!m||!validDeck(m.a)||!validDeck(m.b)||!Array.isArray(g.b)||g.b.length!==64||![0,1].includes(g.s)||![0,1].includes(g.aiSide)||!Array.isArray(g.turn)||g.turn.length!==2||!['hand','draw','discard'].every(k=>Array.isArray(g[k])&&g[k].length===2&&g[k].every(a=>Array.isArray(a)&&a.every(x=>cards.some(c=>c.name===x))))||!Array.isArray(g.history)||g.done)return false;
- G=g;matchSetup=m;second=null;G.hidden=!G.ai;G.difficulty=VariantAI.profile(G.difficulty).level;selected=-1;spell=null;targets=[];padCard=-1;
+ Cinema.reset('chaos',true);G=g;matchSetup=m;second=null;G.hidden=!G.ai;G.difficulty=VariantAI.profile(G.difficulty).level;selected=-1;spell=null;targets=[];padCard=-1;
  $('mode').value=G.ai?(G.aiSide===0?'aiWhite':'ai'):'local';$('difficulty').value=String(G.difficulty);
  LastSpell.restore?.(data.lastSpell);$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();paint();
- if(G.slowOffer)resumeOffer();
+ if(decision())finishChoices();if(G.slowOffer)resumeOffer();
  if(G.ai&&G.s===G.aiSide&&!G.done)aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350);
  return true;
 }
-function startMatch(a,b,ai,aiSide=1,difficulty=5){clearTimeout(aiTimer);aiTimer=null;navPending=null;$('matchNavStatus').hidden=true;matchSetup={a:clone(a),b:clone(b),ai,aiSide,difficulty};globalThis.SCWizards?.reset();LastSpell.reset();G={b:[...'rnbqkbnrpppppppp................................pppppppprnbqkbnr'].map((k,i)=>k==='.'?null:pc(k,i<16?1:0,i)),s:0,turn:[0,0],draw:[expand(a),expand(b)],hand:[[],[]],discard:[[],[]],grave:[[],[]],phoenix:[0,0],silence:[0,0],ban:[],ai,aiSide,difficulty,history:[],moved:false,used:false,hidden:true,over:false,log:'',done:false};for(let s of [0,1])for(let i=0;i<5;i++)G.hand[s].push(G.draw[s].pop());$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();begin();globalThis.SCGameSave?.consumeNew()}
+function startMatch(a,b,ai,aiSide=1,difficulty=5){clearTimeout(aiTimer);aiTimer=null;navPending=null;$('matchNavStatus').hidden=true;matchSetup={a:clone(a),b:clone(b),ai,aiSide,difficulty};globalThis.Cinema?.reset('chaos');globalThis.SCWizards?.reset();LastSpell.reset();G={b:[...'rnbqkbnrpppppppp................................pppppppprnbqkbnr'].map((k,i)=>k==='.'?null:pc(k,i<16?1:0,i)),s:0,turn:[0,0],draw:[expand(a),expand(b)],hand:[[],[]],discard:[[],[]],grave:[[],[]],phoenix:[0,0],silence:[0,0],ban:[],ai,aiSide,difficulty,history:[],moved:false,used:false,hidden:true,over:false,log:'',done:false};for(let s of [0,1])for(let i=0;i<5;i++)G.hand[s].push(G.draw[s].pop());$('workshop').hidden=true;$('match').hidden=false;syncMatchSettings();begin();globalThis.SCGameSave?.consumeNew()}
 function draw(s,n){while(n--&&G.draw[s].length)G.hand[s].push(G.draw[s].pop())}
 function begin(){padCard=-1;let s=G.s;G.turn[s]++;G.moved=false;G.used=false;G.over=false;G.extra=null;selected=-1;spell=null;targets=[];G.b.forEach((p,i)=>{if(!p)return;if(p.wall){if(--p.life<=0)G.b[i]=null;return}if(p.temp&&--p.temp.life<=0){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(p.s===s){if(p.divine==='awake'){delete p.divine;p.h=0}
  wait(p,Math.max(0,p.c-1),p.slowImmune);if(!p.divine)p.h=Math.max(0,p.h-1);p.fort=Math.max(0,p.fort-1)}});if(G.portal&&--G.portal.life<=0)G.portal=null;processReturns(G,true);draw(s,1);G.hidden=!G.ai;G.log=(s?'Black':'White')+' turn '+G.turn[s];recordPosition();paint();checkpointChaos(true);if(check(G.b,s))parityAlert('check');if(G.ai&&s===(G.aiSide??1)){clearTimeout(aiTimer);aiTimer=setTimeout(()=>{aiTimer=null;aiTurn()},350)}}
@@ -417,9 +473,15 @@ const histPiece=p=>!p?'empty':p.wall?'barrier':(p.s?'Black ':'White ')+({p:'pawn
 function histAdd(kind,text,squares,actor=G.s){G.history.push({kind,text,squares:[...new Set(squares)],actor,turn:G.turn[actor]})}
 
 
- async function move(i,j,promotion){await chaosTeleport([i,j]);if(G.b[j]){if(!Mist.active(G))globalThis.SCWizards?.react?.(1-G.s,'capture');await chaosCapture(j)}let replayBefore=clone(G.b);let origin=i,destination=j,original=clone(G.b[i]);let p=G.b[i],q=G.b[j],exit=portalExit(G.b,i,j,G.s);G.prev={i,j,p:clone(p),q:clone(q)};if(q){kill(G,j)}let castle=p.k==='k'&&Math.abs(i-j)===2;shift(G,i,j,promotion);if(castle){let d=Math.sign(j-i);shift(G,i+(d===1?3:-4),i+d);G.prev=null;}delete p.override;delete p.phantom;if(exit!==null&&!G.b[exit]){
+ async function move(i,j,promotion){await chaosTeleport([i,j]);if(G.b[j]){if(!Mist.active(G))globalThis.SCWizards?.react?.(1-G.s,'capture');await chaosCapture(j)}let replayBefore=clone(G.b);let origin=i,destination=j,original=clone(G.b[i]);let p=G.b[i],q=G.b[j],exit=portalExit(G.b,i,j,G.s);G.prev={i,j,p:clone(p),q:clone(q)};if(q?.rebirth){
+  if(p.k==='k'){q.exposed=true;G.log='Phoenix Rising revealed. Choose another move.';selected=-1;globalThis.Cinema?.toast(G.log,3000);paint();return}
+  delete q.rebirth;delete q.exposed;G.prev=null;
+  G.grave[p.s].push(clone(p));G.b[i]=null;G.moved=true;G.extra=null;G.over=false;selected=-1;
+  histAdd('move','Phoenix Rising destroyed the attacker on '+histSquare(j),[i,j]);
+  if(globalThis.Cinema){Cinema.record({kind:'phoenix',spell:'Phoenix Rising',targets:[i,j],who:G.s,board:chaosFrame()});paint();await Cinema.phoenix(j)}processReturns(G);return
+ }if(q){kill(G,j)}let castle=p.k==='k'&&Math.abs(i-j)===2;shift(G,i,j,promotion);if(castle){let d=Math.sign(j-i);shift(G,i+(d===1?3:-4),i+d);G.prev=null;}delete p.override;delete p.phantom;if(exit!==null&&!G.b[exit]){
  if(p.k==='p'&&back(exit)){p.k=promotion||promotions(G.b,p)[0];delete p.temp}
- G.b[exit]=p;G.b[j]=null;G.prev=null;j=exit
+ G.b[exit]=p;G.b[j]=null;G.prev=null;j=exit;wait(p,0);G.step={side:p.s,at:j}
 }
 const boosted=G.over||G.extra?.kind==='overclock';
  if(boosted)wait(p,0);
@@ -431,7 +493,8 @@ const boosted=G.over||G.extra?.kind==='overclock';
  }
  G.moved=true;G.over=false;processReturns(G);
  if(G.extra&&!bonusMoves(G).length)G.extra=null;
- selected=-1;histAdd("move",histPiece(original)+" "+histSquare(origin)+" → "+histSquare(destination)+(q?"; captured "+histPiece(q):"")+(j!==destination?"; portal → "+histSquare(j):""),[origin,destination,j]);G.history.slice(-1)[0].replay={before:replayBefore,after:clone(G.b),origin,destination:j};paint();
+ if(globalThis.Cinema&&!Mist.active(G))Cinema.record({kind:'move',targets:[origin,j],capture:!!q,who:G.s,board:chaosFrame()});
+ selected=-1;histAdd("move" ,histPiece(original)+" "+histSquare(origin)+" → "+histSquare(destination)+(q?"; captured "+histPiece(q):"")+(j!==destination?"; portal → "+histSquare(j):""),[origin,destination,j]);G.history.slice(-1)[0].replay={before:replayBefore,after:clone(G.b),origin,destination:j};paint();
  if(j!==destination)illuminate('Portal',{points:[destination,j],links:[[destination,j]]});
  if(q?.v)illuminate('Vengeful Spirit',{points:[j]});
  if(q){const reborn=G.b.findIndex(r=>r?.uid===q.uid);if(reborn>=0)illuminate('Phoenix Rising',{points:[reborn]})}
@@ -468,7 +531,7 @@ case'Portal':if(!empty(i)||!empty(j)||i===j)return false;g.portal={squares:[i,j]
 case'Banishment':if(!enemy||p.divine)return false;host(i,p=>{g.ban.push({i,p,life:4});b[i]=null});break;
 case'Firewall':case'Dimensional Rift':case'Mirror Image':{let xs=k==='Mirror Image'?[i]:k==='Firewall'&&i%8<=5?[i,i+1,i+2]:k==='Dimensional Rift'&&i%8<7&&i<56?[i,i+1,i+8,i+9]:[];if(!xs.length||!xs.every(empty))return false;xs.forEach(x=>b[x]={wall:true,life:4,appearance:k});break}
 case'Raise Dead':case'Resurrection':case'Undead Legion':case'Army of the Fallen':if(!revive(k==='Resurrection'?'nbr':'p',k==='Undead Legion'?3:k==='Army of the Fallen'?8:1))return false;break;
-case'Phoenix Rising':g.phoenix[s]=1;break;case'Vengeful Spirit':if(!own)return false;p.v=1;break;
+case'Phoenix Rising':if(!own||p.rebirth)return false;p.rebirth=true;break;case'Vengeful Spirit':if(!own)return false;p.v=1;break;
 case'Soul Exchange':{
  if(!own)return false;
  const eligible=g.grave[s].filter(z=>z.k!=='k'&&roomFor(b,s,z.k,p)&&!(z.k==='p'&&back(i)));
@@ -478,10 +541,14 @@ case'Soul Exchange':{
  g.grave[s].splice(g.grave[s].indexOf(z),1);break
 }
 case'Possession':case'Polymorph':if(!enemy||p.divine||p.temp||k==='Possession'&&(p.k!=='p'||!p.moved))return false;host(i,p=>{p.temp={k:p.k,s:p.s,life:2};if(k==='Possession')p.s=s;else p.k='p'});break;
-case'Meteor':if(!enemy||p.divine||p.k!=='p'||p.fort)return false;host(i,()=>kill(g,i));break;
+case'Meteor':
+ if(!Number.isInteger(i)||i%8===0||i%8===7||['k','q'].includes(p?.k))return false;
+ for(const x of [i-1,i,i+1]){
+  const z=b[x];if(z&&!z.wall&&!z.fort&&!['k','q'].includes(z.k))host(x,()=>kill(g,x))
+ }break;
 case'Chain Lightning':case'Earthquake':case'Blizzard':case'Black Hole':case'Apocalypse':{let xs=k==='Blizzard'?e.filter(x=>b[x].k==='p'):k==='Apocalypse'?all.filter(x=>[27,28,35,36].includes(x)):area.filter(x=>k!=='Chain Lightning'||b[x].s!==s);if(!xs.length)return false;for(let x of xs){let p=b[x];if(!p)continue;let f=p=>{if(k==='Black Hole'||k==='Apocalypse'){if(!p.fort)kill(g,x)}else if(k==='Chain Lightning')p.dispel=true;else p.f=Math.max(p.f,1)};if(p.s!==s)host(x,f);else f(p)}break}
 case'Phantom':case'Mimic':case'Ascension':if(!own)return false;if(k==='Phantom'){if(!'brq'.includes(p.k))return false;p.phantom=true}else if(k==='Mimic'){if(!q||q.s!==s||q.k==='k'||i===j)return false;p.override=q.k}else{if(p.k!=='p'||!roomFor(b,s,'n',p))return false;p.k='n';delete p.temp}break;
-case'Sanctuary':case'Purify':case'Ward':case'Fortify':case'Guardian':case'Divine Shield':case'Holy Ground':case'Remove Enchantment':if(!(own||k==='Remove Enchantment'&&enemy))return false;if(k==='Sanctuary'&&p.c||enemy&&p.divine)return false;for(let x of ['Guardian','Holy Ground'].includes(k)?a.filter(x=>near(i,x)&&(k==='Holy Ground'||x===i||b[x].k==='p')):[i]){let p=b[x];if(k==='Purify'||k==='Remove Enchantment'){p.f=0;p.dispel=false;if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(k==='Remove Enchantment'){p.h=p.w=p.fort=p.v=0;delete p.divine;delete p.override;delete p.phantom}}else{if(['Sanctuary','Guardian','Divine Shield'].includes(k))p.h=1;if(k==='Divine Shield')p.divine=p.c?'waiting':'awake';if(['Ward','Holy Ground'].includes(k))p.w=1;if(k==='Fortify')p.fort=2}}break;
+case'Sanctuary':case'Purify':case'Ward':case'Fortify':case'Guardian':case'Divine Shield':case'Holy Ground':case'Remove Enchantment':if(!(own||k==='Remove Enchantment'&&enemy))return false;if(k==='Sanctuary'&&p.c||enemy&&p.divine)return false;for(let x of ['Guardian','Holy Ground'].includes(k)?a.filter(x=>near(i,x)&&(k==='Holy Ground'||x===i||b[x].k==='p')):[i]){let p=b[x];if(k==='Purify'||k==='Remove Enchantment'){p.f=0;p.dispel=false;if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}if(k==='Remove Enchantment'){p.h=p.w=p.fort=p.v=0;delete p.divine;delete p.rebirth;delete p.exposed;delete p.override;delete p.phantom}}else{if(['Sanctuary','Guardian','Divine Shield'].includes(k))p.h=1;if(k==='Divine Shield')p.divine=p.c?'waiting':'awake';if(['Ward','Holy Ground'].includes(k))p.w=1;if(k==='Fortify')p.fort=2}}break;
 case'Silence':g.silence[1-s]=1;break;case'Chaos Storm':return storm(g);
 case'Temporal Reversal':{let v=g.prev;if(!v||b[v.i]||!b[v.j]||b[v.j].uid!==v.p.uid||b[v.j].s===s||v.p.k==='k'||b[v.j].k!==v.p.k)return false;let n=v.q?g.grave[s].findIndex(p=>p.uid===v.q.uid):-1;if(v.q&&n<0)return false;b[v.i]=b[v.j];wait(b[v.i],v.p.c,v.p.slowImmune);b[v.j]=v.q;if(n>=0)g.grave[s].splice(n,1);g.prev=null;break}
 case'Arcane Insight':if(!g.draw[s].length)return false;for(let n=0;n<2&&g.draw[s].length;n++)g.hand[s].push(g.draw[s].pop());break;
@@ -489,17 +556,27 @@ case'Spell Recall':{let n=g.discard[s].findIndex(k=>k!=='Spell Recall'&&cards.fi
 case'Spell Theft':if(!g.hand[1-s].length)return false;g.hand[s].push(g.hand[1-s].splice(Math.floor(Math.random()*g.hand[1-s].length),1)[0]);break;
 case'Echo':if(depth||!g.last||cards.find(c=>c.name===g.last)?.group===7||['Echo','Spell Recall','Spell Theft','Arcane Insight'].includes(g.last))return false;return effect(g,g.last,t,1,choice);
 default:return false}return true}
-const zero=new Set(['The Mist','Awakening','Time Warp','Time Collapse','Overclock','Raise Dead','Resurrection','Undead Legion','Army of the Fallen','Phoenix Rising','Blizzard','Apocalypse','Silence','Chaos Storm','Temporal Reversal','Arcane Insight','Spell Recall','Spell Theft']);const two=new Set(['Blink','Recall','Gust','Mind Control','Gravity Well','Transposition','Portal','Mimic']);function arity(k){if(k==='Echo')k=G.last;return zero.has(k)?0:two.has(k)?2:1}
+const zero=new Set(['The Mist','Awakening','Time Warp','Time Collapse','Overclock','Raise Dead','Resurrection','Undead Legion','Army of the Fallen','Blizzard','Apocalypse','Silence','Chaos Storm','Temporal Reversal','Arcane Insight','Spell Recall','Spell Theft']);const two=new Set(['Blink','Recall','Gust','Mind Control','Gravity Well','Transposition','Portal','Mimic']);function arity(k){if(k==='Echo')k=G.last;return zero.has(k)?0:two.has(k)?2:1}
 function spellChoice(k,t){
  if(k==='Echo')k=G.last;
  const [i,j]=t,p=G.b[i];
  const soul=k==='Soul Exchange';
  const swap=k==='Transposition'&&((p?.k==='p'&&back(j)&&!back(i))||(G.b[j]?.k==='p'&&back(i)&&!back(j)));
- if(!soul&&!swap&&(!['Blink','Gust','Recall','Mind Control','Gravity Well'].includes(k)||p?.k!=='p'||!back(j)))return null;
+ const via=p?.k==='p'&&G.portal?.squares.includes(j)?G.portal.squares.find(x=>x!==j&&!G.b[x]&&back(x)):undefined;
+ if(!soul&&!swap&&(!['Blink','Gust','Recall','Mind Control','Gravity Well'].includes(k)||p?.k!=='p'||(!back(j)&&via==null)))return null;
  const keys=soul?[...new Set(G.grave[G.s].map(z=>z.k))]:[...'qrbn'];
- return {soul,square:soul||swap&&G.b[j]?.k==='p'&&back(i)?i:j,keys,options:keys.filter(key=>trial(k,t,true,key))}
+ return {soul,square:soul||swap&&G.b[j]?.k==='p'&&back(i)?i:(via??j),keys,options:keys.filter(key=>trial(k,t,true,key))}
 }
-function trial(k,t,preview=false,choice){if(Mist.active(G)&&t.some(i=>Mist.hidden(G,i,G.s)))return null;let g=clone(preview?{...G,history:[],reps:{}}:G);if(!effect(g,k,t,0,choice)||!validArmy(g.b)||check(g.b,g.s))return null;return g}
+function trial(k,t,preview=false,choice){if(Mist.active(G)&&t.some(i=>Mist.hidden(G,i,G.s)))return null;let g=clone(preview?{...G,history:[],reps:{}}:G);if(!effect(g,k,t,0,choice))return null;
+ if(g.portal&&k!=='Portal')for(const at of g.portal.squares){
+  const p=g.b[at],exit=g.portal.squares.find(x=>x!==at);
+  if(!p||p.wall||g.b[exit]||p.uid===G.b[at]?.uid||!G.b.some(z=>z?.uid===p.uid))continue;
+  if(p.k==='p'&&back(exit)){const options=promotions(g.b,p);if(!options.length||choice&&!options.includes(choice))return null;p.k=choice||options[0]}
+  g.b[exit]=p;g.b[at]=null;wait(p,0);g.prev=null;g.step={at:exit,side:p.s};
+  if(check(g.b,p.s))return null;
+  break
+ }
+ if(!validArmy(g.b)||check(g.b,g.s))return null;return g}
 
 
  function end(){if(G.done)return;if(!G.moved&&legal(G.b,G.s).length){G.log='Make a chess move first.';paint();return}if(check(G.b,G.s)&&escapeExists()){G.log='A spell can still escape check. Cast it before ending the turn.';paint();return}if(check(G.b,G.s)){parityAlert('mate');G.log='Checkmate — '+(G.s?'White':'Black')+' wins';G.done=true;paint();checkpointChaos(true);return}if(G.extra){G.log='Take the bonus move now or skip it.';paint();return}if(!G.moved)histAdd('pass','No legal chess move — pass',[]);let s=G.s;let count=()=>G.hand[s].filter(k=>!(['Black Hole','Apocalypse'].includes(k)&&G.turn[s]<=5)).length;if(count()>8){G.log='Discard '+(count()-8)+' card(s) before ending turn.';paint();showDiscard();return}G.b.forEach(p=>{if(p?.s===s&&!p.wall){p.f=Math.max(0,p.f-1);if(!p.c)p.dispel=false}});G.silence[s]=0;G.s=1-s;begin()}
@@ -528,11 +605,12 @@ function spellSquares(k,chosen){
 function recordPosition(){G.reps=G.reps??{};let key=JSON.stringify([G.s,G.b.map(p=>p?Object.fromEntries(Object.entries(p).filter(([k])=>k!=='uid'&&k!=='appearance')):null),G.hand,G.draw,G.discard,G.grave,G.ban,G.portal,G.phoenix,G.silence,G.turn.map(t=>Math.min(t,6))]);if((G.reps[key]=(G.reps[key]||0)+1)>=3){G.done=true;G.log='Draw — threefold repetition.'}}
 
 
- if(saved)G=saved;else startMatch(...decks.map(t=>DeckComposer.prebuilt(cards,t)),false);
+ if(saved)G=saved;else startMatch(...decks.map(t=>t.startsWith('{')?JSON.parse(t):DeckComposer.prebuilt(cards,t)),false);
  const hidden=new Set(['Phoenix Rising','Vengeful Spirit','Ward','Fortify','Phantom','Mimic']
 );
  return {
- snapshot:()=>G,
+ snapshot:()=>G,decision(){let d=decision();return d&&{...d,options:decisionOptions(d)}},chooseDecision,
+ gates:()=>G.portal?.squares||[],
  active:()=>G.s, hand:x=>G.hand[x], deck:x=>G.draw[x].length,discard:x=>G.discard[x],
  board:x=>G.b.map((p,i)=>Mist.hidden(G,i,x)?{fog:true}:!p?null:p.wall?{wall:true}:{
  p:p.s?p.k:p.k.toUpperCase(),c:displayedChaosCountdown(p),h:p.h,f:p.f,dispel:p.dispel,slowImmune:!!p.slowImmune,
@@ -557,4 +635,7 @@ if(k==="The Mist")G.mistUntil=Date.now()+Mist.duration;G.last=k;processReturns(G
  extra:()=>G.extra?.kind||!!G.extra,skip:()=>{G.extra=null},canEnd:()=>!G.extra&&(G.moved||!legal(G.b,G.s).length)&&(!check(G.b,G.s)||!escapeExists()),end
  }
  }
-module.exports={arcane,chaos,themes:DeckComposer.themes};
+const validDeck=d=>Object.values(d).reduce((a,b)=>a+b,0)===40&&Object.entries(d).every(([k,n])=>Number.isInteger(n)&&n>=0&&cards.some(c=>c.name===k&&n<=c.max))&&cards.filter(c=>c.group===7&&c.name!=="The Mist").reduce((a,c)=>a+(d[c.name]||0),0)<=2;
+
+
+module.exports={arcane,chaos,validDeck,themes:DeckComposer.themes};

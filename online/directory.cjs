@@ -13,6 +13,7 @@ function failure(e){
  return {error:e.status?e.message:'Service unavailable. Please retry.',status:e.status||500}
 }
 const schema=[
+ 'CREATE TABLE IF NOT EXISTS scenery(code TEXT PRIMARY KEY,scene INTEGER)',
  'CREATE TABLE IF NOT EXISTS players(name TEXT PRIMARY KEY COLLATE NOCASE, verifier TEXT NOT NULL)',
  'CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY, name TEXT, expires INTEGER)',
  'CREATE INDEX IF NOT EXISTS exp ON sessions(expires)',
@@ -37,7 +38,8 @@ class Directory{
   return this.db.tx(()=>{
    const {run,all}=this.db,one=(...args)=>all(...args)[0];
    const now=Date.now(),name=auth&&one('SELECT name FROM sessions WHERE id=? AND expires>?',session,now)?.name;
-   const type=a.type,mode=a.mode,theme=themes.includes(a.theme)?a.theme:'Balanced';
+   const type=a.type,mode=a.mode,theme=a.deck?JSON.stringify(a.deck):themes.includes(a.theme)?a.theme:'Balanced';
+   if(a.deck)check(typeof a.deck==='object'&&!Array.isArray(a.deck)&&require('./rules.cjs').validDeck(a.deck),'Choose a valid 40-card deck.',400);
    const list=()=>name?all('SELECT code, mode, a, b, public FROM games WHERE (a=? OR b=?) AND finished=0 ORDER BY created DESC LIMIT 50',name,name).map(r=>({
     code:r.code,mode:r.mode,side:r.a===name?0:1,waiting:!r.b,public:!!r.public
    })):[];
@@ -60,7 +62,12 @@ class Directory{
     return {ok:true}
    }
    if(auth&&!name)check(false,'Sign in again to continue.',401);
-   const newCode=()=>random(6).toUpperCase();
+   const newCode=()=>{
+    const code=random(6).toUpperCase();
+    const scene=Number.isInteger(a.scene)&&a.scene>=0&&a.scene<10?a.scene:parseInt(code.slice(0,2),16)%10;
+    run('INSERT INTO scenery VALUES(?,?)',code,scene);
+    return code
+   };
    if(type==='queue'||type==='cancelQueue'){
     check(name,'Sign in to find an opponent.',401);
     const current=one('SELECT * FROM queue WHERE name=?',name);
@@ -90,6 +97,7 @@ class Directory{
    const room=one('SELECT * FROM games WHERE code=?',a.code);
    check(room,'Room not found.',404);
    if(type==='join'){
+    if(mode)check(mode===room.mode,'Select '+room.mode+' before joining.',400);
     check(!room.public&&!room.b&&!room.finished,'Both seats are taken.',409);
     check(room.a!==name&&room.a!==guest,'You already have White.',409);
     run('UPDATE games SET b=?,db=? WHERE code=?',name||giftId,theme,a.code);
@@ -109,7 +117,7 @@ class Directory{
  }
  grant(room,side){
   const player=v=>!v||v.startsWith('@')?'':v;
-  return {code:room.code,side,mode:room.mode,decks:[room.da,room.db],players:[player(room.a),player(room.b)],public:!!room.public}
+  return {code:room.code,scene:this.db.all('SELECT scene FROM scenery WHERE code=?',room.code)[0]?.scene,side,mode:room.mode,decks:[room.da,room.db],players:[player(room.a),player(room.b)],public:!!room.public}
  }
  async consume(ticket){
   const id=await digest(ticket);

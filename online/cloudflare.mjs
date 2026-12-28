@@ -64,11 +64,17 @@ export class Match extends DurableObject{
   for(const old of this.ctx.getWebSockets(String(grant.side)))old.close(4001,'Opened on another device');
   this.ctx.acceptWebSocket(ws,[String(grant.side)]);
   ws.serializeAttachment({grant});
-  await this.run(ws,{type:'poll'});
+  await this.run(ws,{type:'poll'});this.presence();
   return new Response(null,{status:101,webSocket:pair[0],headers:{'Sec-WebSocket-Protocol':protocol}})
+ }
+ presence(exclude){
+  const live=this.ctx.getWebSockets().filter(w=>w!==exclude&&w.readyState===1);
+  const paired=new Set(live.map(w=>w.deserializeAttachment().grant.side)).size===2;
+  for(const peer of live)try{peer.send(JSON.stringify({presence:paired}))}catch{}
  }
  async run(ws,a){
   const {grant}=ws.deserializeAttachment();
+  if(!['poll','ready','resign'].includes(a.type))check(this.ctx.getWebSockets(String(1-grant.side)).some(w=>w.readyState===1),'Paused until your opponent reconnects.',409);
   const result=await this.room.execute(grant,a,(views,save)=>{
    for(const peer of this.ctx.getWebSockets()){
     if(peer===ws)continue;
@@ -95,6 +101,6 @@ export class Match extends DurableObject{
   const socket=this.ctx.getWebSockets()[0];
   if(socket)await this.run(socket,{type:'poll'})
  }
- webSocketClose(ws,code,reason){ws.close(1000,'Closed')}
- webSocketError(ws){ws.close(1011,'Reconnect')}
+ webSocketClose(ws,code,reason){this.presence(ws);ws.close(1000,'Closed')}
+ webSocketError(ws){this.presence(ws);ws.close(1011,'Reconnect')}
 }
