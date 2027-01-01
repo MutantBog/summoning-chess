@@ -156,7 +156,7 @@ async function applyView(data){
  if(state.pending?.respond){
   const p=state.pending;
   if(p.options){
-   ask(p.kind==='step'?'Portal · Free step':'Chaos Storm · Promotion',p.kind==='step'?'Choose an empty adjacent square or stay here.':'Choose a pawn and piece. Queens first.',p.options.map(o=>[o.label,()=>send('decision',{target:o.i,promote:o.k})]))
+   ask(p.kind==='placement'?'Return piece':p.kind==='step'?'Portal · Free step':'Chaos Storm · Promotion',p.kind==='placement'?'Choose an adjacent return square.':p.kind==='step'?'Choose an empty adjacent square or stay here.':'Choose a pawn and piece. Queens first.',p.options.map(o=>[o.label,()=>send('decision',{target:o.i,promote:o.k})]))
   }else if(p.kind==='return'){
    ask('Return '+p.spell+'?', 'You have reached the limit for this piece. Wait for an opening or give it up permanently.',[['Await return',()=>send('awaitReturn')],['Decline permanently',()=>send('declineReturn')]])
   }else if(p.kind==='slow-haste'){
@@ -179,7 +179,7 @@ async function send(type,args={}){
   const data=await action({type,...args});
   if(data.menu){
    const {soul,keys,options,square:destination}=data.menu;
-   return ask(soul?'Soul Exchange':'Pawn promotion',soul?'Sacrifice the piece on '+square(args.targets[0])+' and return your choice there with a count of two.':'Choose the new piece on '+square(destination)+'.',[...keys.map(k=>[pieceNames[k],()=>send('cast',{...args,choice:k}),!options.includes(k)]),['Cancel',()=>{clear();paint()}]])
+   return ask(data.menu.revive?'Resurrection':soul?'Soul Exchange':'Pawn promotion',data.menu.revive?'Choose a captured piece.':soul?'Sacrifice the piece on '+square(args.targets[0])+' and return your choice there with a count of two.':'Choose the new piece on '+square(destination)+'.',[...keys.map(k=>[pieceNames[k],()=>send('cast',{...args,choice:k}),!options.includes(k)]),['Cancel',()=>{clear();paint()}]])
   }
   if(type==='targets'){
    allowed=data.targets;
@@ -234,7 +234,7 @@ function paint(){
   if(p?.wall)b.textContent='▥';
   if(p?.p){
    b.innerHTML=PieceArt.render(p.p);
-   b.title=[square(i),p.c?'Waiting '+p.c+(p.dispel?' · Exposed':' · Protected from capture'):'',p.f?'Frozen':'',p.h?'Shielded':'',p.slowImmune?'Immune to Haste':''].filter(Boolean).join(' · ');
+   if(p.f)b.classList.add('iced');if(p.mirror)b.classList.add('mirrored');b.title=[square(i),p.c?'Waiting '+p.c+(p.dispel?' · Exposed':' · Protected from capture'):'',p.f?'Frozen':'',p.h?'Shielded':'',p.slowImmune?'Immune to Haste':''].filter(Boolean).join(' · ');
    b.setAttribute('aria-label',p.p+' '+b.title);
    if(p.c){
     const badge=document.createElement('span');badge.className='count';badge.textContent=p.c;
@@ -293,6 +293,7 @@ el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.hr
 el('mute').onclick=()=>display('mute',Cinema.muting()?'Sound off':'Sound on');
 const decks=JSON.parse(localStorage.getItem('summoning-chaos-decks-v1')||'[]');
 for(const [i,d] of JSON.parse(sessionStorage.getItem('sc.imports')||'[]').entries())decks.push({name:d.name,deck:d.deck,id:'import'+i});
+for(const d of decks)if(d.deck?.Guardian){d.deck['On Guard']=1;delete d.deck.Guardian}
 const selection=()=>({scene:SCEnvironmentRotation.ids.indexOf(SCGameEnvironment.id),mode:el('mode').value,theme:el('theme').value,deck:el('mode').value==='chaos'?decks.find(d=>'deck'+d.id===el('theme').value)?.deck:undefined});
 el('buildDeck').onclick=()=>{sessionStorage.setItem('sc.invite',el('code').value);el('buildDeck').href='chaos.html?multiplayer=1&new=1'+location.hash};
 

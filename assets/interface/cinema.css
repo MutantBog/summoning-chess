@@ -40,3 +40,11 @@
 @media(max-width:600px){.scMovie p{font-size:14px}.scMovie button{font-size:13px;padding:6px}.scMovie .scActor{height:58px;width:58px}}
 
 .scMovie p{position:relative;padding-left:52px}.scMovie .scMini{position:absolute;top:0;left:0}.scMovie .scActor{display:block;margin:-75px 0 10px auto;float:none}.scMovie p{margin-bottom:12px}
+
+.iced::after,.mirrored::before{content:"";position:absolute;inset:2%;pointer-events:none}
+.iced::after{z-index:4;clip-path:polygon(4% 29%,32% 2%,53% 10%,77% 0,98% 30%,90% 88%,51% 99%,8% 88%);background:linear-gradient(54deg,#aef5ffbc,transparent 36%,#efffff9a 38%,transparent 41%),conic-gradient(from 23deg,#d7ffffb8,#42adf746,#bcefffab,#539ed739,#d3ffff94);box-shadow:inset 0 0 14px #cbffff}
+.mirrored::before{background:linear-gradient(125deg,#5d6994,#c1eeff 38%,#fff 39%,#9cbee3 41%,#555278);border:2px ridge #dcdbff}
+.mirrored .piece{filter:drop-shadow(0 3px 3px #3b165d);-webkit-box-reflect:below -25% linear-gradient(transparent,#fff6)}
+.demoAim{box-shadow:inset 0 0 0 3px #ffda84!important}
+#demoCard{width:clamp(66px,12vw,125px);margin:6px auto;border:2px solid #be9c59;border-radius:9px;overflow:hidden;background:#111625}
+#demoCard svg{display:block;width:100%;height:auto}

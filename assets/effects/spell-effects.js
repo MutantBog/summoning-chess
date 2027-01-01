@@ -41,7 +41,9 @@ const SpellFX = (()=>{
     "Purify": ["star", "cleanse"],
     "Ward": ["eye", "guard"],
     "Fortify": ["castle", "lock"],
-    "Guardian": ["wings", "guard"],
+    "The Mist":["moon","haunt"],
+    "Break Hades": ["gate","break"],
+    "On Guard": ["wings", "guard"],
     "Divine Shield": ["shield", "open"],
     "Holy Ground": ["ring", "guard"],
     "Dispel": ["shield", "break"],
@@ -58,7 +60,7 @@ const SpellFX = (()=>{
     "Apocalypse": ["flame", "impact"],
     "Temporal Reversal": ["hour", "reverse"]
   };
-  const hidden=new Set(['Phoenix Rising','Vengeful Spirit','Ward','Fortify','Phantom','Mimic']);
+  const hidden=new Set(['On Guard','Phoenix Rising','Vengeful Spirit','Ward','Fortify','Phantom','Mimic']);
   const moves=new Set(['Gust','Blink','Gravity Well','Mind Control','Recall','Transposition','Temporal Reversal','Chaos Storm']);
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   function plan(name,t,before,after,actor,prev){
@@ -79,7 +81,7 @@ const SpellFX = (()=>{
     if(name==='Temporal Reversal' && prev)links=[[prev.j,prev.i]];
     if(['Guardian','Holy Ground'].includes(name))points=indices.filter(i=>before[i]?.s===actor && before[i].k!=='k' && Math.abs(i%8-t[0]%8)<=1 && Math.abs((i>>3)-(t[0]>>3))<=1 && (name==='Holy Ground'||i===t[0]||before[i].k==='p'));
     if(!points.length && !blocked.length && !area.length && t.length)points=t;
-    if(name==='Chain Lightning')links=points.slice(1).map((p,i)=>[points[i],p]);
+    if(['Chain Lightning','Break Hades','Mirror Image'].includes(name))points=[...new Set([...t,...points])];
     if(name==='Soul Exchange' && points.length===2)links=[[t[0],points.find(x=>x!==t[0])]];
     return {points,links,blocked,area,center:t[0]};
   }
@@ -187,6 +189,47 @@ const SpellFX = (()=>{
           const center={opacity:1,transform:'scale(1.5)'};
           animate(p,mode==='pull'?[spread,center,{opacity:0,transform:'scale(1.5)'}]:[center,spread],delay+240,480);
         }
+      }
+    }
+    if(!still&&!secret){
+      const overlay=(i,body,size=1)=>{
+        const el=node(i,size);el.innerHTML='<svg width="100%" height="100%" viewBox="0 0 100 100">'+body+'</svg>';return el
+      };
+      if(name==='Time Warp'){
+        const hour=overlay(null,'<path d="M23 9H77Q77 36 50 50Q77 64 77 91H23Q23 64 50 50Q23 36 23 9" fill="#160f30db" stroke="#ffe28a" stroke-width="4"/><path d="M29 85L50 64L71 85Z" fill="#ffca52"/>',2.5);
+        animate(hour,[{opacity:0},{opacity:1},{opacity:1},{opacity:0}],0,1450);
+        for(let j=0;j<32;j++){let grain=node(null,.06);grain.style.background='#fff394';const dx=(j%9-4)*unit*.07;
+          animate(grain,[{transform:'translate('+dx+'px,'+unit*.78+'px)'},{transform:'translate(0,0)'},{transform:'translate('+dx+'px,-'+unit*.75+'px)',opacity:0}],j*17,820)}
+      }
+      if(name==='Earthquake')for(const i of area)animate(overlay(i,'<path d="M9 0L40 43L32 62L65 73L74 100M40 43L81 20L100 23" stroke="#231309" stroke-width="6" fill="none"/>'),[{opacity:0},{opacity:1},{opacity:0}],60,950);
+      if(name==='Mirror Image')for(const i of points){
+        const tile=node(i,.98);tile.style.background='linear-gradient(120deg,#76b6cb,#fff,#8d83bd)';tile.style.boxShadow='0 0 28px white';
+        animate(tile,[{opacity:0,transform:'scaleY(.1)'},{opacity:.95,filter:'brightness(2)'},{opacity:0}],0,1000)
+      }
+      if(name==='Lightning Strike'||name==='Chain Lightning'){
+        const strike=(a,b,time)=>{
+          const [x,y]=xy(b),[sx,sy]=a==null?[x,0]:xy(a);
+          const arc=document.createElementNS('http://www.w3.org/2000/svg','svg');
+          arc.style.cssText='position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px #54beff)';
+          const path=Array.from({length:9},(_,j)=>[(sx+(x-sx)*j/8)+(j%2?unit*.13:0),(sy+(y-sy)*j/8)+(j%2?unit*.08:0)].join(',')).join(' ');
+          arc.innerHTML='<polyline fill="none" stroke="#edfaff" stroke-width="4" points="'+path+'"/>';layer.append(arc);
+          animate(arc,[{opacity:0},{opacity:1},{opacity:.85},{opacity:0}],time,470)
+        };
+        const seed=center??points[0];strike(null,seed,0);
+        let wave=[seed],rest=points.filter(x=>x!==seed);
+        for(let n=1;n<=2;n++){const next=[];for(const i of rest){
+          const j=wave.find(j=>Math.max(Math.abs(i%8-j%8),Math.abs((i>>3)-(j>>3)))<=1);
+          if(j!=null){strike(j,i,260*n);next.push(i)}
+        }wave=next;rest=rest.filter(i=>!next.includes(i))}
+      }
+      if(name==='Break Hades'){
+        const [dest,origin]=points;
+        for(const side of [-1,1]){
+          const gate=overlay(origin,'<path fill="#30131b" stroke="#ff9f43" stroke-width="3" d="M50 90V8Q13 13 13 50V90ZM21 90V33M31 90V20M41 90V13M13 60H50"/>',1.65);
+          animate(gate,[{transform:'scaleX('+side+')'},{transform:'scaleX('+side+')',offset:.55},{transform:'translateX('+(-80*side)+'%) rotate('+(side*37)+'deg) scaleX('+side+')',opacity:0}],0,820)
+        }
+        trail(origin,dest,460);emblem(dest,'ruin','break',680);
+        for(let j=0;j<15;j++){const part=node(origin,.12);part.style.background='#f4a853';animate(part,[{opacity:1},{opacity:0,transform:'translate('+Math.cos(j*3)*unit+'px,'+Math.sin(j*3)*unit+'px) rotate(260deg)'}],420,510)}
       }
     }
     if(secret)emblem(null,'moon','haunt',0);

@@ -26,11 +26,13 @@ const ChaosDemo=(()=>{
    case 'possess':prepare(18,'p');patch(18,'P');break;
    case 'exchange':prepare(36,'P');patch(36,'Q');break;
    case 'phoenix':prepare(19,'b');patch(19,null);links.push([19,36]);break;
-   case 'mirror':clear(37);break;
+   case 'mirror':prepare(19,'b');patch(18,'q');patch(19,'n');patch(27,'p');break;
+   case 'hades':patch(60,null);patch(27,'K');break;
    case 'fire':case 'rift':case 'portal':points.forEach(clear);if(mode==='portal')links.push(points);break;
    case 'chain':points.forEach(i=>prepare(i,before[i]||'p'));points.slice(1).forEach((j,n)=>links.push([points[n],j]));break;
    case 'counter':links.push([3,27],[60,27]);break;
-   case 'quake':case 'snow':case 'holy':area.push(...points);break;
+   case 'snow':points.forEach(i=>prepare(i,'p'));area.push(...points);break;
+   case 'quake':case 'holy':area.push(...points);break;
   }
   return {before,after,points,links,area,center:points[0],mode};
  }
@@ -40,9 +42,14 @@ const ChaosDemo=(()=>{
   // Remove only prior workshop effect layers, never actual gameplay effects.
   document.querySelectorAll('.castLight[data-demo]').forEach(e=>e.remove());
   SpellAudio.stop();Mist.stopSound();
-  status.textContent=c.name+' — '+c.description+' · Illustrative effect';
+  let card=document.getElementById('demoCard');
+  if(!card){card=document.createElement('div');card.id='demoCard';status.before(card)}
+  card.innerHTML=c.name==='The Mist'?Mist.art():Grimoire.art(c.name);
+  status.textContent=c.name+' — '+c.description;
+  for(const cell of squares)cell.classList.remove('iced','demoAim','mirrored');
   const fixture=scene(c.name,illustration);restore(fixture.before);
-  const counts={Slow:[{27:2,18:1},{27:4}],Haste:[{36:2},{}],Awakening:[{36:2,45:1},{36:1}],'Time Warp':[{18:1,27:2},{18:2,27:3}],'Time Collapse':[{18:1,27:4,36:2,45:1},{}],'Soul Exchange':[{},{36:2}],'Vengeful Spirit':[{},{36:4}],'Divine Shield':[{36:2},{36:'⬡'}],'Chaos Storm':[{18:1,36:2},{}]};
+  for(const i of fixture.points)squares[i].classList.add('demoAim');
+  const counts={'Earthquake':[{18:1},{18:3,27:2,36:2}],'Lightning Strike':[{27:2},{}],'Chain Lightning':[{18:1,27:2,28:1},{}],Slow:[{27:2,18:1},{27:4}],Haste:[{36:2},{}],Awakening:[{36:2,45:1},{36:1}],'Time Warp':[{18:1,27:2},{18:2,27:3}],'Time Collapse':[{18:1,27:4,36:2,45:1},{}],'Soul Exchange':[{},{36:2}],'Vengeful Spirit':[{},{36:4}],'Divine Shield':[{36:2},{36:'⬡'}],'Chaos Storm':[{18:1,36:2},{}]};
   function mark(n){for(const [i,label] of Object.entries(counts[c.name]?.[n]||{})){
    const badge=document.createElement('span');badge.className='demoCount';badge.textContent=label;
    badge.style.borderColor=['','#489cff','#ab78ff','#ffb838','#f44367'][label]||'#88e1cb';squares[i].append(badge)
@@ -54,6 +61,8 @@ const ChaosDemo=(()=>{
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const commit=()=>{
    if(token!==epoch)return;restore(fixture.after);mark(1);
+   if(['Stasis','Frostbite','Eternal Prison','Blizzard'].includes(c.name))for(const i of fixture.points)squares[i].classList.add('iced');
+   if(c.name==='Mirror Image')for(const i of fixture.points)if(fixture.after[i])squares[i].classList.add('mirrored');
    if(c.name==='Meteor')Cinema.meteor([17,18,19],i=>squares[i]);
    if(c.name==='Phoenix Rising')Cinema.phoenix(36,i=>squares[i]);
    const prev=new Set(document.querySelectorAll('.castLight'));
@@ -63,7 +72,7 @@ const ChaosDemo=(()=>{
     const marker=document.createElement('span');marker.className='demo-effect';marker.style.setProperty('--demo-color',Grimoire.scenes[c.name].color);squares[i].append(marker);
    }
   };
-  if(reduced)commit();else setTimeout(commit,220);
+  if(reduced)commit();else setTimeout(commit,680);
   setTimeout(()=>{if(token!==epoch)return;status.textContent=c.name+' — '+c.description+' · Preview complete. Choose Preview to replay.';},1600);
  }
  return {init,play,scene};

@@ -32,3 +32,7 @@ Object.assign(Grimoire.scenes, {
     ["eye",50,21,0.91,0,"breathe"]
   ]}
 });
+
+Grimoire.scenes['The Mist']={color:'#cee0ff',shade:'#474966',land:'sea',layers:[
+ ['moon',50,35,.72,0,'float','gold'],['gust',45,40,.85,0,'dash','glass'],['gust',55,53,.91,0,'float','light']
+]};

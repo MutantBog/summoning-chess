@@ -1,12 +1,12 @@
 {
   "name": "summoning-chess",
   "private": true,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "engines": {"node": ">=22.13.0"},
   "scripts": {
     "build": "node online/build.cjs",
     "start": "node online/server.cjs",
-    "test": "npm run build && node tests/online.cjs && node tests/multiplayer.cjs && node tests/slow-haste.cjs && node tests/release11.cjs",
+    "test": "npm run build && node tests/online.cjs && node tests/multiplayer.cjs && node tests/slow-haste.cjs && node tests/release11.cjs && node tests/release12.cjs",
     "cloud:dev": "npm run build && wrangler dev",
     "cloud:check": "npm run build && wrangler deploy --dry-run",
     "cloud:deploy": "npm run build && wrangler deploy"

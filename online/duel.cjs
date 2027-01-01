@@ -46,7 +46,8 @@ class Duel{
   const label=p.publicName||'Concealed spell';
   this.log=label+(canceled?' was countered.':' resolved.');
   if(p.publicName)this.last[r.active()]={name:p.publicName,result:canceled?'Countered':'Resolved'};
-  if(p.n)this.last[1-r.active()]={name:'Counterspell',result:canceled?'Resolved':'Countered'};
+  if(p.n)this.last[1-r.active()]={name:p.autoGuard&&p.n===1?'On Guard':'Counterspell',result:canceled?'Resolved':'Countered'};
+  if(canceled&&!p.publicName)this.event({kind:'cast',who:r.active(),spell:p.k==='Echo'?prior.last:p.k,targets:[],reveal:true});
   this.event({kind:'resolve',who:r.active(),spell:p.publicName,targets:p.publicName&&!r.mist?.()?(p.points||awakened||p.t):[],canceled});
   this.pending=null;
   if(!canceled&&isSlow&&!blocked&&r.board(1-r.active())[p.t[0]]?.slowImmune){
@@ -57,6 +58,13 @@ class Duel{
  }
 
  async act(x,a){
+  const result=await this.perform(x,a),r=this.rules;
+  if(!result&&!this.resigned&&!r.result()&&!this.response()&&x===r.active()&&r.canEnd()&&r.hand(x).filter(k=>!r.locked(k)).length<=r.limit&&r.exhausted()){
+   await this.perform(x,{type:'end'})
+  }
+  return result
+ }
+ async perform(x,a){
   const r=this.rules,p=this.response(),h=r.hand(x),i=a.index,k=Number.isInteger(i)?h[i]:null;
   requirePlay(!this.resigned&&!r.result());
   if(a.type==='resign'){this.resigned=name(1-x)+' wins by resignation.';this.pending=null;return}
@@ -65,7 +73,7 @@ class Duel{
    if(p.options){
     const opt=p.options.find(o=>o.i===a.target&&o.k===a.promote);
     requirePlay(a.type==='decision'&&opt);r.chooseDecision(opt.i,opt.k);
-    this.event({kind:'choice',who:x,spell:p.kind==='storm'?'Chaos Storm':'Portal',targets:opt.i<0?[]:[opt.i]});return
+    this.event({kind:'choice',who:x,spell:p.kind==='placement'?null:p.kind==='storm'?'Chaos Storm':'Portal',targets:opt.i<0?[]:[opt.i]});return
    }
    if(p.kind==='return'){
     requirePlay(['awaitReturn','declineReturn'].includes(a.type));
@@ -82,7 +90,7 @@ class Duel{
    }
    requirePlay(['counter','pass'].includes(a.type));
    if(a.type==='counter'){
-    const j=h.indexOf('Counterspell');requirePlay(j>=0);this.spend(x,j);p.n++;p.respond=1-x;
+    const j=h.indexOf('Counterspell');requirePlay(j>=0);this.spend(x,j);if(r.guard)(r.snapshot().lastBy??=[null,null])[x]='Counterspell';p.n++;p.respond=1-x;
     this.event({kind:'cast',who:x,spell:'Counterspell',against:p.n>1?'Counterspell':p.publicName||'Concealed spell',targets:[]})
    }
    this.resolve(a.type==='pass');return
@@ -129,6 +137,11 @@ class Duel{
   if(g.b&&r.snapshot().b)points=[...new Set([...points,...g.b.flatMap((z,i)=>JSON.stringify(z)!==JSON.stringify(r.snapshot().b[i])?[i]:[])])];
   this.pending.points=points;
   this.event({kind:'cast',who:x,spell:shown,description:shown?r.info(k).description:'',targets:shown&&!r.mist?.()?points:[]});
+  if(r.guard?.(real)){
+   r.snapshot().guard[1-x]=g.guard[1-x]=false;
+   this.pending.autoGuard=true;this.pending.n=1;this.pending.respond=x;
+   this.event({kind:'cast',who:1-x,spell:'On Guard',targets:[]})
+  }
   this.resolve(false)
  }
 }

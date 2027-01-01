@@ -12,7 +12,7 @@ const fresh=()=>new Duel('chaos',['Balanced','Balanced']);
   const d=fresh(),r=d.rules,g=r.snapshot();g.b[8].c=4;
   assert.equal(r.trial('Slow',[8]),null,'Slow cannot add waiting time beyond four');
   g.b[8].c=0;g.b[8].w=1;
-  const blocked=r.trial('Slow',[8]);assert(blocked);assert.equal(blocked.b[8].c,0);assert.equal(blocked.b[8].slowImmune,undefined,'a warded Slow does not apply the Haste lock')
+  assert.equal(r.trial('Slow',[8]),null,'Ward prevents targeting');assert.equal(g.b[8].w,1)
  }
  {
   const d=fresh(),r=d.rules,g=r.snapshot();g.hand[0]=['Slow'];g.hand[1]=[];

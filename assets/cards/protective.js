@@ -19,9 +19,13 @@ Object.assign(Grimoire.scenes, {
     ["castle",50,40,1,0,"grow"],
     ["shield",50,45,0.52,0,"lock","gold"]
   ]},
-  "Guardian": {color:"#ffd689", shade:"#68512f", land:"shrine", layers:[
-    ["pawn",21,53,0.5],
-    ["pawn",79,53,0.5],
+  "Break Hades": {color:"#ff7130",shade:"#541224",land:"storm",layers:[
+    ["ruin",50,43,1,0,"rise","void"],["gate",50,39,1.13,0,"grow","gold"],
+    ["crack",50,41,.9,0,"flash","light"],["shard",22,49,.38,-30,"float","gold"],["shard",79,44,.4,36,"rise","gold"]
+  ]},
+  "On Guard": {color:"#ffd689", shade:"#68512f", land:"shrine", layers:[
+    ["shield",50,43,.9,0,"lock","gold"],
+    ["eye",50,41,.45,0,"flash","light"],
     ["wings",50,33,0.99,0,"tilt"],
     ["shield",50,38,0.81,0,"grow"]
   ]},

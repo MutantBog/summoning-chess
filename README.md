@@ -1,6 +1,6 @@
-# Summoning Chess 0.11.0
+# Summoning Chess 0.12.0
 
-Arcane v0.6.14 and Chaos v0.5.23 support private invitations, resumable online games, player accounts and public matchmaking. The same game can run on Node.js or Cloudflare Workers.
+Arcane v0.6.15 and Chaos v0.5.24 support private invitations, resumable online games, player accounts and public matchmaking. The same game can run on Node.js or Cloudflare Workers.
 
 [Play multiplayer](https://summoning-chess.mhvk7nghhy.workers.dev/online.html) · [Open the main menu](https://mutantbog.github.io/summoning-chess/)
 
@@ -11,7 +11,7 @@ Use Node.js 24. From the extracted folder run these commands.
     npm ci --omit=dev
     npm start
 
-Visit http://127.0.0.1:8732/online.html to start a game. For Cloudflare setup, sign-in keys, backups and two-device play, see [MULTIPLAYER.md](MULTIPLAYER.md). See RELEASE-0.11.0.md for the new rules, design decisions and verification scope.
+Visit http://127.0.0.1:8732/online.html to start a game. For Cloudflare setup, sign-in keys, backups and two-device play, see [MULTIPLAYER.md](MULTIPLAYER.md). See RELEASE-0.12.0.md for the new rules, design decisions and verification scope.
 
 ## Playing from your hand
 

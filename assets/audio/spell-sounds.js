@@ -41,7 +41,9 @@ const SpellAudio = (() => {
     "Purify": ["glass", 660, 988, 1318, 0.135],
     "Ward": ["sine", 220, 329, 440, 0.18],
     "Fortify": ["bass", 110, 147, 220, 0.1],
-    "Guardian": ["triangle", 294, 370, 440, 0.145],
+    "The Mist":["wind",90,120,60,.24],
+    "Break Hades": ["grit", 135, 55, 32, 0.26],
+    "On Guard": ["triangle", 294, 370, 440, 0.145],
     "Divine Shield": ["glass", 392, 587, 784, 0.13],
     "Holy Ground": ["glass", 196, 247, 294, 0.16],
     "Dispel": ["grit", 1230, 1710, 380, 0.055],
@@ -59,8 +61,13 @@ const SpellAudio = (() => {
     "Temporal Reversal": ["glass", 988, 659, 330, 0.115]
   };
   const active=new Set();
-  function stop(){for(const bus of active)bus.disconnect();active.clear()}
+  const clips={'Meteor':'Meteor-Strike.wav','The Mist':'the-mist.wav'};
+  let clip;
+  function stop(){clip?.pause();for(const bus of active)bus.disconnect();active.clear()}
   function play(ctx,name){
+    if(clips[name]&&typeof Audio!=='undefined'&&ctx){
+      clip?.pause();clip=new Audio('assets/audio/'+clips[name]);clip.volume=.7;clip.play().catch(()=>{});return
+    }
     if(!ctx || !scores[name] || ctx.state==='closed')return;
     if(ctx.state==='suspended')ctx.resume().catch(()=>{});
     while(active.size>=3){const oldest=active.values().next().value;oldest.disconnect();active.delete(oldest)}
