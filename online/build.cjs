@@ -88,6 +88,8 @@ ${C('const validDeck=', 'const clone=')}
 module.exports={arcane,chaos,validDeck,themes:DeckComposer.themes};
 `;
 fs.writeFileSync(path.join(__dirname,'rules.cjs'),source);
+// Reject incomplete checkouts before packaging concealed hands.
+if(!read('assets/interface/rune-back.svg').includes('<svg'))throw Error('Missing rune card back');
 const dest=path.join(__dirname,'../public');
 fs.mkdirSync(path.join(dest,'online'),{recursive:true});
 for(const file of ['assets','arcane.html','chaos.html','online.html','online/client.js','online/client.css']){

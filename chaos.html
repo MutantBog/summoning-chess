@@ -39,27 +39,27 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 .counterElectric{position:absolute;inset:-48% -2% -35%;width:104%;height:183%;overflow:visible;pointer-events:none;z-index:1;animation:counterElectricLife 1.2s both}.counterElectric path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.counterElectric .arcGlow{stroke:#a855ff;stroke-width:5;filter:blur(3px)}.counterElectric .arcCore{stroke:#f4ddff;stroke-width:1.4;filter:drop-shadow(0 0 3px #b477ff)}@keyframes counterElectricLife{0%{opacity:0;transform:scale(.25)}15%{opacity:1;transform:scale(1.02)}65%{opacity:.95}100%{opacity:0;transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.counterTitle *{animation:none!important}.counterElectric,.counterShard,.counterFlash{display:none}}
 </style>
-<link rel="stylesheet" href="assets/wizards/duel.css?v=0120"><meta name="game-version" content="0.12.1">
-<link rel="stylesheet" href="assets/environments/game-environment.css?v=0120">
-<link rel="stylesheet" href="assets/cards/card-animations.css?v=0120">
-<link rel="stylesheet" href="assets/cards/card-presentation.css?v=0120">
-<link rel="stylesheet" href="assets/interface/card-preview.css?v=0120">
-<link rel="stylesheet" href="assets/interface/match-ui.css?v=0120">
-<link rel="stylesheet" href="assets/interface/cinema.css?v=0120"><script src="assets/interface/cinema.js?v=0120"></script><script src="assets/cards/shared-art.js?v=0120"></script>
-<script src="assets/cards/temporal.js?v=0120"></script>
-<script src="assets/cards/spatial.js?v=0120"></script>
-<script src="assets/cards/necromancy.js?v=0120"></script>
-<script src="assets/cards/elemental.js?v=0120"></script>
-<script src="assets/cards/illusion.js?v=0120"></script>
-<script src="assets/cards/protective.js?v=0120"></script>
-<script src="assets/cards/arcane.js?v=0120"></script>
-<script src="assets/cards/chaos.js?v=0120"></script>
-<script src="assets/interface/piece-art.js?v=0120"></script>
-<script src="assets/interface/card-inspection.js?v=0120"></script>
-<script src="assets/effects/spell-effects.js?v=0120"></script>
-<script src="assets/audio/spell-sounds.js?v=0120"></script>
-<script src="assets/interface/last-spell.js?v=0120"></script><script src="assets/interface/variant-ai.js?v=0120"></script><script src="assets/interface/game-save.js?v=0120"></script>
-<link rel="stylesheet" href="assets/interface/deck-builder.css?v=0120"><link rel="stylesheet" href="assets/interface/chaos-refinement.css?v=0120"><div id="workshop"><aside id="deckProgress" hidden role="status" aria-live="polite"><strong id="deckProgressCount">0/40 cards</strong><small id="deckProgressRemaining">40 cards needed</small><progress id="deckProgressBar" max="40" value="0" aria-label="Deck completion"></progress><button id="startgame" hidden>Start Game</button></aside><h1>✦ Arcane Chaos</h1><p>Deck workshop · Chaos v0.5.25</p><a href="index.html?menu=1" data-main-menu>Main menu</a><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button></div><div class="desk"><div class="panel"><strong>Match setup</strong> <button id="workshopRules" type="button">Rules</button><p id="setupnote">Choose a match mode and complete a deck.</p><div id="setupSettings"><div id="matchSettings" class="match-settings"><label><span class="setupLabel">Play as</span><select id="mode" aria-label="Play as"><option value="ai">Play as White — Black AI</option><option value="local">Two players — pass and play</option><option value="aiWhite">Play as Black — White AI</option></select></label><label for="difficulty">AI level <select id="difficulty" aria-label="AI difficulty"><option value="1">1 — Beginner</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10 — Expert</option></select></label></div></div><p>40 cards · Up to 2 standard legendary cards plus 2 The Mist. Choose a school and build a themed deck, or pick spells below.</p></div><div class="deck-studio"><label for="newDeckKind">New Deck</label><select id="newDeckKind" aria-label="New deck type"><option value="">Choose deck type…</option><option value="custom">Custom</option><option value="prebuilt">Pre-built</option></select><div id="themePicker" hidden><label for="theme">Deck theme</label><select id="theme" aria-label="Deck theme"></select><button id="prebuilt">Choose theme</button></div><div id="customTools"><button id="auto">Balanced random 40</button><button id="fill">Fill remaining cards</button></div><div id="draftBox" class="deck-case" tabindex="0"><div id="draftArt" class="deck-cover"></div><div class="deck-case-actions"><input id="name" aria-label="Deck name" placeholder="Deck name" maxlength="60"><textarea id="description" aria-label="Deck description" placeholder="Optional description" maxlength="400"></textarea><button id="save">Save deck</button></div></div><p id="msg" role="status"></p></div></div>
+<link rel="stylesheet" href="assets/wizards/duel.css?v=0122"><meta name="game-version" content="0.12.2">
+<link rel="stylesheet" href="assets/environments/game-environment.css?v=0122">
+<link rel="stylesheet" href="assets/cards/card-animations.css?v=0122">
+<link rel="stylesheet" href="assets/cards/card-presentation.css?v=0122">
+<link rel="stylesheet" href="assets/interface/card-preview.css?v=0122">
+<link rel="stylesheet" href="assets/interface/match-ui.css?v=0122">
+<link rel="stylesheet" href="assets/interface/cinema.css?v=0122"><script src="assets/interface/cinema.js?v=0122"></script><script src="assets/cards/shared-art.js?v=0122"></script>
+<script src="assets/cards/temporal.js?v=0122"></script>
+<script src="assets/cards/spatial.js?v=0122"></script>
+<script src="assets/cards/necromancy.js?v=0122"></script>
+<script src="assets/cards/elemental.js?v=0122"></script>
+<script src="assets/cards/illusion.js?v=0122"></script>
+<script src="assets/cards/protective.js?v=0122"></script>
+<script src="assets/cards/arcane.js?v=0122"></script>
+<script src="assets/cards/chaos.js?v=0122"></script>
+<script src="assets/interface/piece-art.js?v=0122"></script>
+<script src="assets/interface/card-inspection.js?v=0122"></script>
+<script src="assets/effects/spell-effects.js?v=0122"></script>
+<script src="assets/audio/spell-sounds.js?v=0122"></script>
+<script src="assets/interface/last-spell.js?v=0122"></script><script src="assets/interface/variant-ai.js?v=0122"></script><script src="assets/interface/game-save.js?v=0122"></script>
+<link rel="stylesheet" href="assets/interface/deck-builder.css?v=0122"><link rel="stylesheet" href="assets/interface/chaos-refinement.css?v=0122"><div id="workshop"><aside id="deckProgress" hidden role="status" aria-live="polite"><strong id="deckProgressCount">0/40 cards</strong><small id="deckProgressRemaining">40 cards needed</small><progress id="deckProgressBar" max="40" value="0" aria-label="Deck completion"></progress><button id="startgame" hidden>Start Game</button></aside><h1>✦ Arcane Chaos</h1><p>Deck workshop · Chaos v0.5.26</p><a href="index.html?menu=1" data-main-menu>Main menu</a><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button></div><div class="desk"><div class="panel"><strong>Match setup</strong> <button id="workshopRules" type="button">Rules</button><p id="setupnote">Choose a match mode and complete a deck.</p><div id="setupSettings"><div id="matchSettings" class="match-settings"><label><span class="setupLabel">Play as</span><select id="mode" aria-label="Play as"><option value="ai">Play as White — Black AI</option><option value="local">Two players — pass and play</option><option value="aiWhite">Play as Black — White AI</option></select></label><label for="difficulty">AI level <select id="difficulty" aria-label="AI difficulty"><option value="1">1 — Beginner</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10 — Expert</option></select></label></div></div><p>40 cards · Up to 2 standard legendary cards plus 2 The Mist. Choose a school and build a themed deck, or pick spells below.</p></div><div class="deck-studio"><label for="newDeckKind">New Deck</label><select id="newDeckKind" aria-label="New deck type"><option value="">Choose deck type…</option><option value="custom">Custom</option><option value="prebuilt">Pre-built</option></select><div id="themePicker" hidden><label for="theme">Deck theme</label><select id="theme" aria-label="Deck theme"></select><button id="prebuilt">Choose theme</button></div><div id="customTools"><button id="auto">Balanced random 40</button><button id="fill">Fill remaining cards</button></div><div id="draftBox" class="deck-case" tabindex="0"><div id="draftArt" class="deck-cover"></div><div class="deck-case-actions"><input id="name" aria-label="Deck name" placeholder="Deck name" maxlength="60"><textarea id="description" aria-label="Deck description" placeholder="Optional description" maxlength="400"></textarea><button id="save">Save deck</button></div></div><p id="msg" role="status"></p></div></div>
 <details class="panel"><summary>Deck list · <span id="count"></span></summary><div id="deck"></div></details>
 <details class="panel" id="library" open><summary>Saved decks · up to 5</summary><div id="saved"></div></details><details class="panel" id="demonstration"><summary>Spell demonstrations</summary><div id="board" class="board"></div><p id="preview" aria-live="polite">Choose Preview on a card.</p></details>
 <h2>Spell collection</h2><div class="filters">
@@ -67,7 +67,7 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 <select id="filter" aria-label="School"></select>
 <select id="category" aria-label="Collection view"><option value="all">All spells</option><option value="deck">In deck</option><option value="available">Can add</option><option value="legend">Legendary</option></select>
 <button id="resetFilters">Reset filters</button></div>
-<p><span id="results" role="status"></span> · Hold or choose Info for casting rules.</p><div id="cards" class="grid"></div></div><section id="match" hidden><h1>Summoning Chess</h1><div class="label">Chaos v0.5.25</div><div id="liveSettings"></div><div class="bar"><button id="paritySound" aria-label="Toggle sound">🔊</button><button id="parityRules">Rules</button><button id="parityUpdates">See updates</button><button id="parityController">Controller options</button><button id="restartMatch">Restart</button><button id="exitmatch">Return to Decks</button><a href="index.html?menu=1" data-main-menu>Main menu</a></div><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button><button type="button" data-wizards aria-pressed="true">Wizards: On</button></div><p id="matchNavStatus" role="status" hidden></p><div id="topLabel" class="label"></div><div id="top" class="hand"></div><div id="mistClock" hidden></div><div id="liveboard" class="board"></div><button id="viewLastTurn" type="button">View Last Turn</button><dialog id="turnHistory"><strong id="historyTitle">Last turn</strong><div id="lastActions"></div><img id="lastReplay" alt="Looping replay of the opponent’s last chess move" hidden style="width:min(100%,320px);display:block;margin:8px auto;border:1px solid #82704e"><p id="replayStatus" aria-live="polite"></p><button id="restartReplay" hidden>Replay again</button><details><summary>Full move and spell history</summary><div id="historyList"></div></details><label><input type="checkbox" id="historyMarks" checked> Highlight last move and spell squares</label><p><button id="closeLastTurn">Close</button></p></dialog><div id="hand" class="hand"></div><div id="bottomLabel" class="label"></div><div id="turnlabel" class="status"></div><div id="glog" class="label" role="status"></div><small id="saveStatus" role="status" hidden></small><div class="bar"><button id="reveal" class="revealHint">Tap to reveal hand ←</button><button id="endturn">End turn</button><button id="cancelspell">Cancel selection</button></div></section><dialog id="chaosGuide" class="guide" aria-labelledby="chaosGuideTitle"><header><h2 id="chaosGuideTitle">How to play Chaos</h2></header><div id="chaosBody" tabindex="0">
+<p><span id="results" role="status"></span> · Hold or choose Info for casting rules.</p><div id="cards" class="grid"></div></div><section id="match" hidden><h1>Summoning Chess</h1><div class="label">Chaos v0.5.26</div><div id="liveSettings"></div><div class="bar"><button id="paritySound" aria-label="Toggle sound">🔊</button><button id="parityRules">Rules</button><button id="parityUpdates">See updates</button><button id="parityController">Controller options</button><button id="restartMatch">Restart</button><button id="exitmatch">Return to Decks</button><a href="index.html?menu=1" data-main-menu>Main menu</a></div><div class="sc-environment-tools"><span data-sc-environment-name></span><button type="button" data-sc-graphics>Graphics: High</button><button type="button" data-wizards aria-pressed="true">Wizards: On</button></div><p id="matchNavStatus" role="status" hidden></p><div id="topLabel" class="label"></div><div id="top" class="hand"></div><div id="mistClock" hidden></div><div id="liveboard" class="board"></div><button id="viewLastTurn" type="button">View Last Turn</button><dialog id="turnHistory"><strong id="historyTitle">Last turn</strong><div id="lastActions"></div><img id="lastReplay" alt="Looping replay of the opponent’s last chess move" hidden style="width:min(100%,320px);display:block;margin:8px auto;border:1px solid #82704e"><p id="replayStatus" aria-live="polite"></p><button id="restartReplay" hidden>Replay again</button><details><summary>Full move and spell history</summary><div id="historyList"></div></details><label><input type="checkbox" id="historyMarks" checked> Highlight last move and spell squares</label><p><button id="closeLastTurn">Close</button></p></dialog><div id="hand" class="hand"></div><div id="bottomLabel" class="label"></div><div id="turnlabel" class="status"></div><div id="glog" class="label" role="status"></div><small id="saveStatus" role="status" hidden></small><div class="bar"><button id="reveal" class="revealHint">Tap to reveal hand ←</button><button id="endturn">End turn</button><button id="cancelspell">Cancel selection</button></div></section><dialog id="chaosGuide" class="guide" aria-labelledby="chaosGuideTitle"><header><h2 id="chaosGuideTitle">How to play Chaos</h2></header><div id="chaosBody" tabindex="0">
 <p><strong>White moves first.</strong> Put the other king in check. If your opponent can’t escape with a move or a spell, it’s <strong>checkmate</strong> and you win.</p>
 <h3>On your turn</h3>
 <ol><li>You draw one card automatically if you have any left in your deck.</li>
@@ -79,7 +79,7 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 <p class="example">Move a pawn. It shows <strong>2</strong> immediately. Your next turn starts at <strong>1</strong>. On your following turn it becomes active. When the number disappears, you can move it again.</p>
 <p>Waiting pieces still block paths and can put a king in check. Spells can shorten the wait or remove protection. Hold a piece to see what’s affecting it.</p>
 <h3>Promotion and piece limits</h3>
-<p>Move a pawn to either back row to promote, even with magic. Each color may have two queens and three each of rooks, bishops and knights. Choose a type with space left. If every type is full, you cannot enter the back row. Chaos Storm promotes home-row pawns, queens first. Excess pawns stay put when all limits are full.</p>
+<p>Move a pawn to either back row to promote, even with magic. Each color may have two queens and three each of rooks, bishops and knights. Choose a type with space left. If every type is full, you cannot enter the back row. Chaos Storm scatters pieces across the whole board. Both kings stay safe through every promotion. Choose your home-row pawns to promote, queens first. Excess pawns stay put when all limits are full.</p>
 <p>If a banished piece is blocked by a limit, choose to wait or give it up permanently. Waiting pieces return in banishment order as slots open. Both players see their icons.</p>
 <h3>Timing and bonus moves</h3>
 <p>Magic can raise a count to four. Counts drop at the start of the owner’s turn. Blue means 1, purple 2, amber 3 and crimson 4. Slow and Vengeful Spirit block Haste until the count clears. A snowflake means frozen. A shield blocks capture.</p>
@@ -100,10 +100,10 @@ h2{font:small-caps 22px Georgia,serif;letter-spacing:1.5px;color:#f3dca0}
 <p><strong>Knight</strong> moves two squares in one direction and one to the side. It can jump over pieces.</p><p><strong>King</strong> moves one square in any direction, as long as it is safe.</p>
 <p>To <strong>castle</strong>, move the king two squares toward a rook. Neither piece may have moved. Both must be ready, the path must be empty, and the king can’t start in check, cross an attacked square or land on one. The rook then waits like other pieces.</p></details>
 <details><summary>Choosing sides and resuming</summary><p>Choose <strong>Play as Black</strong> for White to open automatically. AI level 1 is easiest and 10 is hardest. Changing sides starts a new match after you confirm. Restart shuffles both decks again.</p><p>In <strong>Two players</strong>, pass the device before revealing the next hand.</p><p>Choose <strong>Resume last game</strong> on the main menu to continue in the same browser. Starting a new match replaces that save.</p></details>
-</div><footer><button id="chaosGuideClose" autofocus>Close rules</button></footer></dialog><dialog id="reactionDialog" aria-labelledby="reactionTitle"><h2 id="reactionTitle"></h2><div id="reactionBody"></div><div id="reactionChoices"></div></dialog><dialog id="parityDialog"><h2 id="parityTitle"></h2><div id="parityBody"></div><button onclick="this.closest('dialog').close()">Go Back / Close</button></dialog><dialog id="pieceInfo" aria-labelledby="pieceInfoName"><h2 id="pieceInfoName"></h2><div id="pieceInfoArt"></div><p id="pieceInfoText"></p><button id="pieceInfoClose">Close</button></dialog><dialog id="inspect" aria-labelledby="inspectName"><h2 id="inspectName"></h2><div id="inspectArt"></div><p id="inspectEffect"></p><h3>How to cast</h3><p id="inspectCast"></p><p id="inspectTiming"></p><small>Chaos spell rules — some effects remain simplified.</small><p><button id="inspectPreview">Preview effect and sound</button><button id="inspectClose">Close</button></p></dialog><script src="assets/interface/chaos-catalog.js?v=0120"></script>
-<script src="assets/interface/illustrations.js?v=0120"></script>
-<script src="assets/interface/deck-composer.js?v=0120"></script><script src="assets/interface/deck-builder.js?v=0120"></script><script src="assets/interface/chaos-demo.js?v=0120"></script><script src="assets/interface/hand-fan.js?v=0120"></script>
-<link rel="stylesheet" href="assets/interface/mist.css?v=0120"><script src="assets/interface/mist.js?v=0120"></script><link rel="stylesheet" href="assets/interface/playing-hand.css?v=0120"><script src="assets/interface/playing-hand.js?v=0120"></script><link rel="stylesheet" href="assets/interface/display.css?v=0120"><script src="assets/interface/display.js?v=0120"></script><script>Grimoire.scenes["The Mist"]={color:"#e4c77e"};const originalGrimoireArt=Grimoire.art;Grimoire.art=name=>name==="The Mist"?Mist.art():originalGrimoireArt(name);const colors=['#577fc8','#9064cf','#438f75','#cf7045','#b96ab3','#b59a4e','#7854bc','#ba454e'];const schools=[...new Set(cards.map(c=>c.school))];const $=id=>document.getElementById(id);let deck={},id=null,ctx;const key='summoning-chaos-decks-v1';let saved=[],legacyArchiveReady=true;try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[];
+</div><footer><button id="chaosGuideClose" autofocus>Close rules</button></footer></dialog><dialog id="reactionDialog" aria-labelledby="reactionTitle"><h2 id="reactionTitle"></h2><div id="reactionBody"></div><div id="reactionChoices"></div></dialog><dialog id="parityDialog"><h2 id="parityTitle"></h2><div id="parityBody"></div><button onclick="this.closest('dialog').close()">Go Back / Close</button></dialog><dialog id="pieceInfo" aria-labelledby="pieceInfoName"><h2 id="pieceInfoName"></h2><div id="pieceInfoArt"></div><p id="pieceInfoText"></p><button id="pieceInfoClose">Close</button></dialog><dialog id="inspect" aria-labelledby="inspectName"><h2 id="inspectName"></h2><div id="inspectArt"></div><p id="inspectEffect"></p><h3>How to cast</h3><p id="inspectCast"></p><p id="inspectTiming"></p><small>Chaos spell rules — some effects remain simplified.</small><p><button id="inspectPreview">Preview effect and sound</button><button id="inspectClose">Close</button></p></dialog><script src="assets/interface/chaos-catalog.js?v=0122"></script>
+<script src="assets/interface/illustrations.js?v=0122"></script>
+<script src="assets/interface/deck-composer.js?v=0122"></script><script src="assets/interface/deck-builder.js?v=0122"></script><script src="assets/interface/chaos-demo.js?v=0122"></script><script src="assets/interface/hand-fan.js?v=0122"></script>
+<link rel="stylesheet" href="assets/interface/mist.css?v=0122"><script src="assets/interface/mist.js?v=0122"></script><link rel="stylesheet" href="assets/interface/playing-hand.css?v=0122"><script src="assets/interface/playing-hand.js?v=0122"></script><link rel="stylesheet" href="assets/interface/display.css?v=0122"><script src="assets/interface/display.js?v=0122"></script><script>Grimoire.scenes["The Mist"]={color:"#e4c77e"};const originalGrimoireArt=Grimoire.art;Grimoire.art=name=>name==="The Mist"?Mist.art():originalGrimoireArt(name);const colors=['#577fc8','#9064cf','#438f75','#cf7045','#b96ab3','#b59a4e','#7854bc','#ba454e'];const schools=[...new Set(cards.map(c=>c.school))];const $=id=>document.getElementById(id);let deck={},id=null,ctx;const key='summoning-chaos-decks-v1';let saved=[],legacyArchiveReady=true;try{saved=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(saved))saved=[];
  for(const d of saved)if(d.deck?.Guardian){d.deck['On Guard']=1;delete d.deck.Guardian}
 if(saved.length>5){try{if(!localStorage.getItem(key+'-legacy-archive'))localStorage.setItem(key+'-legacy-archive',JSON.stringify(saved))}catch{legacyArchiveReady=false}saved=saved.slice(0,5)}}catch{};const total=()=>Object.values(deck).reduce((a,b)=>a+b,0);const legendary=()=>cards.filter(c=>c.group===7&&c.name!=="The Mist").reduce((a,c)=>a+(deck[c.name]||0),0);function el(tag,text,parent){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}function btn(text,parent,fn){let b=el('button',text,parent);b.onclick=fn;return b}function add(c){if(total()<40&&(deck[c.name]||0)<c.max&&(c.group!==7||c.name==="The Mist"||legendary()<2)){deck[c.name]=(deck[c.name]||0)+1;updateCounts()}}function remove(c){if(deck[c.name]){deck[c.name]--;updateCounts()}}
 for(const c of cards){
@@ -152,23 +152,46 @@ function normalWait(p){if(p.undead){delete p.undead;delete p.dispel}
  wait(p,2,p.slowImmune)
 }
 function unmask(p){if(p.temp){p.k=p.temp.k;p.s=p.temp.s;delete p.temp}}
+function safeStorm(b){
+ const kings=[0,1].map(s=>b.findIndex(p=>p?.k==='k'&&p.s===s));
+ if(kings.includes(-1)||near(...kings)||check(b,0)||check(b,1))return false;
+ // Promotions change attack patterns but never occupancy. Testing each
+ // reachable form on each pawn covers all combinations without a reroll.
+ for(const s of [0,1]){
+  const home=b.flatMap((p,i)=>p?.s===s&&p.k==='p'&&back(i)?[i]:[]);
+  const queens=caps.q-b.filter(p=>p?.s===s&&p.k==='q').length;
+  for(const i of home){
+   const pawn=b[i];
+   for(const k of promotions(b,pawn)){
+    if(k!=='q'&&home.length<=queens)continue;
+    b[i]={...pawn,k};
+    const threats=geo(b,i,true);
+    b[i]=pawn;
+    if(threats.includes(kings[1-s]))return false
+   }
+  }
+ }
+ return true
+}
 function storm(g){
  const army=g.b.filter(p=>p&&!p.wall).map(p=>{
   unmask(p);
   return {...pc(p.k,p.s,p.i),uid:p.uid,moved:true}
  });
- const slots=g.b.map((p,i)=>p&&!p.wall?i:-1).filter(i=>i>=0);
- // Reject checks on the caster. A bounded search keeps a dense board responsive.
- for(let attempt=0;attempt<512;attempt++){
-  const b=Array(64).fill(null),order=shuffle(attempt<128?slots:Array.from({length:64},(_,i)=>i));
-  army.forEach((p,i)=>b[order[i]]=p);
-  // Swap misplaced pawns out before checking the final position.
-  for(let i of [...Array(8).keys(),...Array.from({length:8},(_,i)=>56+i)]){
-   if(b[i]?.k!=='p'||b[i].s===(i<8?1:0))continue;
-   const j=order.find(j=>!back(j)&&b[j]?.k!=='p');
-   if(j!=null)[b[i],b[j]]=[b[j],b[i]]
+ if(!validArmy(army))return false;
+ const squares=Array.from({length:64},(_,i)=>i);
+ // Sample without replacement. Give each pawn a legal square, then fill
+ // the remaining squares in random order. Both sides use the same test.
+ const pawns=army.filter(p=>p.k==='p'),others=army.filter(p=>p.k!=='p');
+ for(let attempt=0;attempt<2048;attempt++){
+  const b=Array(64).fill(null),order=shuffle(squares);
+  for(const p of shuffle(pawns)){
+   const j=order.findIndex(i=>!back(i)||p.s===(i<8?1:0));
+   if(j<0)return false;
+   b[order.splice(j,1)[0]]=p
   }
-  if(b.some((p,i)=>p?.k==='p'&&back(i)&&p.s!==(i<8?1:0))||check(b,g.s)||!validArmy(b))continue;
+  for(const p of others)b[order.pop()]=p;
+  if(!safeStorm(b))continue;
   g.stormChoice=true;
   for(const o of g.ban){
    unmask(o.p);const z=o.p;o.p={...pc(z.k,z.s,z.i),uid:z.uid,moved:z.moved}
@@ -213,7 +236,7 @@ function chooseDecision(i,k){
  if(d.kind==='storm'){
   if(!d.types.includes(k))throw Error('Invalid promotion');
   G.b[i].k=k;
-  if(check(G.b,G.s)&&!storm(G))throw Error('Cannot shuffle safely')
+  // The complete arrangement was checked before offering this choice.
  }else{
   if(i!==-1){
    const p=G.b[d.at];
@@ -962,10 +985,10 @@ $('parityRules').onclick=$('workshopRules').onclick=()=>{
  $('chaosGuide').showModal();$('chaosBody').scrollTop=0;
 };
 $('chaosGuideClose').onclick=()=>$('chaosGuide').close();
-$('parityUpdates').onclick=()=>parityInfo('Chaos v0.5.25 · Release 0.12.1','Break Hades, On Guard, post-move Temporal Reversal, revised waits and wards, two-wave lightning, move-based Mist and automatic turn endings. Preview the new effects in the workshop.');
+$('parityUpdates').onclick=()=>parityInfo('Chaos v0.5.26 · Release 0.12.2','Full-board Chaos Storm, safe kings through promotion, restored card backs, two-wave lightning, move-based Mist and automatic turn endings. Preview the new effects in the workshop.');
 $('parityController').onclick=()=>{parityInfo('Controller options','D-pad or stick: navigate board. A/Cross: select. B/Circle: cancel. X/Square: inspect piece. Y/Triangle: inspect card. LB/RB: select card. Menu: end turn.');let b=$('parityBody');btn('Vibration: '+(vibration?'on':'off'),b,()=>{vibration=vibration?0:1;$('parityDialog').close();$('parityController').click()})};
 function padTick(){let p=Array.from(navigator.getGamepads?.()||[]).find(Boolean);if(p&&$('reactionDialog').open){let a=p.buttons.map(b=>b.pressed),bs=Array.from($('reactionChoices').querySelectorAll('button')),i=bs.indexOf(document.activeElement);if(a[14]&&!padPrev[14])bs[(i+bs.length-1)%bs.length]?.focus();if(a[15]&&!padPrev[15])bs[(i+1)%bs.length]?.focus();if(a[0]&&!padPrev[0])(bs.includes(document.activeElement)?document.activeElement:bs[0])?.click();if(a[1]&&!padPrev[1])bs.slice(-1)[0]?.click();padPrev=a;requestAnimationFrame(padTick);return;}if(p&&G&&!fxBusy&&!G.done&&!document.querySelector('dialog[open]')&&!(G.ai&&G.s===(G.aiSide??1))){let a=p.buttons.map(b=>b.pressed);a[12]=a[12]||p.axes[1]<-.6;a[13]=a[13]||p.axes[1]>.6;a[14]=a[14]||p.axes[0]<-.6;a[15]=a[15]||p.axes[0]>.6;let hit=i=>a[i]&&!padPrev[i],d=(G.ai?1-(G.aiSide??1):G.s)===1?-1:1;if(hit(12))padCursor=Math.max(0,Math.min(63,padCursor-8*d));if(hit(13))padCursor=Math.max(0,Math.min(63,padCursor+8*d));if(hit(14))padCursor=Math.max(0,Math.min(63,padCursor-d));if(hit(15))padCursor=Math.max(0,Math.min(63,padCursor+d));let e=$('liveboard').querySelector('[data-square="'+padCursor+'"]');document.querySelectorAll('.padFocus').forEach(q=>q.classList.remove('padFocus'));e?.classList.add('padFocus');let cs=[...$('hand').querySelectorAll('.card')];if(cs.length&&(hit(4)||hit(5))){padCard=(padCard+(hit(5)?1:-1)+cs.length)%cs.length;cs[padCard]?.classList.add('padFocus');CardLens.show(cs[padCard])}if(cs[padCard])cs[padCard].classList.add('padFocus');if(hit(0)){if(G.hidden)$('reveal').click();else if(padCard>=0){cs[padCard]?.click();if(!spell||arity(spell)){PlayingHand.hide();padCard=-1}}else e?.click()}if(hit(1)){CardLens.hide();$('cancelspell').click();padCard=-1}if(hit(2))inspectPiece(padCursor);if(hit(3)&&!G.hidden&&cs[padCard]){let k=G.hand[G.s][padCard],i=cards.findIndex(c=>c.name===k);if(i>=0)inspect(cards[i],i)}if(hit(9))$('endturn').click();padPrev=a}else padPrev=[];requestAnimationFrame(padTick)}requestAnimationFrame(padTick);
 
 if(restoreChaos())globalThis.SCGameSave?.consumeNew();
 setInterval(()=>{if(!G)return;if(Mist.active(G))Mist.clock(G);else if(!$('mistClock').hidden&&!fxBusy){paint();}},250);
-</script><script src="assets/environments/environment-config.js?v=0120"></script><script src="assets/environments/rotation.js?v=0120"></script><script src="assets/environments/environment-engine.js?v=0120"></script><script src="assets/environments/game-environment.js?v=0120"></script><script src="assets/menu/return-menu.js?v=0120"></script><script src="assets/wizards/figures.js?v=0120"></script><script src="assets/wizards/duel.js?v=0120"></script></html>
+</script><script src="assets/environments/environment-config.js?v=0122"></script><script src="assets/environments/rotation.js?v=0122"></script><script src="assets/environments/environment-engine.js?v=0122"></script><script src="assets/environments/game-environment.js?v=0122"></script><script src="assets/menu/return-menu.js?v=0122"></script><script src="assets/wizards/figures.js?v=0122"></script><script src="assets/wizards/duel.js?v=0122"></script></html>
