@@ -77,5 +77,12 @@ const cast=(d,t=[],choice)=>d.act(0,{type:'cast',index:0,targets:t,choice});
  g.mistMoves=[4,5];d=freshWith(g);await d.rules.move([52,36]);assert(!d.rules.mist());
  g=fresh().rules.snapshot();g.hand=[['Resurrection'],[]];g.grave[0].push(g.b[57]);g.b[57]=g.b[48];g.b[48]=null;g.b[49]=null;
  d=freshWith(g);await cast(d,[],'n');assert.equal(d.response().kind,'placement');await d.act(0,{type:'decision',target:48,promote:''});assert.equal(d.rules.snapshot().b[48].k,'n');
+ d=fresh();r=d.rules;g=r.snapshot();
+ assert.equal(r.trial('Purify',[]),null);assert.equal(r.trial('Time Collapse',[]),null);
+ g.hand=[['Stasis'],['Temporal Reversal']];g.draw=[[],[]];
+ await d.act(0,move(52,36));await d.act(0,{type:'end'});await d.act(1,move(12,28));
+ assert.equal(r.active(),1);await d.act(1,{type:'cast',index:0,targets:[]});
+ assert(r.snapshot().b[52]&&r.snapshot().b[28]&&!r.snapshot().b[36]);
+ assert(!r.snapshot().moved&&r.used());
  console.log('PASS Arcane, automatic ending, reactions, Ward, Mist, return choices')
 })().catch(e=>{console.error(e);process.exitCode=1})
